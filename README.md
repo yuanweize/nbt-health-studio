@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/yuanweize/nbt-health-studio/releases"><b>Download (pre-release)</b></a> ·
-  <a href="https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-en.mp4">Demo video</a> ·
+  <a href="#demo-video">Demo video</a> ·
   <a href="docs/user-guide.md">User guide</a>
 </p>
 
@@ -27,6 +27,34 @@
 <p align="center">
   <img src="docs/screens/en/overview.png" alt="Overview: every system's health at a glance" width="720">
 </p>
+
+## Demo video
+
+**Recorded desktop application · Simulated vehicle data · 2 min 16 sec · Not an in-car test**
+
+https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
+
+If your GitHub client does not show the player: [Bilingual media page](https://github.com/yuanweize/nbt-health-studio/issues/1) · [Download MP4](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-en.mp4) · [中文演示](README.zh-CN.md#演示视频)
+
+## Interface gallery
+
+These are English screens drawn by the app itself (`make shots`), marked DEMO and using simulated vehicle data, not concept mockups. Open any image to enlarge it. Detailed diagnostic views are parked-only.
+
+| Overview: SCR fitted but not monitored, Electrical partly checked | Overview with findings |
+| --- | --- |
+| ![Coverage-aware overview](docs/screens/en/overview-standard.png) | ![Overview with findings](docs/screens/en/overview-warning.png) |
+| **Battery & charging** | **Diesel aftertreatment** |
+| ![Battery and charging](docs/screens/en/battery.png) | ![Diesel aftertreatment](docs/screens/en/diesel.png) |
+| **Essential during a regeneration** | **Systems** |
+| ![Essential view with regeneration](docs/screens/en/essential-regen.png) | ![Vehicle system schematic](docs/screens/en/systems-standard.png) |
+| **Advanced, diesel set** | **Trends with guidance** |
+| ![Advanced diesel parameters](docs/screens/en/advanced-diesel-regen.png) | ![Trends with guidance](docs/screens/en/trends.png) |
+| **A fault explained** | **Data sources and profile** |
+| ![Fault explanation](docs/screens/en/faults-explain.png) | ![Data sources and profile](docs/screens/en/sources.png) |
+| **Stale data is greyed and labelled** | **Locked while moving** |
+| ![Stale data visibly marked](docs/screens/en/essential-stale.png) | ![Detailed view locked while moving](docs/screens/en/locked-while-moving.png) |
+
+Actual desktop windows: [GL window](docs/screens/desktop-app-gl.png) · [Classic NBT CPU-frame path](docs/screens/desktop-app-cpu-frames.png). The demonstration uses the iDrive-controller socket (`tools/dev.sh demo`) to show a motorway drive with DPF regeneration, followed by the parked views. **No real-car or QNX VM verification yet.**
 
 ## What it is
 
@@ -48,22 +76,6 @@ Health Studio turns the iDrive screen into a calm, readable vehicle health conso
 - **Phone page** (NBT Manager's companion): coverage, every value with its quality and trend, diesel, battery, fault memory with explanations and searches, trips and sessions, the vehicle profile. Local only.
 
 Seven languages (English, 简体中文, Deutsch, Français, Italiano, Español, 日本語), NBT Manager's BMW, MINI and Supra themes, metric and imperial units, bar/kPa/psi, day and night.
-
-| Overview: SCR fitted but not monitored, Electrical partly checked | Overview with findings |
-| --- | --- |
-| ![](docs/screens/en/overview-standard.png) | ![](docs/screens/en/overview-warning.png) |
-| **Battery & charging** | **Diesel aftertreatment** |
-| ![](docs/screens/en/battery.png) | ![](docs/screens/en/diesel.png) |
-| **Essential during a regeneration** | **Systems** |
-| ![](docs/screens/en/essential-regen.png) | ![](docs/screens/en/systems-standard.png) |
-| **Advanced, diesel set** | **Trends with guidance** |
-| ![](docs/screens/en/advanced-diesel-regen.png) | ![](docs/screens/en/trends.png) |
-| **A fault explained** | **Data sources and profile** |
-| ![](docs/screens/en/faults-explain.png) | ![](docs/screens/en/sources.png) |
-| **Stale data is greyed and labelled** | **Locked while moving** |
-| ![](docs/screens/en/essential-stale.png) | ![](docs/screens/en/locked-while-moving.png) |
-
-Every picture is drawn by the application's own code from its **simulated drive** (`make shots`) and says DEMO. The demo videos ([English](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-en.mp4), [中文](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-zh.mp4)) are the real desktop application, driven through the iDrive controller's socket (`tools/dev.sh demo`): a motorway drive with a regeneration, then every view parked. The real desktop window is in [docs/screens/desktop-app-gl.png](docs/screens/desktop-app-gl.png), and through the classic NBT's CPU-frame path in [desktop-app-cpu-frames.png](docs/screens/desktop-app-cpu-frames.png). No picture shows a real car.
 
 ## Where the data comes from
 

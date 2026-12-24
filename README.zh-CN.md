@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/yuanweize/nbt-health-studio/releases"><b>下载（预发布版）</b></a> ·
-  <a href="https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-zh.mp4">演示视频</a> ·
+  <a href="#演示视频">演示视频</a> ·
   <a href="docs/user-guide.md">使用指南（英文）</a>
 </p>
 
@@ -27,6 +27,34 @@
 <p align="center">
   <img src="docs/screens/zh/overview.png" alt="总览：一眼看清所有系统健康状态" width="720">
 </p>
+
+## 演示视频
+
+**真实桌面应用录屏 · 模拟车辆数据 · 约2分14秒 · 并非实车验证**
+
+https://github.com/user-attachments/assets/87c641ec-2997-4597-8ba2-c29de459e897
+
+如 GitHub 客户端不显示播放器：[媒体演示页（中英双语）](https://github.com/yuanweize/nbt-health-studio/issues/1) · [下载 MP4](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-zh.mp4) · [English video](README.md#demo-video)
+
+## 界面展示
+
+以下为应用自身绘制的中文界面（`make shots`，模拟车辆数据，均带“演示”标记），非概念效果图。点击任意图片可放大，详细诊断界面仅在驻车状态下开放。
+
+| 总览：已装备 SCR 但未监测、电气部分检查 | 有异常时的总览 |
+| --- | --- |
+| ![总览与覆盖率](docs/screens/zh/overview-standard.png) | ![带异常的总览](docs/screens/zh/overview-warning.png) |
+| **电池与充电** | **柴油后处理** |
+| ![电池与充电](docs/screens/zh/battery.png) | ![柴油后处理](docs/screens/zh/diesel.png) |
+| **再生中的基础视图** | **系统** |
+| ![再生状态](docs/screens/zh/essential-regen.png) | ![系统示意](docs/screens/zh/systems-standard.png) |
+| **进阶：柴油组** | **带参考线的趋势** |
+| ![进阶柴油参数](docs/screens/zh/advanced-diesel-regen.png) | ![趋势与参考线](docs/screens/zh/trends.png) |
+| **故障解释** | **数据来源与车辆配置** |
+| ![故障解释](docs/screens/zh/faults-explain.png) | ![数据来源](docs/screens/zh/sources.png) |
+| **过期数据灰显并标注** | **行驶中锁定** |
+| ![过期数值](docs/screens/zh/essential-stale.png) | ![行驶锁定](docs/screens/zh/locked-while-moving.png) |
+
+真实桌面窗口：[GL 路径](docs/screens/desktop-app-gl.png) · [经典 NBT CPU 帧路径](docs/screens/desktop-app-cpu-frames.png)。视频通过 iDrive 旋钮控制套接字操作（`tools/dev.sh demo`），展示高速行驶、DPF 再生和驻车后的详细视图。**未在实车或 QNX 虚拟机验证。**
 
 ## 这是什么
 
@@ -48,22 +76,6 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 - **手机页面**（NBT Manager Companion）：覆盖率、所有数值及其质量与趋势、柴油、电池、带解释与搜索的故障存储、行程与会话、车辆配置。全程本地。
 
 支持七种语言（English、简体中文、Deutsch、Français、Italiano、Español、日本語），沿用 NBT Manager 的 BMW、MINI、Supra 主题，支持公制/英制、bar/kPa/psi、昼/夜模式。
-
-| 总览：已装备 SCR 但未监测、电气部分检查 | 有异常时的总览 |
-| --- | --- |
-| ![](docs/screens/zh/overview-standard.png) | ![](docs/screens/zh/overview-warning.png) |
-| **电池与充电** | **柴油后处理** |
-| ![](docs/screens/zh/battery.png) | ![](docs/screens/zh/diesel.png) |
-| **再生中的基础视图** | **系统** |
-| ![](docs/screens/zh/essential-regen.png) | ![](docs/screens/zh/systems-standard.png) |
-| **进阶：柴油组** | **带参考线的趋势** |
-| ![](docs/screens/zh/advanced-diesel-regen.png) | ![](docs/screens/zh/trends.png) |
-| **故障解释** | **数据来源与车辆配置** |
-| ![](docs/screens/zh/faults-explain.png) | ![](docs/screens/zh/sources.png) |
-| **过期数据灰显并标注** | **行驶中锁定** |
-| ![](docs/screens/zh/essential-stale.png) | ![](docs/screens/zh/locked-while-moving.png) |
-
-所有截图均由应用自身代码根据**模拟行驶**数据绘制（`make shots`），并标有“演示”。真实桌面窗口截图见 [docs/screens/desktop-app-gl.png](docs/screens/desktop-app-gl.png)，经典 NBT 的 CPU 帧渲染路径见 [desktop-app-cpu-frames.png](docs/screens/desktop-app-cpu-frames.png)。没有任何截图来自真实车辆。演示视频（[中文](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-zh.mp4)、[English](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-en.mp4)）录制的是真实的桌面版应用，通过 iDrive 旋钮的控制套接字操作（`tools/dev.sh demo`）：先是一段带 DPF 再生的高速行驶，然后在驻车状态下浏览所有视图；同样是模拟数据，不是实车。
 
 ## 数据从哪里来
 
