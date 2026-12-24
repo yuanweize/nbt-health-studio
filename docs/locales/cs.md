@@ -27,8 +27,8 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 ![NBT Health Studio](../screens/en/overview.png)
 
 | **Přehled a pokrytí** | **Přehled se zjištěními** |
-| ![Přehled a pokrytí](../screens/en/overview-standard.png) | ![Přehled se zjištěními](../screens/en/overview-warning.png) |
 | --- | --- |
+| ![Přehled a pokrytí](../screens/en/overview-standard.png) | ![Přehled se zjištěními](../screens/en/overview-warning.png) |
 | **Akumulátor a nabíjení** | **Úprava výfukových plynů** |
 | ![Akumulátor a nabíjení](../screens/en/battery.png) | ![Úprava výfukových plynů](../screens/en/diesel.png) |
 | **Regenerace DPF** | **Systémy** |
