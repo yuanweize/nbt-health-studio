@@ -19,6 +19,8 @@ v0.3.0 の完全な日本語 README です。英語版・簡体字中国語版�
 > v0.4.0：スポーティーな新計器と同乗者向け任意の読み取り専用開発者診断。停車時に有効化し、追加の診断要求はありません。以下の画像・動画は v0.3.0 の記録です。
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
+[▶ v0.4.0 demo — English / 简体中文](https://github.com/yuanweize/nbt-health-studio/issues/1#issuecomment-8042517871)
+
 ## 動画と画面ギャラリー
 
 実際のデスクトップアプリを録画した英語動画（2分16秒）です。模擬車両データを使用し、実車試験ではありません。以下は英語画面の実測キャプチャで、イメージ画像ではありません。中国語画面は中国語 README を参照してください。詳細画面は駐車時のみ利用できます。

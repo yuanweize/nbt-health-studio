@@ -30,11 +30,13 @@
 
 ## Demo video
 
-**v0.3.0 recorded desktop application · Simulated vehicle data · 2 min 16 sec · Not an in-car test**
+**v0.4.0 · Actual desktop SDK recording · Simulated vehicle data · 20 sec · Silent**
 
-https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
+https://github.com/user-attachments/assets/918f7cea-bf75-4c37-be4e-f4dfb0eba06b
 
-If your GitHub client does not show the player: [Bilingual media page](https://github.com/yuanweize/nbt-health-studio/issues/1) · [Download MP4](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-en.mp4) · [中文演示](README.zh-CN.md#演示视频)
+The recording shows the new instrument and actual parked consent. The final evidence card displays real Companion protocol responses from the desktop simulation; it is **not** a Manager phone UI mockup or a physical-car test.
+
+[Download MP4](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.4.0/healthstudio-0.4.0-demo-en.mp4) · [中文演示](README.zh-CN.md#演示视频) · [Media archive](https://github.com/yuanweize/nbt-health-studio/issues/1#issuecomment-8042517871) · [Earlier v0.3.0 full demo](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-en.mp4)
 
 ## What's new in v0.4.0
 

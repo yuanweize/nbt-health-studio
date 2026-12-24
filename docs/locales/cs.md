@@ -19,6 +19,8 @@ Tento dokument je v češtině. České uživatelské rozhraní zatím není pod
 > v0.4.0: nový sportovní přístrojový panel a volitelná diagnostika pro spolujezdce pouze pro čtení, aktivovaná při stání. Bez dalších diagnostických požadavků. Galerie a video níže zůstávají z v0.3.0.
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
+[▶ v0.4.0 demo — English / 简体中文](https://github.com/yuanweize/nbt-health-studio/issues/1#issuecomment-8042517871)
+
 ## Video a galerie
 
 Záznam skutečné desktopové aplikace v angličtině (2:16), se simulovanými daty; nejde o zkoušku ve voze. Níže jsou skutečné anglické snímky, nikoli návrhy. Čínské snímky jsou v čínském README. Podrobné obrazovky jsou dostupné pouze při zaparkovaném vozidle.

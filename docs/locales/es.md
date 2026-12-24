@@ -19,6 +19,8 @@ Documentación completa localizada para v0.3.0; las referencias mantenidas son i
 > v0.4.0: cuadro deportivo y diagnóstico de desarrollo opcional y de solo lectura para el pasajero, activado en parado. Sin nuevas solicitudes. La galería y el vídeo siguientes siguen siendo v0.3.0.
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
+[▶ v0.4.0 demo — English / 简体中文](https://github.com/yuanweize/nbt-health-studio/issues/1#issuecomment-8042517871)
+
 ## Vídeo y galería
 
 Grabación de la aplicación real de escritorio, en inglés (2:16), con datos simulados; no es una prueba en un vehículo. Capturas reales en inglés, no maquetas. El README chino contiene las capturas chinas. Las vistas detalladas solo se permiten con el vehículo estacionado.

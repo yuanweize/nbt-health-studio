@@ -30,11 +30,13 @@
 
 ## 演示视频
 
-**v0.3.0 真实桌面应用录屏 · 模拟车辆数据 · 约2分14秒 · 并非实车验证**
+**v0.4.0 · 真实桌面 SDK 录屏 · 模拟车辆数据 · 22 秒 · 无声**
 
-https://github.com/user-attachments/assets/87c641ec-2997-4597-8ba2-c29de459e897
+https://github.com/user-attachments/assets/72f85e6a-ed70-4a12-94bf-d340a66a132d
 
-如 GitHub 客户端不显示播放器：[媒体演示页（中英双语）](https://github.com/yuanweize/nbt-health-studio/issues/1) · [下载 MP4](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-zh.mp4) · [English video](README.md#demo-video)
+演示新版仪表及实际驻车启用确认。片尾证据卡来自真实桌面模拟的 Companion 协议响应，**不是**假造的手机界面，也不是实车验证。
+
+[下载 MP4](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.4.0/healthstudio-0.4.0-demo-zh.mp4) · [English demo](README.md#demo-video) · [双语媒体档案](https://github.com/yuanweize/nbt-health-studio/issues/1#issuecomment-8042517871) · [较早 v0.3.0 完整视频](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-zh.mp4)
 
 ## v0.4.0 新功能
 
