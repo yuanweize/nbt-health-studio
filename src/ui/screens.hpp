@@ -203,7 +203,8 @@ class Screens {
       *ov_icon_[kSysCount], *ov_cov_track_[kSysCount], *ov_cov_fill_[kSysCount];
   int ov_sel_;
   // Essential.
-  lv_obj_t *es_arc_, *es_red_, *es_rpm_, *es_rpm_unit_, *es_sub_, *es_rpm_q_, *es_badge_, *es_badge_text_;
+  lv_obj_t *es_arc_, *es_red_, *es_rpm_, *es_sub_, *es_rpm_q_, *es_badge_, *es_badge_text_;
+  lv_obj_t *es_speed_, *es_speed_unit_, *es_speed_q_, *es_gear_q_;
   lv_obj_t* es_ticks_[11];
   lv_point_precise_t es_tick_pts_[11][2];
   Tile es_tile_[4];

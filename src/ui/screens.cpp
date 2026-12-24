@@ -520,7 +520,9 @@ void Screens::build_overview() {
   lv_obj_t* p = layer_[kViewOverview] = make_layer(screen_);
   /* The health summary across the top: coverage ring, how many systems were
    * checked, the verdict and its legend. */
-  lv_obj_t* card = rect(p, u(8), u(2), u(624), u(46), l.panel, u(6));
+  lv_obj_t* card = rect(p, u(8), u(2), u(624), u(46), l.panel, u(8));
+  set_border(card, l.rule, u(1));
+  rect(card, u(145), u(8), u(1), u(30), l.rule);
   ov_ring_bg_ = make_arc(card, 26, 23, 38, 6, 135, 270, l.track, false);
   for (int i = 0; i < 4; ++i) ov_ring_[i] = make_arc(card, 26, 23, 38, 6, 135, 0, l.ok, false);
   ov_frac_ = text(card, l.big, l.fg, u(52), u(7), u(96), LV_TEXT_ALIGN_LEFT, "-");
@@ -537,8 +539,9 @@ void Screens::build_overview() {
     const int k = kOverviewOrder[i];
     const int col = i % 4, row = i / 4;
     const int32_t w = 153, h = 44, x = 8 + col * (w + 4), y = 52 + row * (h + 3);
-    ov_card_[k] = rect(p, u(x), u(y), u(w), u(h), l.panel, u(5));
-    ov_stripe_[k] = rect(ov_card_[k], 0, 0, u(3), u(h), l.unknown, 0);
+    ov_card_[k] = rect(p, u(x), u(y), u(w), u(h), l.panel, u(7));
+    set_border(ov_card_[k], l.rule, u(1));
+    ov_stripe_[k] = rect(ov_card_[k], u(4), u(6), u(2), u(h - 12), l.unknown, u(1));
     ov_name_[k] = text(ov_card_[k], l.item, l.fg, u(10), u(2), u(w - 28), LV_TEXT_ALIGN_LEFT, system_text(k));
     ov_icon_[k] = rect(ov_card_[k], u(w - 15), u(7), u(9), u(9), l.unknown, u(5));
     ov_state_[k] = text(ov_card_[k], l.line, l.muted, u(10), u(21), u(w - 16));
@@ -552,7 +555,12 @@ void Screens::make_tile(Tile* t, lv_obj_t* parent, int32_t x, int32_t y, int32_t
   const Look& l = look_;
   memset(t, 0, sizeof(*t));
   t->sig = -1;
-  t->box = rect(parent, u(x), u(y), u(w), u(h), l.panel, u(6));
+  t->box = rect(parent, u(x), u(y), u(w), u(h), l.panel, u(big ? 9 : 6));
+  if (big) {
+    set_border(t->box, l.rule, u(1));
+    lv_obj_set_style_bg_grad_color(t->box, lv_color_hex(mix(l.panel, l.bg, 90)), 0);
+    lv_obj_set_style_bg_grad_dir(t->box, LV_GRAD_DIR_VER, 0);
+  }
   t->name = text(t->box, l.line, l.muted, u(9), u(5), u(w - 30));
   t->quality = text(t->box, l.line, l.muted, u(w - 84), u(5), u(76), LV_TEXT_ALIGN_RIGHT);
   t->dot = rect(t->box, u(w - 15), u(10), u(6), u(6), l.ok, u(3));
@@ -615,27 +623,45 @@ void Screens::make_chart(Chart* c, lv_obj_t* parent, int32_t x, int32_t y, int32
 void Screens::build_essential() {
   const Look& l = look_;
   lv_obj_t* p = layer_[kViewEssential] = make_layer(screen_);
-  const int32_t cx = 112, cy = 86, d = 164;
-  /* The tacho: ticks every 500 rpm outside the arc, a red zone from 4500. */
+  /* A physical-instrument-inspired bezel. Speed is the primary driving value;
+   * the surrounding graduated arc remains engine speed, never a speed scale.
+   * All objects are LVGL CPU-drawable, including on the classic NBT. */
+  lv_obj_t* dial_panel = rect(p, u(8), u(4), u(220), u(186), l.panel, u(9));
+  set_border(dial_panel, l.rule, u(1));
+  lv_obj_set_style_bg_grad_color(dial_panel, lv_color_hex(mix(l.panel, l.bg, 110)), 0);
+  lv_obj_set_style_bg_grad_dir(dial_panel, LV_GRAD_DIR_VER, 0);
+  const int32_t cx = 118, cy = 82, d = 140;
+  lv_obj_t* dial_face = rect(p, u(cx - 53), u(cy - 53), u(106), u(106), mix(l.panel, l.bg, 125), u(53));
+  set_border(dial_face, mix(l.rule, l.panel, 96), u(1));
+  /* Major/minor RPM graduations, and a distinct red zone from 4500. */
   for (int i = 0; i < 11; ++i) {
     const float a = (135.0f + i * 27.0f) * 3.14159265f / 180.0f;
-    const float r0 = d / 2.0f + 4, r1 = d / 2.0f + (i % 2 ? 8 : 12);
+    const float r0 = d / 2.0f + 2, r1 = d / 2.0f + (i % 2 ? 5 : 8);
     es_tick_pts_[i][0].x = u(cx) + static_cast<int32_t>(u(1) * r0 * cosf(a));
     es_tick_pts_[i][0].y = u(cy) + static_cast<int32_t>(u(1) * r0 * sinf(a));
     es_tick_pts_[i][1].x = u(cx) + static_cast<int32_t>(u(1) * r1 * cosf(a));
     es_tick_pts_[i][1].y = u(cy) + static_cast<int32_t>(u(1) * r1 * sinf(a));
     es_ticks_[i] = make_line(p, es_tick_pts_[i], 2, u(1) + (i % 2 ? 0 : 1), i >= 9 ? l.crit : l.muted);
   }
-  es_red_ = make_arc(p, cx, cy, d, 4, 135 + 243, 27, mix(l.crit, l.bg, 90), false);
-  es_arc_ = make_arc(p, cx, cy, d - 14, 8, 135, 270, l.track, true);
-  es_rpm_ = text(p, l.huge, l.fg, u(cx - 64), u(cy - 32), u(128), LV_TEXT_ALIGN_CENTER, "-");
-  lv_obj_set_style_text_letter_space(es_rpm_, -u(2), 0);  // four digits clear of the ring
-  es_rpm_unit_ = text(p, l.line, l.muted, u(cx - 60), u(cy + 18), u(120), LV_TEXT_ALIGN_CENTER, "rpm");
-  es_rpm_q_ = text(p, l.line, l.muted, u(cx - 60), u(cy - 50), u(120), LV_TEXT_ALIGN_CENTER);
-  /* Gear and speed under the arc, clear of its ends and ticks. */
-  es_sub_ = text(p, l.item, l.fg, u(cx - 108), u(cy + 67), u(216), LV_TEXT_ALIGN_CENTER);
-  es_badge_ = rect(p, u(cx - 96), u(cy + 89), u(192), u(17), l.panel_hi, u(8));
-  es_badge_text_ = text(es_badge_, l.line, l.fg, 0, u(1), u(192), LV_TEXT_ALIGN_CENTER);
+  es_red_ = make_arc(p, cx, cy, d, 3, 135 + 243, 27, mix(l.crit, l.bg, 60), false);
+  es_arc_ = make_arc(p, cx, cy, d - 10, 7, 135, 270, l.track, true);
+  make_arc(p, cx, cy, d - 31, 1, 135, 270, mix(l.rule, l.panel, 64), false);
+  es_speed_q_ = text(p, l.line, l.muted, u(cx - 55), u(30), u(110), LV_TEXT_ALIGN_CENTER, tr(T_SIG_SPEED));
+  es_speed_ = text(p, l.huge, l.fg, u(cx - 57), u(47), u(114), LV_TEXT_ALIGN_CENTER, "-");
+  lv_obj_set_style_text_letter_space(es_speed_, -u(1), 0);
+  es_speed_unit_ = text(p, l.line, l.muted, u(cx - 55), u(101), u(110), LV_TEXT_ALIGN_CENTER);
+  /* Label the RPM scale in thousands; the exact value is still shown below. */
+  text(p, l.line, l.muted, u(35), u(119), u(25), LV_TEXT_ALIGN_CENTER, "0");
+  text(p, l.line, l.muted, u(64), u(119), u(108), LV_TEXT_ALIGN_CENTER, "rpm x1000");
+  text(p, l.line, l.muted, u(176), u(119), u(25), LV_TEXT_ALIGN_CENTER, "5");
+  rect(p, u(19), u(140), u(198), u(1), l.rule);
+  rect(p, u(118), u(143), u(1), u(25), l.rule);
+  es_sub_ = text(p, l.item, l.fg, u(17), u(141), u(99), LV_TEXT_ALIGN_CENTER);
+  es_rpm_ = text(p, l.item, l.fg, u(121), u(141), u(99), LV_TEXT_ALIGN_CENTER, "-");
+  es_gear_q_ = text(p, l.line, l.muted, u(17), u(157), u(99), LV_TEXT_ALIGN_CENTER);
+  es_rpm_q_ = text(p, l.line, l.muted, u(121), u(157), u(99), LV_TEXT_ALIGN_CENTER);
+  es_badge_ = rect(p, u(16), u(173), u(204), u(16), l.panel_hi, u(7));
+  es_badge_text_ = text(es_badge_, l.line, l.fg, 0, 0, u(204), LV_TEXT_ALIGN_CENTER);
   set_visible(es_badge_, false);
   const int32_t x0 = 236, y0 = 4, tw = 196, th = 91;
   for (int i = 0; i < 4; ++i)
@@ -1088,8 +1114,9 @@ void Screens::update_frame(const UiState& s) {
     const char* tn = tr(kTierText[kViewTier[view_]]);
     const int32_t pw = nbt::ui::draw::text_width(tn, l.line) + u(14);
     const int32_t x = u(14) + tw + u(8), room = u(296) - x;
-    set_visible(tier_, room >= pw);
-    if (room >= pw) {
+    const bool show_tier = room >= pw && strcmp(t, tn) != 0;
+    set_visible(tier_, show_tier);
+    if (show_tier) {
       lv_obj_set_x(tier_, x);
       set_width(tier_, pw);
       set_text(tier_, tn);
@@ -1108,6 +1135,9 @@ void Screens::update_frame(const UiState& s) {
   char live[32];
   nbt::ui::textf(live, sizeof(live), tr(T_SRC_VALUES), n);
   snprintf(st, sizeof(st), "%s · %s", tr(drive), live);
+  /* Never hide the moving/unknown/parked state behind a truncated counter. */
+  if (nbt::ui::draw::text_width(st, l.line) > u(148))
+    snprintf(st, sizeof(st), "%s", tr(drive));
   set_text(status_, st);
   if (toast_[0]) {
     set_text(hint_, toast_);
@@ -1175,7 +1205,7 @@ void Screens::update_overview(const UiState& s) {
   for (int k = 0; k < kSysCount; ++k) {
     const SystemHealth& sh = h.sys[k];
     const uint32_t c = status_color(l, sh.status);
-    set_bg(ov_stripe_[k], c);
+    set_bg(ov_stripe_[k], sh.status == kStOk ? mix(l.ok, l.panel, 175) : c);
     /* The icon: filled for a verdict (OK or a finding), hollow for
      * anything not fully checked. */
     const bool filled = sh.status == kStOk || sh.status >= kStNote;
@@ -1198,7 +1228,8 @@ void Screens::update_overview(const UiState& s) {
     set_bg(ov_cov_fill_[k], c);
     const bool sel = focus_ && kOverviewOrder[ov_sel_] == k;
     set_bg(ov_card_[k], sel ? l.panel_hi : l.panel);
-    set_border(ov_card_[k], sel ? l.accent : l.panel, sel ? u(2) : 0);
+    set_border(ov_card_[k], sel ? l.accent : sh.status >= kStNote ? mix(c, l.panel, 80) : l.rule,
+               sel ? u(2) : u(1));
   }
 }
 
@@ -1212,17 +1243,19 @@ void Screens::update_tile(Tile* t, int sig, const UiState& s, bool spark) {
   char v[24];
   signal_value_text(sig, r, s.defs, s.units, v, sizeof(v));
   set_text(t->value, v);
-  set_text_color(t->value, fresh(r) ? l.fg : l.muted);
+  const int level = signal_level(sig, r);
+  const bool alarming = !spark && fresh(r) && level >= kLvlWarn;
+  set_text_color(t->value, alarming ? level_color(l, level) : fresh(r) ? l.fg : l.muted);
+  if (!spark) set_border(t->box, alarming ? mix(level_color(l, level), l.panel, 70) : l.rule, u(1));
   set_text(t->unit, has_value(r) && signal_def(sig).quantity != kQState ? signal_unit(sig, s.defs, s.units) : "");
   /* Live, simulated and replayed values carry a dot (the chip says which);
    * any other quality is spelled out. */
-  const bool plain = r.quality == kQualLive || r.quality == kQualSimulated || r.quality == kQualReplayed;
-  set_text(t->quality, plain ? "" : quality_text(r.quality));
-  set_text_color(t->quality, quality_color(l, r.quality));
+  const bool plain = !alarming && (r.quality == kQualLive || r.quality == kQualSimulated || r.quality == kQualReplayed);
+  set_text(t->quality, alarming ? level_text(level) : plain ? "" : quality_text(r.quality));
+  set_text_color(t->quality, alarming ? level_color(l, level) : quality_color(l, r.quality));
   set_visible(t->dot, plain);
   set_bg(t->dot, quality_color(l, r.quality));
   set_width(t->name, u(plain ? t->w - 28 : t->w - 92));
-  const int level = signal_level(sig, r);
   const SignalDef& d = signal_def(sig);
   if (t->bar_fill) {
     float f = 0;
@@ -1231,7 +1264,7 @@ void Screens::update_tile(Tile* t, int sig, const UiState& s, bool spark) {
     if (f > 1) f = 1;
     const int32_t full = lv_obj_get_style_width(t->bar_track, LV_PART_MAIN);
     set_width(t->bar_fill, static_cast<int32_t>(full * f));
-    set_bg(t->bar_fill, level == kLvlUnknown ? l.muted : level_color(l, level));
+    set_bg(t->bar_fill, level == kLvlUnknown ? l.muted : level >= kLvlWarn ? level_color(l, level) : l.data);
     /* The guidance limit on the bar. */
     const float lim = d.warn_hi != kNoLimit ? d.warn_hi : d.warn_lo != kNoLimit ? d.warn_lo : kNoLimit;
     if (lim != kNoLimit && d.hi > d.lo) {
@@ -1272,13 +1305,16 @@ void Screens::update_tile(Tile* t, int sig, const UiState& s, bool spark) {
 void Screens::update_essential(const UiState& s) {
   const Look& l = look_;
   const Reading& rpm = s.snap->r[kRpm];
-  char v[24];
+  char v[24], rpm_label[36];
   signal_value_text(kRpm, rpm, s.defs, s.units, v, sizeof(v));
-  set_text(es_rpm_, v);
+  snprintf(rpm_label, sizeof(rpm_label), "%s rpm", v);
+  set_text(es_rpm_, rpm_label);
   set_text_color(es_rpm_, fresh(rpm) ? l.fg : l.muted);
   set_text(es_rpm_q_, fresh(rpm) ? "" : quality_text(rpm.quality));
+  set_text_color(es_rpm_q_, quality_color(l, rpm.quality));
   const float max = signal_def(kRpm).hi;
-  const int angle = fresh(rpm) ? static_cast<int>((rpm.value > max ? max : rpm.value) * 270.0f / max) : 0;
+  const float bounded = rpm.value > max ? max : rpm.value < 0 ? 0 : rpm.value;
+  const int angle = fresh(rpm) ? static_cast<int>(bounded * 270.0f / max) : 0;
   if (lv_arc_get_angle_end(es_arc_) != angle) lv_arc_set_angles(es_arc_, 0, angle);
   lv_obj_set_style_arc_color(es_arc_, lv_color_hex(fresh(rpm) && rpm.value > 4200 ? l.warn : l.data), LV_PART_INDICATOR);
   char sub[64], g[8], sp[16];
@@ -1286,8 +1322,16 @@ void Screens::update_essential(const UiState& s) {
   const Reading& speed = s.snap->r[kSpeed];
   signal_value_text(kGear, gear, s.defs, s.units, g, sizeof(g));
   signal_value_text(kSpeed, speed, s.defs, s.units, sp, sizeof(sp));
-  snprintf(sub, sizeof(sub), "%s %s  ·  %s %s", tr(T_SIG_GEAR), g, sp, units_label(kQSpeed, s.units));
+  snprintf(sub, sizeof(sub), "%s %s", tr(T_SIG_GEAR), g);
   set_text(es_sub_, sub);
+  set_text_color(es_sub_, fresh(gear) ? l.fg : l.muted);
+  set_text(es_gear_q_, fresh(gear) ? "" : quality_text(gear.quality));
+  set_text_color(es_gear_q_, quality_color(l, gear.quality));
+  set_text(es_speed_, sp);
+  set_text_color(es_speed_, fresh(speed) ? l.fg : l.muted);
+  set_text(es_speed_q_, fresh(speed) ? tr(T_SIG_SPEED) : quality_text(speed.quality));
+  set_text_color(es_speed_q_, fresh(speed) ? l.muted : quality_color(l, speed.quality));
+  set_text(es_speed_unit_, has_value(speed) ? units_label(kQSpeed, s.units) : "");
   /* A badge for what matters while driving: a regeneration (keep driving),
    * or a weak charge. */
   const bool regen = s.regen && s.regen->active();
