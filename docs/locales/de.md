@@ -27,8 +27,8 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 ![NBT Health Studio](../screens/en/overview.png)
 
 | **Übersicht mit Abdeckung** | **Übersicht mit Befunden** |
-| ![Übersicht mit Abdeckung](../screens/en/overview-standard.png) | ![Übersicht mit Befunden](../screens/en/overview-warning.png) |
 | --- | --- |
+| ![Übersicht mit Abdeckung](../screens/en/overview-standard.png) | ![Übersicht mit Befunden](../screens/en/overview-warning.png) |
 | **Batterie und Laden** | **Diesel-Abgasnachbehandlung** |
 | ![Batterie und Laden](../screens/en/battery.png) | ![Diesel-Abgasnachbehandlung](../screens/en/diesel.png) |
 | **Partikelfilter-Regeneration** | **Systemübersicht** |
