@@ -27,8 +27,8 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 ![NBT Health Studio](../screens/en/overview.png)
 
 | **概要と確認範囲** | **異常のある概要** |
-| ![概要と確認範囲](../screens/en/overview-standard.png) | ![異常のある概要](../screens/en/overview-warning.png) |
 | --- | --- |
+| ![概要と確認範囲](../screens/en/overview-standard.png) | ![異常のある概要](../screens/en/overview-warning.png) |
 | **バッテリーと充電** | **ディーゼル後処理** |
 | ![バッテリーと充電](../screens/en/battery.png) | ![ディーゼル後処理](../screens/en/diesel.png) |
 | **DPF再生中** | **システム構成** |
