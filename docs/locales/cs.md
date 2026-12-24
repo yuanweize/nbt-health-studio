@@ -106,7 +106,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-Odinstalováním v NBT Manageru se smažou místní data (historie, jízdy, značky a zprávy). Návrat instalací staršího balíku, např. [v0.2.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0). 0.2.0 čte značku oleje, ignoruje kapalinu a při novém uložení oleje ji může smazat. Žádné vlastní kódování, služba, plugin nebo automatický start; instalaci řídí Manager.
+Odinstalováním v NBT Manageru se smažou místní data (historie, jízdy, značky a zprávy). S NBT Managerem 0.55.0 nebo novějším lze stejným postupem nainstalovat [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0). U starších verzí Manageru je nutné aplikaci nejprve odstranit, což smaže její data. v0.3.0 ignoruje nastavení režimu vývojáře z v0.4.0.
 
 ## Nastavení
 

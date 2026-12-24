@@ -3,6 +3,9 @@
 
 NBT Health Studio: an NBT Manager **module** (C++11, NBT App SDK, LVGL 9.6) for BMW NBT (x86) and NBT EVO (ARMv7). Read [docs/agent-guide.md](docs/agent-guide.md) for workflow, tools and pitfalls, and [docs/architecture.md](docs/architecture.md) before structural changes.
 
+## Canonical development baseline
+Use the primary checkout on `main` and start new changes from current `origin/main`. Before concurrent work, inspect status and coordinate in a separate branch/worktree; integrate reviewed changes back into main, never overwrite another agent's uncommitted changes. Historic preview branches and release tags are archives, not alternative product baselines. Do not move published tags or rebuild packages under the same version.
+
 ## Non-negotiable rules
 1. **Read only.** Build no UDS request other than `22`, `01`, `03`, `07`, `19`; never call `Diag::clear()`; never add a `bridge-diag` class other than `read`/`codes`. `PolicyTest` and `SourceSafetyTest` enforce it.
 2. **Parked only** for details and fault reading; unknown speed is not parked (ADR 0005).

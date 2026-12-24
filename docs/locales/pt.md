@@ -106,7 +106,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-Remoção no NBT Manager também elimina histórico, viagens, marcas de serviço e relatórios. Voltar mediante instalação da [0.2.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0) da mesma forma. 0.2.0 lê óleo, ignora líquido dos travões e pode apagar essa linha ao guardar nova marca de óleo. Não adiciona codificação, plugin, serviço ou início; Manager controla instalação.
+A remoção no NBT Manager elimina histórico, viagens, marcas de serviço e relatórios. Com NBT Manager 0.55.0 ou posterior, instale [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) da mesma forma. Num Manager anterior é necessário remover primeiro a aplicação, eliminando os seus dados. v0.3.0 ignora a preferência do modo de programador de v0.4.0.
 
 ## Definições
 

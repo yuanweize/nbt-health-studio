@@ -106,7 +106,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-NBT Managerでアンインストールするとアプリの履歴、走行、整備マーク、レポートも削除されます。ロールバックは[0.2.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0)など旧パッケージを同様にインストール。0.2.0は油マークを読み、ブレーキ液の行を無視（油マーク保存時に削除される場合があります）。独自プラグイン、コーディング、サービス、自動起動を追加せず、インストールはManagerが管理。
+NBT Managerでアンインストールするとアプリの履歴、走行、整備マーク、レポートも削除されます。NBT Manager 0.55.0以降では、[v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0)を同じ方法でインストールできます。古いManagerでは先にアプリを削除する必要があり、データも消去されます。v0.3.0はv0.4.0の開発者モード設定を無視します。
 
 ## 設定
 

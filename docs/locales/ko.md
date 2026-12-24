@@ -106,7 +106,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-NBT Manager에서 삭제하면 기록, 주행, 정비 마크, 보고서도 삭제됩니다. 되돌리려면 [v0.2.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0) 이전 패키지처럼 동일 방식으로 설치. 0.2.0은 오일 마크를 읽고 브레이크액 줄은 무시하며 새 오일 마크 저장 시 삭제될 수 있습니다. 자체 코딩, 플러그인, 서비스, 자동 실행을 추가하지 않으며 Manager가 설치를 관리합니다.
+NBT Manager에서 삭제하면 기록, 주행, 정비 마크, 보고서도 삭제됩니다. NBT Manager 0.55.0 이상에서는 [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0)을 같은 방식으로 설치할 수 있습니다. 이전 Manager에서는 먼저 앱을 삭제해야 하며 데이터도 삭제됩니다. v0.3.0은 v0.4.0의 개발자 모드 설정을 무시합니다.
 
 ## 설정
 

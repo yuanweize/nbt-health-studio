@@ -106,7 +106,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-Entfernen im NBT Manager löscht auch lokale Historie, Fahrten, Wartungsmarke und Berichte. Rollback durch Installation des [älteren Pakets v0.2.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0); alte Datensequenzen werden akzeptiert. 0.2 liest Ölmarke, ignoriert Bremsflüssigkeit und kann diese Zeile beim Speichern entfernen. Keine eigenen Codierungen, Services, Plugins oder Start-Einträge.
+Entfernen im NBT Manager löscht auch lokale Historie, Fahrten, Wartungsmarken und Berichte. Mit NBT Manager 0.55.0 oder neuer kann [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) auf dieselbe Weise installiert werden. Bei älteren Manager-Versionen muss die App zuvor entfernt werden; dabei gehen ihre Daten verloren. v0.3.0 ignoriert die Entwicklermodus-Einstellung von v0.4.0.
 
 ## Einstellungen
 

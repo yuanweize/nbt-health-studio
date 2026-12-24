@@ -106,7 +106,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-Désinstaller dans NBT Manager efface historique, trajets, repères de maintenance et rapports. Retour arrière : réinstaller le [paquet 0.2.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0) de même façon. 0.2.0 lit le repère d’huile, ignore le liquide de frein et peut supprimer cette ligne lors d’une nouvelle sauvegarde d’huile. Aucun codage, service, plugin ou démarrage ajouté ; Manager gère l’installation.
+Désinstaller dans NBT Manager efface l’historique, les trajets, les repères de maintenance et les rapports. Avec NBT Manager 0.55.0 ou ultérieur, réinstallez [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) de la même façon. Avec un Manager antérieur, il faut d’abord supprimer l’application, ce qui efface ses données. v0.3.0 ignore le réglage du mode développeur de v0.4.0.
 
 ## Réglages
 

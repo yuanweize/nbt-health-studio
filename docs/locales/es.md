@@ -106,7 +106,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-Desinstalar desde NBT Manager elimina sus datos locales: historial, trayectos, marcas de servicio e informes. Regresar a [v0.2.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0) instalando paquete anterior igual; 0.2.0 lee la marca de aceite e ignora la de líquido de frenos (puede borrarla al guardar aceite). No añade codificación, servicios, plugins ni inicio; Manager gestiona instalación.
+Desinstalar desde NBT Manager elimina sus datos locales: historial, trayectos, marcas de servicio e informes. Con NBT Manager 0.55.0 o posterior, instala [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) del mismo modo. Con un Manager anterior, primero elimina la aplicación (se borran sus datos). v0.3.0 ignora la preferencia del modo de desarrollador de v0.4.0.
 
 ## Ajustes
 

@@ -106,7 +106,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-Disinstallazione in NBT Manager elimina storico, viaggi, marcatori e rapporti. Ritorno a [0.2.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0) installando il pacchetto precedente; 0.2.0 legge olio e ignora liquido freni (può rimuovere quella riga salvando olio). Nessun plugin, codifica, servizio o avvio aggiunto; installazione controllata da Manager.
+La disinstallazione in NBT Manager elimina storico, viaggi, marcatori e rapporti. Con NBT Manager 0.55.0 o successivo, installa [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) nello stesso modo. Con un Manager precedente occorre prima rimuovere l’app, cancellandone i dati. v0.3.0 ignora l’impostazione della modalità sviluppatore di v0.4.0.
 
 ## Impostazioni
 

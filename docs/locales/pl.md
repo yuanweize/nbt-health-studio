@@ -106,7 +106,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-Usunięcie w NBT Manager usuwa lokalną historię, podróże, znaczniki i raporty. Powrót przez instalację starszego pakietu [v0.2.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0). 0.2.0 czyta znacznik oleju, ignoruje płyn i może utracić linię przy zapisie nowego oleju. Nie dodaje własnych kodowań, usług, pluginów czy autostartu; instalacją zarządza Manager.
+Usunięcie w NBT Manager usuwa lokalną historię, podróże, znaczniki i raporty. W NBT Manager 0.55.0 lub nowszym można zainstalować [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) w ten sam sposób. W starszym Managerze należy najpierw usunąć aplikację, co usuwa jej dane. v0.3.0 ignoruje ustawienie trybu deweloperskiego z v0.4.0.
 
 ## Ustawienia
 
