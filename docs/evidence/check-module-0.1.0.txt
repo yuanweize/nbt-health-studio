@@ -1,0 +1,2 @@
+OK: build/nbt-healthstudio.so is a valid NBT module (ABI 1.1)
+OK: build/x86/nbt-healthstudio.so is a valid NBT module (ABI 1.1)

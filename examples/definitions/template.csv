@@ -1,0 +1,4 @@
+# Health Studio / nf-gauges definition file. value = raw * mul / div + add
+id,label,unit,ecu,did,pos,type,mul,div,add,min,max,rate
+battery_soc,,,40,XXXX,1,u8,1,1,0,0,100,slow
+ibs_current,IBS current,A,12,XXXX,1,s16,1,100,0,-300,300,slow

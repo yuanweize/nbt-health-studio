@@ -1,0 +1,261 @@
+# SPDX-License-Identifier: MPL-2.0
+# Health Studio's texts: one `key = text` per line, the same keys in every
+# language file (this one, English, defines them and their order). `make text`
+# turns them into src/text.hpp / src/text.cpp (the SDK's tools/ui_text.py) and
+# the Chinese and Japanese characters into src/fonts; `make test` fails while
+# either is stale. Units, signal keys and the status line are not here.
+# Translations other than English and Simplified Chinese are first drafts:
+# corrections by native speakers are welcome (CONTRIBUTING.md).
+
+#@ max 40
+app_name = Health Studio
+view_overview = Overview
+view_essential = Essential
+view_advanced = Advanced
+view_systems = Systems
+view_trends = Trends
+view_expert = Expert
+view_faults = Fault memory
+view_trip = Trip & service
+view_report = Share report
+view_sources = Data sources
+
+# Short value names (tiles, lists).
+sig_rpm = Engine speed
+sig_load = Engine load
+sig_torque = Torque
+sig_pedal = Accelerator
+sig_engine_runtime = Run time
+sig_engine_state = Engine
+sig_coolant = Coolant
+sig_oil_temp = Engine oil
+sig_intake_air = Intake air
+sig_map = Manifold pressure
+sig_baro = Air pressure
+sig_boost = Boost
+sig_boost_target = Boost target
+sig_maf = Air mass flow
+sig_egr_cmd = EGR command
+sig_rail_pressure = Rail pressure
+sig_fuel_rate = Fuel flow
+sig_fuel_level = Fuel level
+sig_fuel_litres = Fuel in tank
+sig_range = Range
+sig_avg_consumption = Avg. consumption
+sig_module_voltage = Supply voltage
+sig_battery_charge = Battery charge
+sig_battery_soh = Battery health
+sig_battery_current = Battery current
+sig_egt = Exhaust gas
+sig_dpf_dp = DPF pressure drop
+sig_dpf_in = DPF inlet
+sig_dpf_out = DPF outlet
+sig_dpf_soot = DPF soot load
+sig_dpf_since = Since regeneration
+sig_dpf_avg = Between regenerations
+sig_adblue_level = AdBlue level
+sig_speed = Speed
+sig_gear = Gear
+sig_gearbox_oil = Gearbox oil
+sig_tpms = Tyre pressure system
+sig_park_brake = Parking brake
+sig_ambient = Outside air
+sig_odometer = Odometer
+sig_mil = Warning light
+sig_obd_dtc_count = Emission codes
+sig_dist_mil = Km with warning light
+sig_dist_clear = Since codes cleared
+sig_day_night = Day/night
+
+sys_engine = Engine
+sys_cooling = Cooling
+sys_lubrication = Lubrication
+sys_air = Air & boost
+sys_fuel = Fuel
+sys_electrical = Electrical
+sys_exhaust = Exhaust
+sys_drivetrain = Drivetrain
+sys_chassis = Chassis
+sys_climate = Climate
+sys_vehicle = Vehicle
+
+node_intake = Intake
+node_turbo = Turbo
+node_engine = Engine
+node_fuel = Fuel
+node_cooling = Cooling
+node_oil = Oil
+node_exhaust = Exhaust
+node_dpf = DPF
+node_scr = SCR
+node_electrical = Electrical
+node_gearbox = Gearbox
+node_chassis = Chassis
+node_obd = OBD
+
+lvl_unknown = No data
+lvl_absent = Not reported
+lvl_ok = OK
+lvl_info = Note
+lvl_warn = Attention
+lvl_crit = Critical
+
+q_none = Unavailable
+q_unsupported = Not on this car
+q_live = Live
+q_estimated = Calculated
+q_stale = Stale
+q_sim = Demo
+
+src_none = None
+src_derived = Calculated
+src_cds = iDrive car data
+src_obd = OBD mode 01
+src_uds = UDS standard
+src_builtin = UDS manufacturer
+src_definition = Definition file
+src_demo = Simulation
+
+drive_parked = Parked
+drive_moving = Moving
+drive_unknown = Speed unknown
+on = On
+off = Off
+yes = Yes
+no = No
+demo = DEMO
+
+#@ max 120
+rsn_no_data = No live values from this system yet.
+rsn_stale = Values stopped updating; the last ones are shown greyed.
+rsn_not_reported = The car reports none of these values.
+rsn_normal = All live values within guidance.
+rsn_above = {1} is above the usual range.
+rsn_below = {1} is below the usual range.
+rsn_critical = {1} is beyond the critical limit.
+rsn_volt_low_run = Charging voltage low with the engine running.
+rsn_volt_high_run = Charging voltage high: check the charging system.
+rsn_volt_low_rest = Battery voltage low at rest: consider charging it.
+rsn_cold_long = Engine still cold after a long run (thermostat?).
+rsn_boost_short = Boost well below the engine's own target under load.
+rsn_regen_overdue = Much longer than usual since the last DPF regeneration.
+rsn_mil = The engine computer requests the warning light.
+rsn_obd_codes = Emission fault codes are stored.
+rsn_tpms = The tyre pressure system reports a status: check the tyres.
+rsn_unit_codes = Fault memory entries found: see Fault memory.
+
+verdict_ok = All monitored systems OK
+verdict_info = Systems OK, with notes
+verdict_warn = Attention needed
+verdict_crit = Critical: stop safely and check
+verdict_unknown = Waiting for vehicle data
+counts = {1} live · {2} stale
+heuristic = Heuristic, not a diagnosis.
+
+#@ max 60
+hint_browse = Turn or tilt: views · Push: open · Hold BACK: exit
+hint_focus = Turn: select · BACK: return
+hint_list = Turn: select · Tilt: views · Hold BACK: exit
+locked_title = Available when parked
+locked_text = Details are shown only while the car stands still.
+schematic = Schematic, not to scale
+window_10min = Last 10 minutes
+min = Min
+max = Max
+mean = Mean
+age = Age
+source = Source
+quality = Quality
+range = Range
+guidance = Guidance
+session = This session
+no_signal = Nothing to show yet
+seconds_ago = {1} s ago
+minutes_ago = {1} min ago
+
+#@ max 120
+exp_engine = Speed, load and torque from the engine computer or iDrive.
+exp_cooling = Coolant temperature: normal driving is about 80-110 °C.
+exp_lubrication = Oil temperature lags coolant; it shows real warm-up.
+exp_air = Boost is manifold pressure minus outside air pressure.
+exp_fuel = Fuel figures from iDrive and the engine computer.
+exp_electrical = Supply voltage measured at the engine computer, not at the battery terminal.
+exp_exhaust = Exhaust and particulate filter values the engine computer shares.
+exp_drivetrain = Speed and gear; gearbox values where the gearbox answers.
+exp_chassis = Status values from iDrive; their codes are not decoded.
+exp_climate = Outside temperature as iDrive reports it.
+exp_vehicle = Emission warning state and odometer.
+exp_custom = A value from a definition file you supplied.
+
+#@ max 60
+faults_read = Read fault memory now
+faults_reading = Reading control units…
+faults_not_read = Not read in this session
+faults_none = No entries in the units that answered
+faults_count = {1} entries from {2} units
+faults_locked = Fault memory is read only while parked.
+faults_unavailable = Diagnostics are not available
+faults_never_clear = Health Studio never clears fault codes.
+fault_stored = Stored
+fault_pending = Pending
+fault_active = Active
+fault_history = History
+fault_obd = Emission code
+fault_unit = Unit fault code
+fault_generic = Generic
+fault_maker = Manufacturer
+fault_search = Search the web
+
+trip_current = Current trip
+trip_none = No trip yet
+trip_distance = Distance
+trip_duration = Duration
+trip_fuel = Fuel used
+trip_max_coolant = Max. coolant
+trip_min_voltage = Min. voltage
+trip_regen = DPF regeneration seen
+trip_recent = Recent trips
+trip_estimated = estimated
+service_oil = Oil service
+service_used = {1} % of {2} used
+service_unset = Not set: mark it after an oil change
+service_mark = Mark oil service done
+service_confirm = Mark the oil service done at {1}?
+dlg_mark = Mark
+dlg_cancel = Cancel
+service_marked = Oil service marked at {1}
+service_locked = Mark it while parked
+
+report_title = Report for this session
+report_scan = Scan with any phone camera: plain text, offline
+report_save = Save report on the head unit
+report_saved = Saved: report.md in the app's folder
+report_failed = Could not save the report
+
+src_cardata_title = iDrive car data
+src_diag_title = Engine diagnostics
+src_granted = Granted
+src_not_granted = Not granted by NBT Manager
+src_values = {1} values
+src_waiting = Waiting for values
+src_silent = No changes reported
+diag_off = Off in settings
+diag_no_channel = Not available (NBT Manager too old or not granted)
+diag_searching = Searching
+diag_running = Reading
+diag_no_route = No route to the engine computer
+diag_busy = Another tester is connected
+diag_no_answer = No answer (ignition off?)
+diag_via_gateway = via the gateway
+diag_via_most = via the head unit's MOST tunnel
+diag_rate = {1} answers/s
+diag_standard = Standard values: {1}
+diag_defs = Definitions in use: {1}
+phone_page = Phone page
+phone_on = On the NBT Manager phone app
+phone_off = Not available: use the report's QR code
+history_log = History on the head unit
+version = Version
+read_only = Read only: never codes, clears or actuates anything.
+not_bmw = Not a BMW product.
+demo_banner = Simulated data: not your car

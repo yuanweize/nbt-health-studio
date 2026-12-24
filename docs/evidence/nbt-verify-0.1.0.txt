@@ -1,0 +1,30 @@
+app=healthstudio
+version=0.1.0
+sequence=1
+package_sha256=f262cafb4c95b8e9e7d79c9e35d2491618b792ce22dc7d1816e52c2d88b58019
+format=NBTMGR2
+size=4259908
+stored_size=1284964
+assets_size=30720
+bridge=1.26
+bridge-uses=show,controller,runner
+bridge-optional=status,live-settings,car-data,files,diag,companion
+bridge-files=csv|1|4
+bridge-cds=engine.RPMSpeed,engine.temperature,engine.torque,engine.status,engine.info,driving.speedActual,driving.gear,driving.odometer,driving.parkingBrake,sensors.battery,sensors.fuel,sensors.temperatureExterior,sensors.tirePressureWarning
+bridge-diag=12:read+codes,18:read+codes,19:codes,29:codes,40:codes,60:codes,78:codes
+app=healthstudio
+version=0.1.0
+sequence=1
+package_sha256=2dfab59e07e6fef4333d152bacc025a6279c011bf5a60d941de06c6dac8da6b1
+format=NBTMGR2
+size=4313240
+stored_size=1322917
+assets_size=30720
+bridge=1.26
+bridge-uses=show,controller,runner
+bridge-optional=status,live-settings,car-data,files,diag,companion
+bridge-files=csv|1|4
+bridge-cds=engine.RPMSpeed,engine.temperature,engine.torque,engine.status,engine.info,driving.speedActual,driving.gear,driving.odometer,driving.parkingBrake,sensors.battery,sensors.fuel,sensors.temperatureExterior,sensors.tirePressureWarning
+bridge-diag=12:read+codes,18:read+codes,19:codes,29:codes,40:codes,60:codes,78:codes
+2dfab59e07e6fef4333d152bacc025a6279c011bf5a60d941de06c6dac8da6b1  healthstudio-0.1.0-x86.nbt
+f262cafb4c95b8e9e7d79c9e35d2491618b792ce22dc7d1816e52c2d88b58019  healthstudio-0.1.0.nbt

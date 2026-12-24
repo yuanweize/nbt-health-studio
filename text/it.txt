@@ -1,0 +1,261 @@
+# SPDX-License-Identifier: MPL-2.0
+# Health Studio's texts in it: the same keys as en.txt, in its order
+# language file (this one, English, defines them and their order). `make text`
+# turns them into src/text.hpp / src/text.cpp (the SDK's tools/ui_text.py) and
+# the Chinese and Japanese characters into src/fonts; `make test` fails while
+# either is stale. Units, signal keys and the status line are not here.
+# Translations other than English and Simplified Chinese are first drafts:
+# corrections by native speakers are welcome (CONTRIBUTING.md).
+
+#@ max 40
+app_name = Health Studio
+view_overview = Panoramica
+view_essential = Essenziale
+view_advanced = Avanzato
+view_systems = Sistemi
+view_trends = Andamenti
+view_expert = Esperto
+view_faults = Memoria guasti
+view_trip = Viaggio & tagliando
+view_report = Condividi rapporto
+view_sources = Fonti dati
+
+# Short value names (tiles, lists).
+sig_rpm = Giri motore
+sig_load = Carico motore
+sig_torque = Coppia
+sig_pedal = Acceleratore
+sig_engine_runtime = Tempo di marcia
+sig_engine_state = Motore
+sig_coolant = Liquido raffredd.
+sig_oil_temp = Olio motore
+sig_intake_air = Aria aspirata
+sig_map = Pressione collettore
+sig_baro = Pressione atmosf.
+sig_boost = Sovralimentazione
+sig_boost_target = Turbo richiesto
+sig_maf = Massa d'aria
+sig_egr_cmd = Comando EGR
+sig_rail_pressure = Pressione rail
+sig_fuel_rate = Flusso carburante
+sig_fuel_level = Livello carburante
+sig_fuel_litres = Carburante nel serbatoio
+sig_range = Autonomia
+sig_avg_consumption = Consumo medio
+sig_module_voltage = Tensione di bordo
+sig_battery_charge = Carica batteria
+sig_battery_soh = Stato batteria
+sig_battery_current = Corrente batteria
+sig_egt = Gas di scarico
+sig_dpf_dp = DPF pressione diff.
+sig_dpf_in = DPF ingresso
+sig_dpf_out = DPF uscita
+sig_dpf_soot = DPF fuliggine
+sig_dpf_since = Dalla rigenerazione
+sig_dpf_avg = Tra rigenerazioni
+sig_adblue_level = Livello AdBlue
+sig_speed = Velocità
+sig_gear = Marcia
+sig_gearbox_oil = Olio cambio
+sig_tpms = Controllo pressione
+sig_park_brake = Freno di stazionam.
+sig_ambient = Aria esterna
+sig_odometer = Contachilometri
+sig_mil = Spia guasto
+sig_obd_dtc_count = Codici emissioni
+sig_dist_mil = Km con spia
+sig_dist_clear = Da cancellazione
+sig_day_night = Giorno/notte
+
+sys_engine = Motore
+sys_cooling = Raffreddamento
+sys_lubrication = Lubrificazione
+sys_air = Aria & turbo
+sys_fuel = Carburante
+sys_electrical = Impianto elettrico
+sys_exhaust = Scarico
+sys_drivetrain = Trasmissione
+sys_chassis = Telaio
+sys_climate = Clima
+sys_vehicle = Veicolo
+
+node_intake = Aspiraz.
+node_turbo = Turbo
+node_engine = Motore
+node_fuel = Carburante
+node_cooling = Raffredd.
+node_oil = Olio
+node_exhaust = Scarico
+node_dpf = DPF
+node_scr = SCR
+node_electrical = Elettrico
+node_gearbox = Cambio
+node_chassis = Telaio
+node_obd = OBD
+
+lvl_unknown = Nessun dato
+lvl_absent = Non fornito
+lvl_ok = OK
+lvl_info = Nota
+lvl_warn = Attenzione
+lvl_crit = Critico
+
+q_none = Non disponibile
+q_unsupported = Non su questa auto
+q_live = Live
+q_estimated = Calcolato
+q_stale = Scaduto
+q_sim = Demo
+
+src_none = Nessuna
+src_derived = Calcolato
+src_cds = Dati iDrive
+src_obd = OBD modo 01
+src_uds = UDS standard
+src_builtin = UDS costruttore
+src_definition = File di definizione
+src_demo = Simulazione
+
+drive_parked = Fermo
+drive_moving = In marcia
+drive_unknown = Velocità ignota
+on = Sì
+off = No
+yes = Sì
+no = No
+demo = DEMO
+
+#@ max 120
+rsn_no_data = Ancora nessun valore live da questo sistema.
+rsn_stale = I valori non si aggiornano più; gli ultimi sono in grigio.
+rsn_not_reported = L'auto non fornisce nessuno di questi valori.
+rsn_normal = Tutti i valori live nell'intervallo abituale.
+rsn_above = {1} è sopra l'intervallo abituale.
+rsn_below = {1} è sotto l'intervallo abituale.
+rsn_critical = {1} oltre il limite critico.
+rsn_volt_low_run = Tensione di carica bassa a motore acceso.
+rsn_volt_high_run = Tensione di carica alta: controllare la ricarica.
+rsn_volt_low_rest = Tensione batteria bassa a riposo: ricaricarla.
+rsn_cold_long = Motore ancora freddo dopo molto tempo (termostato?).
+rsn_boost_short = Turbo molto sotto il valore richiesto dal motore sotto carico.
+rsn_regen_overdue = Molto più del solito dall'ultima rigenerazione del DPF.
+rsn_mil = La centralina motore richiede la spia guasto.
+rsn_obd_codes = Sono memorizzati codici guasto delle emissioni.
+rsn_tpms = Il controllo pressione segnala uno stato: controllare le gomme.
+rsn_unit_codes = Voci in memoria guasti: vedi Memoria guasti.
+
+verdict_ok = Tutti i sistemi monitorati OK
+verdict_info = Sistemi OK, con note
+verdict_warn = Serve attenzione
+verdict_crit = Critico: fermarsi e controllare
+verdict_unknown = In attesa dei dati
+counts = {1} live · {2} scaduti
+heuristic = Stima, non una diagnosi.
+
+#@ max 60
+hint_browse = Ruotare: viste · Premere: apri · BACK lungo: esci
+hint_focus = Ruotare: scegli · BACK: indietro
+hint_list = Ruotare: scegli · Inclinare: viste · BACK lungo: esci
+locked_title = Disponibile da fermo
+locked_text = I dettagli si vedono solo ad auto ferma.
+schematic = Schema, non in scala
+window_10min = Ultimi 10 minuti
+min = Min
+max = Max
+mean = Media
+age = Età
+source = Fonte
+quality = Qualità
+range = Intervallo
+guidance = Riferimento
+session = Sessione
+no_signal = Ancora niente da mostrare
+seconds_ago = {1} s fa
+minutes_ago = {1} min fa
+
+#@ max 120
+exp_engine = Giri, carico e coppia dalla centralina motore o da iDrive.
+exp_cooling = Temperatura liquido: in marcia circa 80-110 °C.
+exp_lubrication = L'olio segue il liquido in ritardo: il vero riscaldamento.
+exp_air = La sovralimentazione è pressione collettore meno pressione esterna.
+exp_fuel = Valori carburante da iDrive e dalla centralina motore.
+exp_electrical = Tensione misurata alla centralina motore, non al morsetto batteria.
+exp_exhaust = Valori di scarico e DPF forniti dalla centralina.
+exp_drivetrain = Velocità e marcia; valori del cambio se risponde.
+exp_chassis = Stati forniti da iDrive; i codici non sono decodificati.
+exp_climate = Temperatura esterna secondo iDrive.
+exp_vehicle = Stato avviso emissioni e chilometraggio.
+exp_custom = Un valore dal tuo file di definizione.
+
+#@ max 60
+faults_read = Leggi memoria guasti
+faults_reading = Lettura centraline…
+faults_not_read = Non letta in questa sessione
+faults_none = Nessuna voce nelle centraline
+faults_count = {1} voci da {2} centraline
+faults_locked = Letta solo ad auto ferma.
+faults_unavailable = Diagnosi non disponibile
+faults_never_clear = Health Studio non cancella mai i codici.
+fault_stored = Memorizzato
+fault_pending = In attesa
+fault_active = Attivo
+fault_history = Storico
+fault_obd = Codice emissioni
+fault_unit = Codice centralina
+fault_generic = Generico
+fault_maker = Costruttore
+fault_search = Cerca sul web
+
+trip_current = Viaggio attuale
+trip_none = Ancora nessun viaggio
+trip_distance = Distanza
+trip_duration = Durata
+trip_fuel = Carburante
+trip_max_coolant = Liquido max.
+trip_min_voltage = Tensione min.
+trip_regen = Rigenerazione DPF vista
+trip_recent = Viaggi recenti
+trip_estimated = stimato
+service_oil = Cambio olio
+service_used = {1} % di {2} usati
+service_unset = Non impostato: segnare dopo il cambio olio
+service_mark = Segna cambio olio fatto
+service_confirm = Segnare il cambio olio a {1}?
+dlg_mark = Segna
+dlg_cancel = Annulla
+service_marked = Cambio olio segnato a {1}
+service_locked = Da segnare ad auto ferma
+
+report_title = Rapporto della sessione
+report_scan = Scansiona con un telefono: testo, offline
+report_save = Salva il rapporto
+report_saved = Salvato: report.md nella cartella
+report_failed = Impossibile salvare
+
+src_cardata_title = Dati iDrive
+src_diag_title = Diagnosi motore
+src_granted = Concesso
+src_not_granted = Non concesso da NBT Manager
+src_values = {1} valori
+src_waiting = In attesa di valori
+src_silent = Nessuna variazione
+diag_off = Disattivato
+diag_no_channel = Non disponibile (NBT Manager vecchio o negato)
+diag_searching = Ricerca
+diag_running = Lettura
+diag_no_route = Centralina motore non raggiungibile
+diag_busy = Un altro tester è collegato
+diag_no_answer = Nessuna risposta (quadro spento?)
+diag_via_gateway = tramite il gateway
+diag_via_most = tramite il tunnel MOST
+diag_rate = {1} risposte/s
+diag_standard = Valori standard: {1}
+diag_defs = Definizioni attive: {1}
+phone_page = Pagina telefono
+phone_on = Nell'app NBT Manager
+phone_off = Non disponibile: usa il QR del rapporto
+history_log = Storico sull'unità
+version = Versione
+read_only = Sola lettura: non codifica, cancella o attiva nulla.
+not_bmw = Non è un prodotto BMW.
+demo_banner = Dati simulati: non la tua auto

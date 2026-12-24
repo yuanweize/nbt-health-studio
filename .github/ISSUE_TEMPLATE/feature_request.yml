@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Feature request
+description: A view, a value or a workflow you would like.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes: {label: What would it let you do?}
+    validations: {required: true}
+  - type: textarea
+    id: source
+    attributes: {label: Where would the data come from?, description: "An iDrive car-data name, a standard OBD value, a documented identifier. Health Studio only reads, never writes."}

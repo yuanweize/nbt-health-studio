@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Car compatibility report
+description: Which values your car gives (or not). These reports are how support grows.
+labels: [compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only parked, engine running or ignition on. Read only: Health Studio never writes to the car.
+        **No VIN, no position, no full logs.** The Data sources view and the Expert view are enough.
+  - type: input
+    id: car
+    attributes: {label: Car, placeholder: "F11 530d xDrive, N57D30, 11/2013"}
+    validations: {required: true}
+  - type: input
+    id: build
+    attributes: {label: Head unit and software build, placeholder: "HU_NBT, NBT_..."}
+    validations: {required: true}
+  - type: input
+    id: versions
+    attributes: {label: Health Studio / NBT Manager versions, placeholder: "0.1.0 / 0.54.0"}
+  - type: dropdown
+    id: enet
+    attributes:
+      label: Anything in the OBD port?
+      options: ["Nothing", "ENET cable", "Wi-Fi ENET adapter", "Other dongle"]
+  - type: textarea
+    id: cds
+    attributes: {label: iDrive car data, description: "Data sources: car data line, and which values show Live in Expert with source iDrive car data."}
+  - type: textarea
+    id: diag
+    attributes: {label: Engine diagnostics, description: "Data sources: state, path (gateway / MOST tunnel), standard values count, F150 index."}
+  - type: textarea
+    id: notes
+    attributes: {label: Anything odd (values that look wrong, units, stale values)}

@@ -1,0 +1,8 @@
+# The built-in experimental identifiers (src/core/defs.cpp), as reported in
+# NBTFoundry/nf-gauges for DDE 7.x (incl. D73N57A0/E0) and an 8HP gearbox.
+id,label,unit,ecu,did,pos,type,mul,div,add,min,max,rate
+boost_target_abs,,,12,42C8,1,u16,1,109.225,0,30,500,slow
+dpf_in,,,12,44EF,1,u16,1,31.9683,-50,-49,1200,slow
+dpf_since,,,12,44BF,1,u32,1,1000,0,0,99999,slow
+dpf_avg,,,12,44C7,1,u16,1,1,0,1,9999,slow
+gearbox_oil,,,18,DA12,1,u16,1,1,-48,-47,200,slow

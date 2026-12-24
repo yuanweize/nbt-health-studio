@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MPL-2.0
+# UBSan suppressions for the sanitizer launches (make test-asan). Only
+# third-party code; ours is never suppressed.
+#
+# LVGL 9.6's NEON blend (aarch64 hosts only, e.g. Docker on Apple silicon):
+# `0xFF << 24` on an int in lv_color_to_xrgb888_4. Upstream, harmless on the
+# targets; recorded in docs/engineering-log.md (2026-12-24).
+shift-base:lv_draw_sw_blend_neon_to_rgb888.c

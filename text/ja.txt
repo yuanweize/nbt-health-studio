@@ -1,0 +1,261 @@
+# SPDX-License-Identifier: MPL-2.0
+# Health Studio's texts in ja: the same keys as en.txt, in its order
+# language file (this one, English, defines them and their order). `make text`
+# turns them into src/text.hpp / src/text.cpp (the SDK's tools/ui_text.py) and
+# the Chinese and Japanese characters into src/fonts; `make test` fails while
+# either is stale. Units, signal keys and the status line are not here.
+# Translations other than English and Simplified Chinese are first drafts:
+# corrections by native speakers are welcome (CONTRIBUTING.md).
+
+#@ max 40
+app_name = Health Studio
+view_overview = 概要
+view_essential = 基本
+view_advanced = 詳細
+view_systems = システム
+view_trends = 推移
+view_expert = エキスパート
+view_faults = 故障メモリ
+view_trip = 走行と整備
+view_report = レポート共有
+view_sources = データソース
+
+# Short value names (tiles, lists).
+sig_rpm = エンジン回転数
+sig_load = エンジン負荷
+sig_torque = トルク
+sig_pedal = アクセル
+sig_engine_runtime = 運転時間
+sig_engine_state = エンジン
+sig_coolant = 冷却水
+sig_oil_temp = エンジンオイル
+sig_intake_air = 吸気温度
+sig_map = 吸気圧
+sig_baro = 大気圧
+sig_boost = 過給圧
+sig_boost_target = 目標過給圧
+sig_maf = 吸入空気量
+sig_egr_cmd = EGR指令
+sig_rail_pressure = レール圧
+sig_fuel_rate = 燃料流量
+sig_fuel_level = 燃料残量
+sig_fuel_litres = タンク内燃料
+sig_range = 航続距離
+sig_avg_consumption = 平均燃費
+sig_module_voltage = 電源電圧
+sig_battery_charge = バッテリー充電
+sig_battery_soh = バッテリー健全度
+sig_battery_current = バッテリー電流
+sig_egt = 排気温度
+sig_dpf_dp = DPF差圧
+sig_dpf_in = DPF入口
+sig_dpf_out = DPF出口
+sig_dpf_soot = DPFすす量
+sig_dpf_since = 再生後距離
+sig_dpf_avg = 再生間隔
+sig_adblue_level = AdBlue残量
+sig_speed = 車速
+sig_gear = ギア
+sig_gearbox_oil = ミッション油
+sig_tpms = 空気圧監視
+sig_park_brake = パーキングブレーキ
+sig_ambient = 外気温
+sig_odometer = 総走行距離
+sig_mil = 警告灯
+sig_obd_dtc_count = 排出ガスコード
+sig_dist_mil = 警告灯点灯後
+sig_dist_clear = 消去後距離
+sig_day_night = 昼/夜
+
+sys_engine = エンジン
+sys_cooling = 冷却
+sys_lubrication = 潤滑
+sys_air = 吸気と過給
+sys_fuel = 燃料
+sys_electrical = 電装
+sys_exhaust = 排気とDPF
+sys_drivetrain = 駆動系
+sys_chassis = シャシー
+sys_climate = 空調
+sys_vehicle = 車両
+
+node_intake = 吸気
+node_turbo = ターボ
+node_engine = エンジン
+node_fuel = 燃料
+node_cooling = 冷却
+node_oil = オイル
+node_exhaust = 排気
+node_dpf = DPF
+node_scr = SCR
+node_electrical = 電装
+node_gearbox = 変速機
+node_chassis = シャシー
+node_obd = OBD
+
+lvl_unknown = データなし
+lvl_absent = 非対応
+lvl_ok = 正常
+lvl_info = お知らせ
+lvl_warn = 注意
+lvl_crit = 重大
+
+q_none = 利用不可
+q_unsupported = この車にない
+q_live = ライブ
+q_estimated = 計算値
+q_stale = 古い
+q_sim = デモ
+
+src_none = なし
+src_derived = 計算
+src_cds = iDrive車両データ
+src_obd = OBDモード01
+src_uds = UDS標準
+src_builtin = UDSメーカー
+src_definition = 定義ファイル
+src_demo = シミュレーション
+
+drive_parked = 停車中
+drive_moving = 走行中
+drive_unknown = 車速不明
+on = オン
+off = オフ
+yes = はい
+no = いいえ
+demo = デモ
+
+#@ max 120
+rsn_no_data = このシステムのライブ値はまだありません。
+rsn_stale = 値の更新が止まりました。最後の値を灰色で表示。
+rsn_not_reported = この車はこれらの値を提供しません。
+rsn_normal = すべてのライブ値が目安内です。
+rsn_above = {1}が通常範囲を超えています。
+rsn_below = {1}が通常範囲を下回っています。
+rsn_critical = {1}が重大な限界を超えています。
+rsn_volt_low_run = エンジン運転中の充電電圧が低い。
+rsn_volt_high_run = 充電電圧が高い：充電系を点検。
+rsn_volt_low_rest = 停止時のバッテリー電圧が低い：充電を推奨。
+rsn_cold_long = 長時間運転後もエンジンが冷えたまま（サーモスタット？）。
+rsn_boost_short = 負荷時に過給圧がエンジン目標を大きく下回る。
+rsn_regen_overdue = 前回のDPF再生から通常よりかなり長い。
+rsn_mil = エンジン制御が警告灯を要求しています。
+rsn_obd_codes = 排出ガス故障コードが記録されています。
+rsn_tpms = 空気圧監視が状態を報告：タイヤを点検。
+rsn_unit_codes = 故障メモリに記録あり：故障メモリを参照。
+
+verdict_ok = 監視中の全システム正常
+verdict_info = 正常、お知らせあり
+verdict_warn = 注意が必要
+verdict_crit = 重大：安全に停車し点検
+verdict_unknown = 車両データ待ち
+counts = {1} ライブ · {2} 古い
+heuristic = 目安であり診断ではありません。
+
+#@ max 60
+hint_browse = 回す：表示 · 押す：開く · 長押しBACK：終了
+hint_focus = 回す：選択 · BACK：戻る
+hint_list = 回す：選択 · 傾ける：表示 · BACK長押：終了
+locked_title = 停車中に利用可
+locked_text = 詳細は停車中のみ表示します。
+schematic = 模式図・縮尺なし
+window_10min = 直近10分
+min = 最小
+max = 最大
+mean = 平均
+age = 経過
+source = ソース
+quality = 品質
+range = 範囲
+guidance = 目安
+session = 今回
+no_signal = 表示する値がありません
+seconds_ago = {1}秒前
+minutes_ago = {1}分前
+
+#@ max 120
+exp_engine = 回転数・負荷・トルクはエンジン制御またはiDriveから。
+exp_cooling = 冷却水温：通常走行で約80-110 °C。
+exp_lubrication = 油温は冷却水より遅れて上がり、実際の暖機を示します。
+exp_air = 過給圧＝吸気圧－大気圧。
+exp_fuel = 燃料値はiDriveとエンジン制御から。
+exp_electrical = 電圧はエンジン制御で測定。バッテリー端子ではありません。
+exp_exhaust = エンジン制御が提供する排気とDPFの値。
+exp_drivetrain = 車速とギア。ミッションが応答すればその値も。
+exp_chassis = iDriveの状態値。コードは解読していません。
+exp_climate = iDriveが報告する外気温。
+exp_vehicle = 排出ガス警告状態と走行距離。
+exp_custom = 提供された定義ファイルの値。
+
+#@ max 60
+faults_read = 故障メモリを読む
+faults_reading = 制御ユニット読み取り中…
+faults_not_read = 今回は未読み取り
+faults_none = 応答ユニットに記録なし
+faults_count = {2}ユニットから{1}件
+faults_locked = 故障メモリは停車中のみ読みます。
+faults_unavailable = 診断は利用できません
+faults_never_clear = Health Studioはコードを消去しません。
+fault_stored = 記録
+fault_pending = 保留
+fault_active = 現在
+fault_history = 履歴
+fault_obd = 排出ガスコード
+fault_unit = ユニット故障コード
+fault_generic = 汎用
+fault_maker = メーカー
+fault_search = ウェブ検索
+
+trip_current = 現在の走行
+trip_none = 走行なし
+trip_distance = 距離
+trip_duration = 時間
+trip_fuel = 燃料消費
+trip_max_coolant = 最高冷却水
+trip_min_voltage = 最低電圧
+trip_regen = DPF再生を検出
+trip_recent = 最近の走行
+trip_estimated = 推定
+service_oil = オイル交換
+service_used = {2}の{1} %を使用
+service_unset = 未設定：交換後に記録
+service_mark = オイル交換を記録
+service_confirm = {1}でオイル交換を記録しますか？
+dlg_mark = 記録
+dlg_cancel = キャンセル
+service_marked = {1}でオイル交換を記録済み
+service_locked = 停車中に記録
+
+report_title = 今回のレポート
+report_scan = スマホで読取：テキスト、オフライン
+report_save = レポートを保存
+report_saved = 保存済み：フォルダのreport.md
+report_failed = 保存できません
+
+src_cardata_title = iDrive車両データ
+src_diag_title = エンジン診断
+src_granted = 許可
+src_not_granted = NBT Managerが未許可
+src_values = {1}項目
+src_waiting = 値を待機中
+src_silent = 変化の報告なし
+diag_off = 設定でオフ
+diag_no_channel = 利用不可（NBT Managerが古いか未許可）
+diag_searching = 検索中
+diag_running = 読み取り中
+diag_no_route = エンジン制御に届きません
+diag_busy = 他のテスターが接続中
+diag_no_answer = 応答なし（イグニッションオフ？）
+diag_via_gateway = ゲートウェイ経由
+diag_via_most = MOSTトンネル経由
+diag_rate = {1} 応答/秒
+diag_standard = 標準値：{1}
+diag_defs = 使用中の定義：{1}
+phone_page = スマホページ
+phone_on = NBT Managerアプリ内
+phone_off = 利用不可：レポートのQRを使用
+history_log = 車載履歴
+version = バージョン
+read_only = 読み取り専用：消去や作動はしません。
+not_bmw = BMWの製品ではありません。
+demo_banner = 模擬データ：お客様の車ではありません

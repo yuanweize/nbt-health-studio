@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: MPL-2.0
+# Health Studio's package description for tools/package.py (NBTFoundry/manager):
+# one argument per line. `make package` and the release workflow add the
+# version, sequence, key, output, platform (x86: qnx6.5-x86) and payload.
+#
+# Bridge 1.26: a module for the manager's nbt-runner (runner), which passes it
+# the diagnostics; it draws on the manager's surface (show) and turns views with
+# the controller. Everything else is optional and degrades cleanly when an
+# older manager or the car does not offer it (docs/compatibility.md).
+#
+# Least privilege, read only:
+#  - diag: `read` (22 identifiers, OBD 01) on the engine computer and the
+#    gearbox, `codes` (19 fault memory, OBD 03/07) on the units Health Studio
+#    reads faults from. Never `clear`, `control` or `drive`: the package cannot
+#    clear a code or actuate anything. Must equal DiagWorker::kFaultUnits
+#    (tests/test_healthstudio.py checks).
+#  - car-data: the 13 iDrive names src/core/cds.cpp reads, in that order (the
+#    manager takes 16 names and 255 bytes at most). No VIN, no position.
+#  - files: definition files (csv) the owner sends from the phone.
+#  - companion: the phone page. status: the status line.
+--app
+healthstudio
+--compat
+nbt_6.5_armv7
+--bridge
+1.26
+--bridge-uses
+show,controller,runner
+--bridge-optional
+status,live-settings,car-data,files,diag,companion
+--bridge-diag
+12:read+codes,18:read+codes,19:codes,29:codes,40:codes,60:codes,78:codes
+--bridge-cds
+engine.RPMSpeed,engine.temperature,engine.torque,engine.status,engine.info,driving.speedActual,driving.gear,driving.odometer,driving.parkingBrake,sensors.battery,sensors.fuel,sensors.temperatureExterior,sensors.tirePressureWarning
+--bridge-files
+csv|1|4
+# Settings: key|Label|default|choices (NBT Manager shows them on the phone).
+--setting
+source|Data source|auto|auto,cardata,demo,demo-parked,demo-warning,demo-nodata
+--setting
+units|Units|metric|metric,imperial
+--setting
+pressure|Boost pressure in|bar|bar,kpa,psi
+--setting
+start_view|Start with|overview|overview,essential,advanced
+--setting
+advanced|Advanced set|engine|engine,diesel,thermal
+--setting
+display|Display|auto|auto,day,night
+--setting
+bus_rate|Diagnostic requests|gentle|gentle,normal
+--setting
+oil_interval|Oil service every km|15000|10000,15000,20000,25000,30000
+--setting
+history|Keep history on the car|on|on,off
+--setting
+experimental|Manufacturer values|on|on,off
+--setting
+debug_log|Debug log|off|off,on
+# What the phone app shows before an install (NBT Manager's PROTOCOL.md,
+# "Package information").
+--property
+Licence|MPL-2.0; LVGL MIT; Montserrat, Noto Sans CJK OFL-1.1
+--text
+Vehicle health, live data, trends and fault memory. Read only.
+--text
+Never clears codes or actuates. Details only when parked.
+--text
+Not a BMW product. Source and licences: see the project README.
+--icon
+release/icon.png
+--name
+Health Studio
