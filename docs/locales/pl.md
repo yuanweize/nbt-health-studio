@@ -27,8 +27,8 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 ![NBT Health Studio](../screens/en/overview.png)
 
 | **Przegląd i zakres kontroli** | **Przegląd z wykrytymi problemami** |
-| ![Przegląd i zakres kontroli](../screens/en/overview-standard.png) | ![Przegląd z wykrytymi problemami](../screens/en/overview-warning.png) |
 | --- | --- |
+| ![Przegląd i zakres kontroli](../screens/en/overview-standard.png) | ![Przegląd z wykrytymi problemami](../screens/en/overview-warning.png) |
 | **Akumulator i ładowanie** | **Układ oczyszczania spalin Diesla** |
 | ![Akumulator i ładowanie](../screens/en/battery.png) | ![Układ oczyszczania spalin Diesla](../screens/en/diesel.png) |
 | **Regeneracja DPF** | **Systemy** |
