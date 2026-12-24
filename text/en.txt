@@ -431,3 +431,21 @@ service_no_clock = The head unit's clock is not set
 #@ max 120
 service_brake_confirm = Brake fluid changed today? The reminder uses generic 2-year guidance; the car's own service display decides.
 service_owner_note = Owner's reminders, not BMW's service data (not readable here).
+
+#@ max 40
+dev_mode = Developer diagnostics
+
+#@ max 120
+dev_prompt = Enable detailed read-only diagnostics for a passenger? No vehicle writes. Choose later to stay off.
+
+#@ max 40
+dev_enable = Enable
+
+#@ max 40
+dev_keep_off = Keep off
+
+#@ max 40
+dev_later = Later
+
+#@ max 120
+dev_passenger = Passenger only. No new requests; displays existing readings.

@@ -148,7 +148,7 @@ tools/dev.sh demo             # 演示视频（英文、中文）输出到 dist/
 4. NBT Manager 会先进行一次无界面的健康检查，然后才会列出该应用。之后从 App Manager 启动。
 
 **卸载：**在 NBT Manager（手机应用或车机屏幕）中移除 Health Studio。这会同时删除它在车机上的数据：历史记录、行程、保养标记和报告。
-**回退：**用同样方式安装旧版安装包即可（[0.2.0 发布页](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0)保留其安装包）；NBT Manager 允许以任意序号安装应用，包括更旧的版本。新版本的数据旧版仍可读取：0.2.0 读取机油标记，忽略它不认识的制动液记录（若在 0.2.0 中重新标记机油，该记录会被丢弃）。
+**回退：**[0.2.0 发布页](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0)保留其安装包。使用 **NBT Manager 0.55.0 或更新版本**时，用同样方式从手机发送旧版安装包并在车机上确认即可。更早的 NBT Manager 会在手机端拒绝旧版本（“not newer than the installed”，上游已在 0.55.0 修复，提交 `0d7cd85`）：需先删除 Health Studio（会同时删除其数据），再安装 0.2.0。新版本的数据旧版仍可读取：0.2.0 读取机油标记，忽略它不认识的制动液记录（若在 0.2.0 中重新标记机油，该记录会被丢弃）。
 **不改动其他任何东西：**Health Studio 不添加自己的插件、编码、服务或开机项，安装完全由 NBT Manager 负责。
 
 ## 设置

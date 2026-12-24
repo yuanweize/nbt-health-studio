@@ -431,3 +431,21 @@ service_no_clock = ヘッドユニットの時計が未設定です
 #@ max 120
 service_brake_confirm = 今日ブレーキ液を交換しましたか？通知は一般的な2年周期。車両の表示が優先です。
 service_owner_note = 所有者の通知であり、BMW のサービスデータではありません（ここでは読めません）。
+
+#@ max 40
+dev_mode = 開発者診断
+
+#@ max 120
+dev_prompt = 同乗者向け読み取り専用の詳細診断を有効にしますか？車両への書き込みなし。
+
+#@ max 40
+dev_enable = 有効にする
+
+#@ max 40
+dev_keep_off = 無効のまま
+
+#@ max 40
+dev_later = 後で
+
+#@ max 120
+dev_passenger = 同乗者専用。新規要求なし、既存の値を表示。

@@ -300,6 +300,29 @@ int Journal::recent_sessions(SessionSummary* out, int cap) const {
   return n;
 }
 
+int Journal::load_developer_mode() const {
+  if (!enabled()) return kDevUnchosen;
+  char p[256], line[16] = {};
+  path(p, sizeof(p), "developer-mode.txt");
+  FILE* f = fopen(p, "r");
+  if (!f) return kDevUnchosen;
+  const bool ok = fgets(line, sizeof(line), f) && fgetc(f) == EOF;
+  fclose(f);
+  return ok && !strcmp(line, "on\n") ? kDevOn : ok && !strcmp(line, "off\n") ? kDevOff : kDevUnchosen;
+}
+
+bool Journal::save_developer_mode(int mode) {
+  if (!enabled() || (mode != kDevOn && mode != kDevOff)) return false;
+  char p[256], tmp[256];
+  path(p, sizeof(p), "developer-mode.txt");
+  path(tmp, sizeof(tmp), "developer-mode.txt.new");
+  FILE* f = fopen(tmp, "w");
+  if (!f) return false;
+  const bool wrote = fputs(mode == kDevOn ? "on\n" : "off\n", f) >= 0;
+  const bool closed = fclose(f) == 0;
+  return wrote && closed && rename(tmp, p) == 0;
+}
+
 bool Journal::load_service(Service* s) const {
   s->oil_done_km = -1;
   s->oil_done_wall = 0;

@@ -431,3 +431,21 @@ service_no_clock = El reloj de la unidad no está ajustado
 #@ max 120
 service_brake_confirm = ¿Líquido de frenos cambiado hoy? El aviso sigue la pauta genérica de 2 años; decide el indicador de servicio.
 service_owner_note = Avisos del propietario, no datos de servicio de BMW (no legibles aquí).
+
+#@ max 40
+dev_mode = Diagnóstico de desarrollo
+
+#@ max 120
+dev_prompt = ¿Activar diagnóstico detallado de solo lectura para el pasajero? Sin escritura. Más tarde queda apagado.
+
+#@ max 40
+dev_enable = Activar
+
+#@ max 40
+dev_keep_off = Dejar apagado
+
+#@ max 40
+dev_later = Más tarde
+
+#@ max 120
+dev_passenger = Solo pasajero. Sin nuevas solicitudes.

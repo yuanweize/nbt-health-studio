@@ -431,3 +431,21 @@ service_no_clock = L'horloge de l'unité n'est pas réglée
 #@ max 120
 service_brake_confirm = Liquide de frein changé aujourd'hui ? Le rappel suit la règle générale de 2 ans ; l'affichage d'entretien décide.
 service_owner_note = Rappels du propriétaire, pas les données d'entretien BMW (illisibles ici).
+
+#@ max 40
+dev_mode = Diagnostic développeur
+
+#@ max 120
+dev_prompt = Activer le diagnostic détaillé en lecture seule pour le passager ? Aucun écrit. Plus tard = arrêt.
+
+#@ max 40
+dev_enable = Activer
+
+#@ max 40
+dev_keep_off = Laisser désactivé
+
+#@ max 40
+dev_later = Plus tard
+
+#@ max 120
+dev_passenger = Passager uniquement. Aucune nouvelle requête.

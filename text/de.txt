@@ -431,3 +431,21 @@ service_no_clock = Die Uhr des Head Units ist nicht gestellt
 #@ max 120
 service_brake_confirm = Bremsflüssigkeit heute gewechselt? Die Erinnerung folgt allgemein 2 Jahren; die Serviceanzeige des Autos entscheidet.
 service_owner_note = Erinnerungen des Besitzers, keine BMW-Servicedaten (hier nicht lesbar).
+
+#@ max 40
+dev_mode = Entwicklerdiagnose
+
+#@ max 120
+dev_prompt = Detaillierte Nur-Lese-Diagnose für Beifahrer aktivieren? Kein Schreiben. Später bleibt aus.
+
+#@ max 40
+dev_enable = Aktivieren
+
+#@ max 40
+dev_keep_off = Aus lassen
+
+#@ max 40
+dev_later = Später
+
+#@ max 120
+dev_passenger = Nur Beifahrer. Keine neuen Anfragen; vorhandene Werte.

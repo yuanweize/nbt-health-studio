@@ -234,6 +234,8 @@ int main(int argc, char** argv) {
   load_definitions(lifecycle, cfg.experimental, &defs);
   Journal journal;
   if (user) journal.open(lifecycle.data_dir(), cfg.history);
+  int developer_mode = journal.load_developer_mode();
+  bool developer_prompted = false;
   Service service;
   journal.load_service(&service);
   CdsReader cds;
@@ -311,6 +313,7 @@ int main(int argc, char** argv) {
   st.report_text = report_text;
   st.units = cfg.units;
   st.demo = cfg.mode == kModeDemo && !replay;
+  st.developer_mode = developer_mode;
   st.replay = replay != NULL;
   st.diag = diag.status();
   st.caps = &caps;
@@ -373,6 +376,14 @@ int main(int argc, char** argv) {
           nbt::app::log_info("report %s", report_saved > 0 ? "saved" : "not saved");
           break;
         }
+        case kCmdDevOn:
+        case kCmdDevOff:
+          if (health.drive == kDriveParked) {
+            developer_mode = cmd == kCmdDevOn ? kDevOn : kDevOff;
+            nbt::app::log_info("developer mode %s: %s", developer_mode == kDevOn ? "on" : "off",
+                               journal.save_developer_mode(developer_mode) ? "saved" : "session only");
+          }
+          break;
         case kCmdNextAdvanced: screens.set_advanced((screens.advanced_set() + 1) % kAdvSetCount); break;
         default: break;
       }
@@ -469,6 +480,7 @@ int main(int argc, char** argv) {
       st.diag_enabled = diag_enabled;
       st.dtc_count = dtc_count;
       st.companion = phone.available();
+      st.developer_mode = developer_mode;
       st.history_on = journal.enabled() && cfg.history;
       st.trip_count = trip_count;
       st.service = service;
@@ -476,7 +488,21 @@ int main(int argc, char** argv) {
       st.oil_interval_km = cfg.oil_interval;
       st.report_saved = report_saved;
       screens.update(st);
-      if (phone.update(st) == kCmdReadFaults) read_faults(cfg, health, &diag, dtcs, &dtc_count, &demo_faults_read);
+      if (user && !st.demo && !st.replay && !developer_prompted && developer_mode == kDevUnchosen &&
+          health.drive == kDriveParked) {
+        developer_prompted = true;
+        screens.prompt_developer();
+        screens.update(st);
+      }
+      const Command phone_cmd = phone.update(st);
+      if (phone_cmd == kCmdReadFaults) read_faults(cfg, health, &diag, dtcs, &dtc_count, &demo_faults_read);
+      if (phone_cmd == kCmdDevOn || phone_cmd == kCmdDevOff) {
+        if (health.drive == kDriveParked) {
+          developer_mode = phone_cmd == kCmdDevOn ? kDevOn : kDevOff;
+          nbt::app::log_info("developer mode %s: %s", developer_mode == kDevOn ? "on" : "off",
+                             journal.save_developer_mode(developer_mode) ? "saved" : "session only");
+        }
+      }
       status_line(snap, health, cfg.mode == kModeDemo, status, sizeof(status));
 
     }

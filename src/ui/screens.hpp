@@ -76,6 +76,7 @@ struct UiState {
   const Dtc* dtcs;
   int dtc_count;
   bool companion;
+  int developer_mode;
   bool history_on;
   const Trip* trip;
   const TripRow* trips;
@@ -97,7 +98,7 @@ struct UiState {
   int session_count;
 };
 
-enum Command { kCmdNone, kCmdQuit, kCmdReadFaults, kCmdMarkService, kCmdMarkBrake, kCmdSaveReport, kCmdNextAdvanced };
+enum Command { kCmdNone, kCmdQuit, kCmdReadFaults, kCmdMarkService, kCmdMarkBrake, kCmdSaveReport, kCmdNextAdvanced, kCmdDevOn, kCmdDevOff };
 
 class Screens {
  public:
@@ -109,6 +110,7 @@ class Screens {
   bool rebuild(lv_obj_t* screen, int w, int h, bool night);
   int view() const { return view_; }
   void set_view(int view);
+  void prompt_developer();
   /* Whether the current view is one of the kit's Pages (main shows page()). */
   bool is_page_view() const { return view_is_page(view_); }
   nbt::ui::Page& page() { return page_; }

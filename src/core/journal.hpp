@@ -53,6 +53,8 @@ struct ReportContext {
   const ChargeView* charge;
 };
 
+enum DeveloperMode { kDevUnchosen, kDevOff, kDevOn };
+
 class Journal {
  public:
   Journal();
@@ -72,6 +74,8 @@ class Journal {
   /* The current session (when it has rows), then the finished ones, newest
    * first (at most 20). */
   int recent_sessions(SessionSummary* out, int cap) const;
+  int load_developer_mode() const;
+  bool save_developer_mode(int mode);
   bool load_service(Service* s) const;
   bool save_service(const Service& s);
   /* Writes report.md; `text` receives a short plain summary (the QR code's

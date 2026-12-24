@@ -14,7 +14,7 @@ using namespace healthstudio;
 
 namespace {
 
-enum Tab { kTabOverview, kTabLive, kTabDiesel, kTabBattery, kTabFaults, kTabTrip, kTabVehicle, kTabs };
+enum Tab { kTabOverview, kTabLive, kTabDiesel, kTabBattery, kTabFaults, kTabTrip, kTabVehicle, kTabDeveloper, kTabs };
 
 /* The companion takes 1-120 bytes without tabs or control characters. */
 void clean(char* s) {
@@ -55,7 +55,9 @@ Command PhonePage::update(const UiState& s) {
   if (!companion_.available()) return kCmdNone;
   Command cmd = kCmdNone;
   const char* tabs[kTabs] = {tr(T_VIEW_OVERVIEW), tr(T_Q_LIVE),    tr(T_VIEW_DIESEL), tr(T_VIEW_BATTERY),
-                             tr(T_VIEW_FAULTS),   tr(T_VIEW_TRIP), tr(T_SRC_PROFILE)};
+                             tr(T_VIEW_FAULTS),   tr(T_VIEW_TRIP), tr(T_SRC_PROFILE), tr(T_DEV_MODE)};
+  const char* systems[kSysCount];
+  for (int k = 0; k < kSysCount; ++k) systems[k] = system_text(k);
   for (nbt::app::Companion::Event e; companion_.next(&e);) {
     unsigned first = 0;
     if (nbt::app::Companion::window(e, &first)) {
@@ -63,6 +65,18 @@ Command PhonePage::update(const UiState& s) {
     } else if (!strcmp(e.id, "tab")) {
       for (int i = 0; i < kTabs; ++i)
         if (!strcmp(e.value, tabs[i])) tab_ = i, first_ = 0;
+    } else if (!strcmp(e.id, "dev-on") && s.health->drive == kDriveParked) {
+      cmd = kCmdDevOn;
+    } else if (!strcmp(e.id, "dev-off") && s.health->drive == kDriveParked) {
+      cmd = kCmdDevOff;
+    } else if (!strcmp(e.id, "dev-later")) {
+      prompt_later_ = true;
+    } else if (!strcmp(e.id, "system") && s.developer_mode == kDevOn) {
+      for (int k = 0; k < kSysCount; ++k)
+        if (!strcmp(e.value, systems[k])) system_ = k, first_ = 0, selected_ = -1;
+    } else if (!strcmp(e.id, "catalog") && s.developer_mode == kDevOn) {
+      const int i = signal_by_key(e.value);
+      if (i >= 0 && signal_def(i).system == system_) selected_ = i;
     } else if (!strcmp(e.id, "read")) {
       cmd = kCmdReadFaults;
     }
@@ -76,6 +90,12 @@ Command PhonePage::update(const UiState& s) {
   char line[128];
   snprintf(line, sizeof(line), "%s%s", tr(T_APP_NAME), s.demo ? " · DEMO" : s.replay ? " · REPLAY" : "");
   companion_.title(line);
+  if (s.developer_mode == kDevUnchosen && !prompt_later_ && s.health->drive == kDriveParked) {
+    companion_.text(tr(T_DEV_PROMPT));
+    companion_.button("dev-on", tr(T_DEV_ENABLE));
+    companion_.button("dev-off", tr(T_DEV_KEEP_OFF));
+    companion_.button("dev-later", tr(T_DEV_LATER));
+  }
   companion_.choice("tab", tr(T_VIEW_OVERVIEW), tabs[tab_], tabs, kTabs);
   if (s.demo) companion_.text(tr(T_DEMO_BANNER));
   if (s.replay) companion_.text(tr(T_REPLAY_BANNER));
@@ -259,6 +279,37 @@ Command PhonePage::update(const UiState& s) {
         clean(line);
         companion_.text(line);
       }
+      break;
+    }
+    case kTabDeveloper: {
+      companion_.text(tr(T_DEV_PASSENGER));
+      companion_.text(tr(s.developer_mode == kDevOn ? T_ON : T_OFF));
+      if (h.drive == kDriveParked) {
+        if (s.developer_mode != kDevOn) companion_.button("dev-on", tr(T_DEV_ENABLE));
+        if (s.developer_mode != kDevOff) companion_.button("dev-off", tr(T_DEV_KEEP_OFF));
+      }
+      if (s.developer_mode != kDevOn) break;
+      companion_.choice("system", tr(T_SRC_PROFILE), systems[system_], systems, kSysCount);
+      if (selected_ >= 0) {
+        value_line(s, selected_, line, sizeof(line));
+        companion_.text(line);
+        companion_.text(source_text(sn.r[selected_].source));
+        companion_.text(signal_def(selected_).key);
+      }
+      static char texts[kSignalCount][120];
+      nbt::app::Companion::Row rows[kSignalCount];
+      unsigned total = 0;
+      for (int i = 0; i < kSignalCount; ++i) {
+        if (signal_def(i).system != system_ || (signal_is_custom(i) && !sn.r[i].time_ms)) continue;
+        char value[192];
+        value_line(s, i, value, sizeof(value));
+        nbt::ui::utf8_copy(texts[total], sizeof(texts[total]) - 1, value);
+        rows[total].key = signal_def(i).key;
+        rows[total].text = texts[total];
+        ++total;
+      }
+      if (first_ >= total) first_ = 0;
+      if (total) companion_.list("catalog", tr(T_VIEW_EXPERT), total, first_, rows + first_, total - first_);
       break;
     }
     default: {

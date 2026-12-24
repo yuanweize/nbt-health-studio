@@ -148,7 +148,7 @@ You need NBT Manager installed and working on the head unit ([NBTFoundry install
 4. NBT Manager runs a health check (no screen) before it lists the app. Start it from App Manager.
 
 **Uninstall:** remove Health Studio in NBT Manager (phone app or car screen). This also deletes its data on the head unit: history, trips, service mark and reports.
-**Roll back:** install the older package the same way (the [0.2.0 release](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0) keeps its packages). NBT Manager accepts an application at any sequence, older ones included. Data from a newer version stays readable: 0.2.0 reads the oil mark and ignores the brake-fluid line (it drops that line if it saves a new oil mark).
+**Roll back:** the [0.2.0 release](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0) keeps its packages. With **NBT Manager 0.55.0 or later**, send the older package from the phone the same way and approve it on the car. Older managers refuse it from the phone ("not newer than the installed", fixed upstream in 0.55.0, commit `0d7cd85`): remove Health Studio first, which deletes its data, then install 0.2.0. Data from a newer version stays readable: 0.2.0 reads the oil mark and ignores the brake-fluid line (it drops that line if it saves a new oil mark).
 **Nothing else changes:** Health Studio adds no plugin, coding, service or startup entry of its own. NBT Manager owns installation.
 
 ## Settings

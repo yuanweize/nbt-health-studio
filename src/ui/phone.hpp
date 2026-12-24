@@ -15,7 +15,7 @@ namespace hs {
 
 class PhonePage {
  public:
-  PhonePage() : tab_(0), first_(0), next_ms_(0) {}
+  PhonePage() : tab_(0), first_(0), next_ms_(0), system_(0), selected_(-1), prompt_later_(false) {}
   bool init() { return companion_.init(); }
   bool available() const { return companion_.available(); }
   /* Publishes at most twice a second; returns a command from the phone. */
@@ -26,6 +26,8 @@ class PhonePage {
   int tab_;
   unsigned first_;
   uint64_t next_ms_;
+  int system_, selected_;
+  bool prompt_later_;
 };
 
 }  // namespace hs

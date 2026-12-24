@@ -431,3 +431,21 @@ service_no_clock = 车机时钟未设置
 #@ max 120
 service_brake_confirm = 今天已更换制动液？提醒按通用的 2 年周期，以车辆自身的保养显示为准。
 service_owner_note = 车主自设提醒，并非 BMW 保养数据（此处无法读取）。
+
+#@ max 40
+dev_mode = 开发者诊断
+
+#@ max 120
+dev_prompt = 启用副驾驶详细只读诊断？不会写入车辆。稍后选择则保持关闭。
+
+#@ max 40
+dev_enable = 启用
+
+#@ max 40
+dev_keep_off = 保持关闭
+
+#@ max 40
+dev_later = 稍后
+
+#@ max 120
+dev_passenger = 仅副驾驶使用。无新增请求，显示已有数据。

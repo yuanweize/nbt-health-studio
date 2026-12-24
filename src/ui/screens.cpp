@@ -886,6 +886,23 @@ void Screens::set_view(int view) {
   show_layer(view_);
 }
 
+void Screens::prompt_developer() {
+  if (drive_ != kDriveParked) return;
+  set_view(kViewSources);
+  dialog_ = nbt::ui::Dialog();
+  dialog_.title = tr(T_DEV_MODE);
+  dialog_.text = tr(T_DEV_PROMPT);
+  dialog_.lines = 4;
+  dialog_.items[0] = tr(T_DEV_ENABLE);
+  dialog_.items[1] = tr(T_DEV_KEEP_OFF);
+  dialog_.items[2] = tr(T_DEV_LATER);
+  dialog_.item_count = 3;
+  dialog_.focus = 2;
+  dialog_open_ = true;
+  dialog_kind_ = 3;
+  page_.dialog = &dialog_;
+}
+
 void Screens::set_advanced(int set) { adv_set_ = set >= 0 && set < kAdvSetCount ? set : 0; }
 
 bool Screens::focusable() const {
@@ -973,6 +990,8 @@ Command Screens::on_action(const nbt::ui::Action& a, const UiState& s) {
     if (a.kind == Action::kAnswer) {
       dialog_open_ = false;
       page_.dialog = NULL;
+      if (dialog_kind_ == 3)
+        return drive_ != kDriveParked ? kCmdNone : a.index == 0 ? kCmdDevOn : a.index == 1 ? kCmdDevOff : kCmdNone;
       if (a.index != 0) return kCmdNone;
       return dialog_kind_ == 0 ? kCmdMarkService : dialog_kind_ == 2 ? kCmdMarkBrake : kCmdNone;
     }
@@ -990,6 +1009,10 @@ Command Screens::on_action(const nbt::ui::Action& a, const UiState& s) {
       else if (a.event.key == kNavRight) step_view(1, s);
       return kCmdNone;
     case Action::kChoose:
+      if (view_ == kViewSources && a.index == 0 && drive_ == kDriveParked) {
+        prompt_developer();
+        return kCmdNone;
+      }
       if (view_ == kViewFaults && a.index > 0) {
         open_fault_dialog(s, static_cast<int>(a.index) - 1);
         return kCmdNone;
@@ -2114,6 +2137,8 @@ void Screens::fill_sources(const UiState& s) {
   page_.hint = tr(T_HINT_LIST);
   items_.clear();
   char v[128], n[16];
+  if (drive_ == kDriveParked)
+    items_.add(tr(T_DEV_MODE), kItemAction, tr(s.developer_mode == kDevOn ? T_ON : T_OFF));
   if (s.demo) items_.add(tr(T_SRC_DEMO), kItemEntry, tr(T_DEMO_BANNER), kItemWarn);
   if (s.replay) items_.add(tr(T_SRC_REPLAY), kItemEntry, tr(T_REPLAY_BANNER), kItemWarn);
   /* The vehicle as understood: profile, then what is fitted and how known. */
@@ -2185,6 +2210,7 @@ void Screens::fill_sources(const UiState& s) {
   page_.line_count = 2;
   page_.items = &items_;
   page_.detail_x = 230;
+  page_.dialog = dialog_open_ ? &dialog_ : NULL;
   page_.focus = page_focus_[kViewSources];
   if (page_.focus >= items_.count()) page_.focus = 0;
 }

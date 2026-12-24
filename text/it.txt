@@ -431,3 +431,21 @@ service_no_clock = L'orologio dell'unità non è impostato
 #@ max 120
 service_brake_confirm = Liquido freni cambiato oggi? Il promemoria segue la regola generica di 2 anni; decide l'indicatore di servizio.
 service_owner_note = Promemoria del proprietario, non dati di servizio BMW (non leggibili qui).
+
+#@ max 40
+dev_mode = Diagnostica sviluppatore
+
+#@ max 120
+dev_prompt = Attivare la diagnostica dettagliata in sola lettura per il passeggero? Nessuna scrittura. Dopo = off.
+
+#@ max 40
+dev_enable = Attiva
+
+#@ max 40
+dev_keep_off = Lascia spento
+
+#@ max 40
+dev_later = Dopo
+
+#@ max 120
+dev_passenger = Solo passeggero. Nessuna nuova richiesta.
