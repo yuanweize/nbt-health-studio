@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 # NBTFoundry community catalog: submission notes
 
-NBTFoundry builds community applications from their source, signs them with its apps key and lists them (`NBTFoundry/community-apps`, pull request). Health Studio is an independent project: it is not NBTFoundry's, and an entry there does not make it so. **Status (0.3.0): materials ready, not submitted.** The repository is public ([yuanweize/nbt-health-studio](https://github.com/yuanweize/nbt-health-studio)) with a tagged pre-release; still missing is a car report (below). Submitting is the owner's decision.
+NBTFoundry builds community applications from their source, signs them with its apps key and lists them (`NBTFoundry/community-apps`, pull request). Health Studio is an independent project: it is not NBTFoundry's, and an entry there does not make it so. **Status (0.3.0): [submitted for community review, PR #32](https://github.com/NBTFoundry/community-apps/pull/32).** Review and upstream signing are pending; no claim of catalog acceptance. The repository is public ([yuanweize/nbt-health-studio](https://github.com/yuanweize/nbt-health-studio)) with a tagged pre-release; still missing is a car report (below). The owner authorized submitting for review before real-car validation, with that limitation explicitly stated in the PR.
 
 ## Checklist
 - [x] Public repository, MPL-2.0, tag `v0.3.0`, `release/sdk.ref` a full commit (`cf21a82…`, on NBTFoundry/sdk main).
@@ -19,7 +19,7 @@ NBTFoundry builds community applications from their source, signs them with its 
 
 ## Entry: `apps/healthstudio.json` (pull request to NBTFoundry/community-apps)
 
-Format as of 2026-12-24 (re-check their README before submitting). Ready to submit as it stands for 0.3.0 (`v0.3.0` = `24af7d2`):
+Format as of 2026-12-24 (re-check their README before submitting). Submitted for 0.3.0 (`v0.3.0` = `24af7d2`):
 
 ```json
 {

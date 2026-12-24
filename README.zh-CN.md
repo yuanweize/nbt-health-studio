@@ -9,8 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <b>简体中文</b>
+  <a href="README.md">English</a> · <b>简体中文</b> · <a href="docs/locales/de.md">Deutsch</a> · <a href="docs/locales/fr.md">Français</a> · <a href="docs/locales/it.md">Italiano</a> · <a href="docs/locales/es.md">Español</a> · <a href="docs/locales/ja.md">日本語</a> · <a href="docs/locales/cs.md">Čeština</a> · <a href="docs/locales/pt.md">Português</a> · <a href="docs/locales/ko.md">한국어</a> · <a href="docs/locales/pl.md">Polski</a>
 </p>
+
+[语言覆盖：应用界面与文档的区别](docs/locales/README.md)
 
 <p align="center">
   <a href="https://github.com/yuanweize/nbt-health-studio/releases"><b>下载（预发布版）</b></a> ·

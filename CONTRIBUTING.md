@@ -19,6 +19,8 @@ Open a *Car compatibility report* issue. Park, ignition on or engine idling, ope
 
 `text/<lang>.txt`, the same keys as `text/en.txt`. English and Simplified Chinese are maintained; German, French, Italian, Spanish and Japanese are first drafts and need native review. Limits per block (`#@ max N`) are bytes of UTF-8 (a CJK character is three). Then `make text` (Docker: `tools/dev.sh` image has the fonts) and commit `src/text.*` and `src/fonts`.
 
+Current [language coverage and extension roadmap](docs/locales/README.md) separates UI support from translated guides.
+
 A language NBT Manager does not offer yet (for example Czech) needs a change in the SDK's language list first (`nbt/ui/text.hpp`); open an issue there.
 
 ## Code
