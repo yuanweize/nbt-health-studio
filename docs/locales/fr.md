@@ -16,6 +16,9 @@ Documentation complète localisée pour v0.3.0, à relire par des francophones. 
 
 [Télécharger (préversion)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) · [Langues](README.md)
 
+> v0.4.0 : nouveaux instruments sportifs et diagnostic développeur facultatif en lecture seule pour le passager, activé à l’arrêt. Aucune requête supplémentaire. La galerie et la vidéo ci-dessous restent celles de v0.3.0.
+> [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
+
 ## Démo et galerie
 
 Enregistrement réel de l’application sur ordinateur, anglais, 2 min 16, avec des données simulées ; aucun essai en voiture. Captures anglaises produites par l’application, non des maquettes. Les captures chinoises sont dans le README chinois. Détails uniquement à l’arrêt.

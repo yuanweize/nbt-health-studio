@@ -3,7 +3,7 @@
 
 ## English
 
-**Install (pre-release, at your own risk).** You need NBT Manager working on the head unit. From the [release page](https://github.com/yuanweize/nbt-health-studio/releases) take `healthstudio-0.3.0-x86.nbt` for a classic NBT (software `NBT_…`, e.g. F10/F11 LCI) or `healthstudio-0.3.0.nbt` for an NBT EVO, plus `SHA256SUMS` and `developer-public.pem`; check with `shasum -a 256 -c SHA256SUMS --ignore-missing`. Parked: NBT Manager phone app › Car › Manage › Developer keys › pick `developer-public.pem`, confirm the same fingerprint on the car; then send the `.nbt` from the phone app and approve the install on the car. **Remove:** delete Health Studio in NBT Manager (its data goes with it). **Go back:** with NBT Manager 0.55.0 or later, install the 0.2.0 package the same way; older managers refuse an older version from the phone, so remove Health Studio first (its data goes with it), then install 0.2.0.
+**Install (pre-release, at your own risk).** You need NBT Manager working on the head unit. From the [release page](https://github.com/yuanweize/nbt-health-studio/releases) take `healthstudio-0.4.0-x86.nbt` for a classic NBT (software `NBT_…`, e.g. F10/F11 LCI) or `healthstudio-0.4.0.nbt` for an NBT EVO, plus `SHA256SUMS` and `developer-public.pem`; check with `shasum -a 256 -c SHA256SUMS --ignore-missing`. Parked: NBT Manager phone app › Car › Manage › Developer keys › pick `developer-public.pem`, confirm the same fingerprint on the car; then send the `.nbt` from the phone app and approve the install on the car. **Remove:** delete Health Studio in NBT Manager (its data goes with it). **Go back:** with NBT Manager 0.55.0 or later, install the 0.3.0 package the same way; older managers refuse an older version from the phone, so remove Health Studio first (its data goes with it), then install 0.3.0.
 
 **Controls.** Turn or tilt the iDrive controller to move between views (the dots at the top show where you are; dim dots are locked while moving). Push to open a view's selection (Overview cards, Systems components, Trends values, Expert rows); turn to select; BACK to close the selection; BACK on a view returns to Overview; hold BACK to leave. In list views (Trip & history, Fault memory, Share report, Data sources) turn moves through the rows and tilt changes views. Push (or OPTION) on Advanced switches its set.
 
@@ -24,7 +24,7 @@ filled green = *Checked OK* (its key values are live and within guidance); hollo
 
 ## 简体中文
 
-**安装（预发布版，风险自负）。**车机上需已安装并能正常运行 NBT Manager。从[发布页](https://github.com/yuanweize/nbt-health-studio/releases)下载：经典 NBT（软件版本以 `NBT_…` 开头，例如 F10/F11 LCI）用 `healthstudio-0.3.0-x86.nbt`，NBT EVO 用 `healthstudio-0.3.0.nbt`，另下载 `SHA256SUMS` 与 `developer-public.pem`，用 `shasum -a 256 -c SHA256SUMS --ignore-missing` 校验。驻车后：NBT Manager 手机应用 › Car › Manage › Developer keys › 选择 `developer-public.pem`，在车机上确认指纹一致；再从手机应用发送 `.nbt` 并在车机上确认安装。**卸载：**在 NBT Manager 中删除 Health Studio（其数据一并删除）。**回退：**NBT Manager 0.55.0 或更新版本可用同样方式安装 0.2.0 安装包；更早的版本会在手机端拒绝旧版本，需先删除 Health Studio（数据一并删除），再安装 0.2.0。
+**安装（预发布版，风险自负）。**车机上需已安装并能正常运行 NBT Manager。从[发布页](https://github.com/yuanweize/nbt-health-studio/releases)下载：经典 NBT（软件版本以 `NBT_…` 开头，例如 F10/F11 LCI）用 `healthstudio-0.4.0-x86.nbt`，NBT EVO 用 `healthstudio-0.4.0.nbt`，另下载 `SHA256SUMS` 与 `developer-public.pem`，用 `shasum -a 256 -c SHA256SUMS --ignore-missing` 校验。驻车后：NBT Manager 手机应用 › Car › Manage › Developer keys › 选择 `developer-public.pem`，在车机上确认指纹一致；再从手机应用发送 `.nbt` 并在车机上确认安装。**卸载：**在 NBT Manager 中删除 Health Studio（其数据一并删除）。**回退：**NBT Manager 0.55.0 或更新版本可用同样方式安装 0.2.0 安装包；更早的版本会在手机端拒绝旧版本，需先删除 Health Studio（数据一并删除），再安装 0.2.0。
 
 **操作。**旋转或拨动 iDrive 控制器在视图间切换（顶部圆点表示当前位置；暗色圆点表示行驶中已锁定）。按下进入当前视图的选择模式（总览卡片、系统部件、趋势数值、专家行），旋转进行选择，按返回退出选择；在视图中按返回回到总览；长按返回退出应用。在列表视图（行程与历史、故障存储、分享报告、数据来源）中，旋转在行间移动，拨动切换视图。在进阶视图中按下（或 OPTION）切换数值组。
 
@@ -43,7 +43,7 @@ filled green = *Checked OK* (its key values are live and within guidance); hollo
 **报告。**分享报告页显示一个二维码，内含纯文本摘要，任何手机相机都能离线读取；“将报告保存到车机”会在车机上写入 `report.md`。
 
 
-## Developer diagnostics (development preview)
+## Developer diagnostics (v0.4.0)
 
 When first opening Health Studio and the vehicle is confirmed parked, the optional mode asks for explicit consent. **Enable** permits the additional read-only passenger catalog; **Keep off** remembers an explicit refusal; **Later** keeps it disabled and asks next launch. Change it in Sources while parked. The first-launch prompt never appears while moving or if the drive state is unknown.
 

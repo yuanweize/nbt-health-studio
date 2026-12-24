@@ -16,6 +16,9 @@ v0.3.0의 전체 한국어 README 번역입니다. **현재 한국어 UI는 지�
 
 [다운로드 (프리릴리스)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) · [언어 지원표](README.md)
 
+> v0.4.0: 스포츠 계기판과 동승자용 선택적 읽기 전용 개발자 진단. 정차 중 활성화하며 추가 진단 요청은 없습니다. 아래 갤러리와 비디오는 v0.3.0입니다.
+> [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
+
 ## 영상 및 화면 갤러리
 
 실제 데스크톱 애플리케이션의 영문 녹화 영상(2분 16초)입니다. 시뮬레이션 데이터를 사용했으며 실차 시험이 아닙니다. 아래는 실제 영어 UI 캡처이며 목업이 아닙니다. 중국어 화면은 중국어 README를 참고하세요. 상세 진단 화면은 주차 시에만 이용 가능합니다.

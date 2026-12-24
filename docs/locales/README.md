@@ -17,7 +17,7 @@ Complete localized READMEs are available in eleven languages. The maintained ref
 | Korean `ko` | Not supported by the current SDK | [Full README](ko.md) |
 | Polish `pl` | Not supported by the current SDK | [Full README](pl.md) |
 
-As of v0.3.0 all seven supported catalogs contain the same 393 text IDs. This is coverage, not a claim that every translation has been checked by a native speaker or on a real head unit. English and Simplified Chinese remain the maintained references.
+As of v0.4.0 all seven supported catalogs contain the same 399 text IDs. Each localized README retains the v0.3.0 baseline gallery and adds a clearly marked v0.4.0 summary. This is coverage, not a claim that every translation has been checked by a native speaker or on a real head unit. English and Simplified Chinese remain the maintained references.
 
 ## Extending application languages
 

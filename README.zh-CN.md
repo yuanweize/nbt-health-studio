@@ -21,38 +21,48 @@
 </p>
 
 > **警告：在车机上安装软件可能导致车机损坏（变砖）。** 请先阅读[风险与责任声明](DISCLAIMER.md)。
-> Health Studio 在设计上**严格只读**：从不清除故障码，从不编码、刷写或执行任何动作。详细视图与故障读取**仅在驻车时可用**。
+> Health Studio 在设计上**严格只读**：从不清除故障码，从不编码、刷写或执行任何动作。车机详细视图与主动读取故障**仅在驻车时可用**；已启用的副驾驶手机页可在行驶中查看已有只读参数。
 > 本项目不是宝马产品，与宝马公司（BMW AG）及 NBTFoundry 均无隶属或背书关系。BMW、iDrive、NBT 为 BMW AG 的商标。
 
 <p align="center">
-  <img src="docs/screens/zh/overview.png" alt="总览：一眼看清所有系统健康状态" width="720">
+  <img src="docs/screens/v0.4.0/zh/overview.png" alt="总览：一眼看清所有系统健康状态" width="720">
 </p>
 
 ## 演示视频
 
-**真实桌面应用录屏 · 模拟车辆数据 · 约2分14秒 · 并非实车验证**
+**v0.3.0 真实桌面应用录屏 · 模拟车辆数据 · 约2分14秒 · 并非实车验证**
 
 https://github.com/user-attachments/assets/87c641ec-2997-4597-8ba2-c29de459e897
 
 如 GitHub 客户端不显示播放器：[媒体演示页（中英双语）](https://github.com/yuanweize/nbt-health-studio/issues/1) · [下载 MP4](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-zh.mp4) · [English video](README.md#demo-video)
 
+## v0.4.0 新功能
+
+原创运动风数字仪表：大字车速、精确转速刻度、独立挡位、清晰异常和夜间亮度。开发者诊断默认为关闭，驻车时明确同意才启用；已启用时副驾驶可在配对的 Manager 手机页按 12 个系统分类查看已有只读参数、单位、数据质量及来源，不增加诊断请求。车机复杂页面和主动读取故障的驻车门禁不变，不包含独立手机后台服务。
+
+| 最新仪表（模拟） | 驻车确认（模拟） |
+| --- | --- |
+| ![新仪表](docs/screens/v0.4.0/zh/essential-motorway.png) | ![确认](docs/screens/v0.4.0/zh/developer-opt-in.png) |
+
+[夜间仪表](docs/screens/v0.4.0/night-en/essential-motorway.png) · [验证记录](docs/evidence/hmi-developer-v0.4.0.md)
+
 ## 界面展示
 
-以下为应用自身绘制的中文界面（`make shots`，模拟车辆数据，均带“演示”标记），非概念效果图。点击任意图片可放大，详细诊断界面仅在驻车状态下开放。
+以下为 v0.4.0 应用自身绘制的中文界面（`make shots`，模拟车辆数据，均带“演示”标记），非概念效果图。点击任意图片可放大，详细诊断界面仅在驻车状态下开放。
 
 | 总览：已装备 SCR 但未监测、电气部分检查 | 有异常时的总览 |
 | --- | --- |
-| ![总览与覆盖率](docs/screens/zh/overview-standard.png) | ![带异常的总览](docs/screens/zh/overview-warning.png) |
+| ![总览与覆盖率](docs/screens/v0.4.0/zh/overview-standard.png) | ![带异常的总览](docs/screens/v0.4.0/zh/overview-warning.png) |
 | **电池与充电** | **柴油后处理** |
-| ![电池与充电](docs/screens/zh/battery.png) | ![柴油后处理](docs/screens/zh/diesel.png) |
+| ![电池与充电](docs/screens/v0.4.0/zh/battery.png) | ![柴油后处理](docs/screens/v0.4.0/zh/diesel.png) |
 | **再生中的基础视图** | **系统** |
-| ![再生状态](docs/screens/zh/essential-regen.png) | ![系统示意](docs/screens/zh/systems-standard.png) |
+| ![再生状态](docs/screens/v0.4.0/zh/essential-regen.png) | ![系统示意](docs/screens/v0.4.0/zh/systems-standard.png) |
 | **进阶：柴油组** | **带参考线的趋势** |
-| ![进阶柴油参数](docs/screens/zh/advanced-diesel-regen.png) | ![趋势与参考线](docs/screens/zh/trends.png) |
+| ![进阶柴油参数](docs/screens/v0.4.0/zh/advanced-diesel-regen.png) | ![趋势与参考线](docs/screens/v0.4.0/zh/trends.png) |
 | **故障解释** | **数据来源与车辆配置** |
-| ![故障解释](docs/screens/zh/faults-explain.png) | ![数据来源](docs/screens/zh/sources.png) |
+| ![故障解释](docs/screens/v0.4.0/zh/faults-explain.png) | ![数据来源](docs/screens/v0.4.0/zh/sources.png) |
 | **过期数据灰显并标注** | **行驶中锁定** |
-| ![过期数值](docs/screens/zh/essential-stale.png) | ![行驶锁定](docs/screens/zh/locked-while-moving.png) |
+| ![过期数值](docs/screens/v0.4.0/zh/essential-stale.png) | ![行驶锁定](docs/screens/v0.4.0/zh/locked-while-moving.png) |
 
 真实桌面窗口：[GL 路径](docs/screens/desktop-app-gl.png) · [经典 NBT CPU 帧路径](docs/screens/desktop-app-cpu-frames.png)。视频通过 iDrive 旋钮控制套接字操作（`tools/dev.sh demo`），展示高速行驶、DPF 再生和驻车后的详细视图。**未在实车或 QNX 虚拟机验证。**
 
@@ -96,8 +106,8 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 
 | 车机 | 安装包 | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT，iDrive 4，x86（`NBT_…`），例如配备 Navigation Professional 的 F10/F11 LCI | `healthstudio-0.3.0-x86.nbt` | ✅（CPU 帧路径） | ✅ | — | — |
-| NBT EVO，iDrive 6，ARMv7（`NBTevo_…`） | `healthstudio-0.3.0.nbt` | ✅ | ✅ | — | — |
+| NBT，iDrive 4，x86（`NBT_…`），例如配备 Navigation Professional 的 F10/F11 LCI | `healthstudio-0.4.0-x86.nbt` | ✅（CPU 帧路径） | ✅ | — | — |
+| NBT EVO，iDrive 6，ARMv7（`NBTevo_…`） | `healthstudio-0.4.0.nbt` | ✅ | ✅ | — | — |
 | EntryNav2 | 未打包 | — | — | — | — |
 
 | 功能 | D | B | C | 依赖 |
@@ -140,15 +150,15 @@ tools/dev.sh demo             # 演示视频（英文、中文）输出到 dist/
 需要车机上已安装并正常运行 NBT Manager（[NBTFoundry 安装指南](https://nbtfoundry.github.io/install.html)），且车机已编码允许应用。**请先驻车，切勿在行驶中安装。**
 
 1. 从[最新发布](https://github.com/yuanweize/nbt-health-studio/releases)下载与车机对应的安装包，以及 `SHA256SUMS` 和 `developer-public.pem`，先校验：`shasum -a 256 -c SHA256SUMS --ignore-missing`。
-   - 经典 NBT（例如 F11 LCI，软件以 `NBT_…` 开头）：`healthstudio-0.3.0-x86.nbt`
-   - NBT EVO（`NBTevo_…`）：`healthstudio-0.3.0.nbt`
+   - 经典 NBT（例如 F11 LCI，软件以 `NBT_…` 开头）：`healthstudio-0.4.0-x86.nbt`
+   - NBT EVO（`NBTevo_…`）：`healthstudio-0.4.0.nbt`
    - 或自行构建并签名：`tools/dev.sh modules && tools/dev.sh package ~/.nbt/您的密钥.pem`（输出到 `dist/`）。
 2. 在 NBTFoundry 社区目录为其签名之前，需先添加一次开发者公钥：将 `release/developer-public.pem`（或您自己的公钥）拷到手机，在 NBT Manager 应用中进入 Car › Manage › Developer keys › Pick a key file，并在车机上确认相同的指纹。
 3. 在车上打开 App Manager（NBT：MENU › Multimedia › App Manager），从 NBT Manager 手机应用发送 `.nbt`，并在车机屏幕上确认安装。
 4. NBT Manager 会先进行一次无界面的健康检查，然后才会列出该应用。之后从 App Manager 启动。
 
 **卸载：**在 NBT Manager（手机应用或车机屏幕）中移除 Health Studio。这会同时删除它在车机上的数据：历史记录、行程、保养标记和报告。
-**回退：**[0.2.0 发布页](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0)保留其安装包。使用 **NBT Manager 0.55.0 或更新版本**时，用同样方式从手机发送旧版安装包并在车机上确认即可。更早的 NBT Manager 会在手机端拒绝旧版本（“not newer than the installed”，上游已在 0.55.0 修复，提交 `0d7cd85`）：需先删除 Health Studio（会同时删除其数据），再安装 0.2.0。新版本的数据旧版仍可读取：0.2.0 读取机油标记，忽略它不认识的制动液记录（若在 0.2.0 中重新标记机油，该记录会被丢弃）。
+**回退：**[0.3.0 发布页](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0)保留其安装包。使用 **NBT Manager 0.55.0 或更新版本**时，用同样方式从手机发送旧版安装包并在车机上确认。更早的 Manager 会拒绝旧版本，需先删除 Health Studio（同时删除数据），再安装 0.3.0。v0.3.0 不读取新版开发者模式偏好。
 **不改动其他任何东西：**Health Studio 不添加自己的插件、编码、服务或开机项，安装完全由 NBT Manager 负责。
 
 ## 设置

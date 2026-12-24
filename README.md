@@ -21,38 +21,48 @@
 </p>
 
 > **Warning: installing software on a head unit can brick it.** Read the [risk and liability disclaimer](DISCLAIMER.md).
-> Health Studio is **read only** by design: it never clears fault codes, codes, flashes or actuates anything. Detailed views and fault reading work **only while parked**.
+> Health Studio is **read only** by design: it never clears fault codes, codes, flashes or actuates anything. Detailed head-unit views and active fault reading work **only while parked**. The opted-in passenger phone page can show existing read-only values while moving.
 > Not a BMW product. Not affiliated with or endorsed by BMW AG or NBTFoundry. BMW, iDrive and NBT are trademarks of BMW AG.
 
 <p align="center">
-  <img src="docs/screens/en/overview.png" alt="Overview: every system's health at a glance" width="720">
+  <img src="docs/screens/v0.4.0/en/overview.png" alt="Overview: every system's health at a glance" width="720">
 </p>
 
 ## Demo video
 
-**Recorded desktop application · Simulated vehicle data · 2 min 16 sec · Not an in-car test**
+**v0.3.0 recorded desktop application · Simulated vehicle data · 2 min 16 sec · Not an in-car test**
 
 https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 If your GitHub client does not show the player: [Bilingual media page](https://github.com/yuanweize/nbt-health-studio/issues/1) · [Download MP4](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-en.mp4) · [中文演示](README.zh-CN.md#演示视频)
 
+## What's new in v0.4.0
+
+A speed-first, motorsport-inspired interface with precise RPM graduations, distinct gear and health status, and a dimmed night variant. The optional passenger diagnostics mode is off until explicitly enabled while parked. The head-unit parked-only detail and active fault-reading restrictions remain unchanged. The paired Manager phone page groups the existing read-only catalog by 12 systems, with quality and source details; no additional diagnostic requests or mobile background service.
+
+| Current Essential (simulated) | Parked consent (simulated) |
+| --- | --- |
+| ![New instrument](docs/screens/v0.4.0/en/essential-motorway.png) | ![Opt-in](docs/screens/v0.4.0/en/developer-opt-in.png) |
+
+[Night instrument](docs/screens/v0.4.0/night-en/essential-motorway.png) · [Verification and review](docs/evidence/hmi-developer-v0.4.0.md)
+
 ## Interface gallery
 
-These are English screens drawn by the app itself (`make shots`), marked DEMO and using simulated vehicle data, not concept mockups. Open any image to enlarge it. Detailed diagnostic views are parked-only.
+These are the v0.4.0 English screens drawn by the app itself (`make shots`), marked DEMO and using simulated vehicle data, not concept mockups. Open any image to enlarge it. Detailed diagnostic views are parked-only.
 
 | Overview: SCR fitted but not monitored, Electrical partly checked | Overview with findings |
 | --- | --- |
-| ![Coverage-aware overview](docs/screens/en/overview-standard.png) | ![Overview with findings](docs/screens/en/overview-warning.png) |
+| ![Coverage-aware overview](docs/screens/v0.4.0/en/overview-standard.png) | ![Overview with findings](docs/screens/v0.4.0/en/overview-warning.png) |
 | **Battery & charging** | **Diesel aftertreatment** |
-| ![Battery and charging](docs/screens/en/battery.png) | ![Diesel aftertreatment](docs/screens/en/diesel.png) |
+| ![Battery and charging](docs/screens/v0.4.0/en/battery.png) | ![Diesel aftertreatment](docs/screens/v0.4.0/en/diesel.png) |
 | **Essential during a regeneration** | **Systems** |
-| ![Essential view with regeneration](docs/screens/en/essential-regen.png) | ![Vehicle system schematic](docs/screens/en/systems-standard.png) |
+| ![Essential view with regeneration](docs/screens/v0.4.0/en/essential-regen.png) | ![Vehicle system schematic](docs/screens/v0.4.0/en/systems-standard.png) |
 | **Advanced, diesel set** | **Trends with guidance** |
-| ![Advanced diesel parameters](docs/screens/en/advanced-diesel-regen.png) | ![Trends with guidance](docs/screens/en/trends.png) |
+| ![Advanced diesel parameters](docs/screens/v0.4.0/en/advanced-diesel-regen.png) | ![Trends with guidance](docs/screens/v0.4.0/en/trends.png) |
 | **A fault explained** | **Data sources and profile** |
-| ![Fault explanation](docs/screens/en/faults-explain.png) | ![Data sources and profile](docs/screens/en/sources.png) |
+| ![Fault explanation](docs/screens/v0.4.0/en/faults-explain.png) | ![Data sources and profile](docs/screens/v0.4.0/en/sources.png) |
 | **Stale data is greyed and labelled** | **Locked while moving** |
-| ![Stale data visibly marked](docs/screens/en/essential-stale.png) | ![Detailed view locked while moving](docs/screens/en/locked-while-moving.png) |
+| ![Stale data visibly marked](docs/screens/v0.4.0/en/essential-stale.png) | ![Detailed view locked while moving](docs/screens/v0.4.0/en/locked-while-moving.png) |
 
 Actual desktop windows: [GL window](docs/screens/desktop-app-gl.png) · [Classic NBT CPU-frame path](docs/screens/desktop-app-cpu-frames.png). The demonstration uses the iDrive-controller socket (`tools/dev.sh demo`) to show a motorway drive with DPF regeneration, followed by the parked views. **No real-car or QNX VM verification yet.**
 
@@ -96,8 +106,8 @@ Verification levels: **D** = desktop with simulated data · **B** = built for th
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT, iDrive 4, x86 (`NBT_…`), e.g. F10/F11 LCI with Navigation Professional | `healthstudio-0.3.0-x86.nbt` | ✅ (CPU-frame path) | ✅ | — | — |
-| NBT EVO, iDrive 6, ARMv7 (`NBTevo_…`) | `healthstudio-0.3.0.nbt` | ✅ | ✅ | — | — |
+| NBT, iDrive 4, x86 (`NBT_…`), e.g. F10/F11 LCI with Navigation Professional | `healthstudio-0.4.0-x86.nbt` | ✅ (CPU-frame path) | ✅ | — | — |
+| NBT EVO, iDrive 6, ARMv7 (`NBTevo_…`) | `healthstudio-0.4.0.nbt` | ✅ | ✅ | — | — |
 | EntryNav2 | not packaged | — | — | — | — |
 
 | Feature | D | B | C | Depends on |
@@ -140,15 +150,15 @@ Replay a recorded session on the desktop: `NBT_HS_REPLAY=path/to/session-0001.cs
 You need NBT Manager installed and working on the head unit ([NBTFoundry install guide](https://nbtfoundry.github.io/install.html)), and the head unit coded for apps. **Park first. Do not install while driving.**
 
 1. Download the package for your head unit from the [latest release](https://github.com/yuanweize/nbt-health-studio/releases) with `SHA256SUMS` and `developer-public.pem`, and check it: `shasum -a 256 -c SHA256SUMS --ignore-missing`.
-   - classic NBT (e.g. F11 LCI, `NBT_…` software): `healthstudio-0.3.0-x86.nbt`
-   - NBT EVO (`NBTevo_…`): `healthstudio-0.3.0.nbt`
+   - classic NBT (e.g. F11 LCI, `NBT_…` software): `healthstudio-0.4.0-x86.nbt`
+   - NBT EVO (`NBTevo_…`): `healthstudio-0.4.0.nbt`
    - or build and sign them yourself: `tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem` (into `dist/`).
 2. Until NBTFoundry's catalog signs it, add your developer key once. Copy `release/developer-public.pem` (or your own) to the phone; in the NBT Manager app go to Car › Manage › Developer keys › Pick a key file, then confirm the same fingerprint on the car.
 3. Open App Manager on the car (NBT: MENU › Multimedia › App Manager), send the `.nbt` from the NBT Manager phone app and approve the install on the car screen.
 4. NBT Manager runs a health check (no screen) before it lists the app. Start it from App Manager.
 
 **Uninstall:** remove Health Studio in NBT Manager (phone app or car screen). This also deletes its data on the head unit: history, trips, service mark and reports.
-**Roll back:** the [0.2.0 release](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0) keeps its packages. With **NBT Manager 0.55.0 or later**, send the older package from the phone the same way and approve it on the car. Older managers refuse it from the phone ("not newer than the installed", fixed upstream in 0.55.0, commit `0d7cd85`): remove Health Studio first, which deletes its data, then install 0.2.0. Data from a newer version stays readable: 0.2.0 reads the oil mark and ignores the brake-fluid line (it drops that line if it saves a new oil mark).
+**Roll back:** the [0.3.0 release](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) keeps its packages. With **NBT Manager 0.55.0 or later**, send the older package from the phone the same way and approve it on the car. Older managers refuse it from the phone ("not newer than the installed", fixed upstream in 0.55.0, commit `0d7cd85`): remove Health Studio first, which deletes its data, then install 0.3.0. The v0.4.0 local developer-mode preference is ignored by v0.3.0.
 **Nothing else changes:** Health Studio adds no plugin, coding, service or startup entry of its own. NBT Manager owns installation.
 
 ## Settings

@@ -5,6 +5,8 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
 ### Added
 - Optional developer diagnostics for passengers, initially disabled until explicit consent. The parked head-unit prompt and Sources setting offer Enable, Keep off and Later; an explicit choice is stored locally, Later is not. The paired Manager phone page offers the same settings only while parked.
 - Developer phone page: system categories, paged existing signal catalog, data quality, stable key, unit and source. No additional polling, ECU requests or permissions. Phone can show previously enabled diagnostics while the vehicle is moving; head-unit detail locks remain unchanged.

@@ -16,6 +16,9 @@ Pełna polska dokumentacja v0.3.0 do weryfikacji językowej. **Polski interfejs 
 
 [Pobierz (wersja wstępna)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) · [Języki](README.md)
 
+> v0.4.0: nowe sportowe zegary i opcjonalna diagnostyka tylko do odczytu dla pasażera, aktywowana na postoju. Bez dodatkowych zapytań. Poniższa galeria i film nadal przedstawiają v0.3.0.
+> [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
+
 ## Film i galeria
 
 Nagranie rzeczywistej aplikacji komputerowej po angielsku (2:16), dane symulowane; nie jest to test w samochodzie. Zrzuty przedstawiają prawdziwy angielski interfejs, nie makiety. Chińskie zrzuty znajdują się w chińskim README. Widoki szczegółowe dostępne wyłącznie na postoju.

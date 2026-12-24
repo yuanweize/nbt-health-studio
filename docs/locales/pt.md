@@ -16,6 +16,9 @@ README completo localizado da v0.3.0, tradução a rever. **A interface portugue
 
 [Transferir (pré-lançamento)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) · [Idiomas](README.md)
 
+> v0.4.0: novos instrumentos desportivos e diagnóstico de desenvolvimento opcional só de leitura para o passageiro, ativado com o veículo parado. Sem pedidos adicionais. A galeria e o vídeo seguintes são de v0.3.0.
+> [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
+
 ## Vídeo e galeria
 
 Gravação da aplicação real de computador em inglês (2:16), dados simulados, não é um ensaio no carro. As imagens são capturas reais em inglês, não maquetes; as chinesas estão no README chinês. As vistas detalhadas só podem ser usadas com o carro estacionado.
