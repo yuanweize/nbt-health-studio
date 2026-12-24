@@ -14,9 +14,12 @@ NBT Health Studio는 NBT Manager용 독립 오픈소스 애플리케이션(MPL-2
 
 v0.3.0의 전체 한국어 README 번역입니다. **현재 한국어 UI는 지원되지 않습니다.** 지원 언어는 언어 표를 참고하세요. 영어 및 중국어 간체 README가 유지 관리 기준이며 모국어 검토를 환영합니다. BMW 제품이 아니며 BMW AG나 NBTFoundry와 제휴 또는 승인 관계가 없습니다. BMW, iDrive, NBT는 BMW AG의 상표입니다.
 
-[다운로드 (프리릴리스)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) · [언어 지원표](README.md)
+[다운로드 (프리릴리스)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [언어 지원표](README.md)
 
 > v0.4.0: 스포츠 계기판과 동승자용 선택적 읽기 전용 개발자 진단. 정차 중 활성화하며 추가 진단 요청은 없습니다. 아래 갤러리와 비디오는 v0.3.0입니다.
+> v0.4.1: 각 요약 CSV의 최근 유효한 256개 기록을 유지하며 마이그레이션 시 이전 기록은 삭제됩니다. UI와 권한은 변경되지 않습니다.
+> [v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.0](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) · [Installation / 安装](../user-guide.md)
+
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
 [▶ v0.4.0 demo — English / 简体中文](https://github.com/yuanweize/nbt-health-studio/issues/1#issuecomment-8042517871)
@@ -77,8 +80,8 @@ D = 데스크톱 시뮬레이션, B = 대상 빌드·SDK `check_module.py`·서�
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.3.0-x86.nbt` | ✅ CPU | ✅ | — | — |
-| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.3.0.nbt` | ✅ | ✅ | — | — |
+| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | — | — |
+| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — | — |
 | EntryNav2 | — | — | — | — | — |
 
 [호환성 및 검증](../compatibility.md) · [Evidence](../evidence/) · [Car validation](../car-validation.md)

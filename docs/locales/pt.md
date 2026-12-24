@@ -14,9 +14,12 @@ Este guia está em português. A interface em português ainda não é suportada
 
 README completo localizado da v0.3.0, tradução a rever. **A interface portuguesa ainda não é suportada**; consulte a tabela de idiomas. Inglês e chinês simplificado são as referências mantidas. Não é um produto BMW, nem tem afiliação ou aprovação da BMW AG ou NBTFoundry. BMW, iDrive e NBT são marcas da BMW AG.
 
-[Transferir (pré-lançamento)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) · [Idiomas](README.md)
+[Transferir (pré-lançamento)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [Idiomas](README.md)
 
 > v0.4.0: novos instrumentos desportivos e diagnóstico de desenvolvimento opcional só de leitura para o passageiro, ativado com o veículo parado. Sem pedidos adicionais. A galeria e o vídeo seguintes são de v0.3.0.
+> v0.4.1: mantém os 256 registos válidos mais recentes de cada CSV de resumo; os anteriores são removidos na migração. Interface e permissões inalteradas.
+> [v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.0](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) · [Installation / 安装](../user-guide.md)
+
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
 [▶ v0.4.0 demo — English / 简体中文](https://github.com/yuanweize/nbt-health-studio/issues/1#issuecomment-8042517871)
@@ -77,8 +80,8 @@ D = computador simulado; B = compilado para destino, SDK `check_module.py`, assi
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.3.0-x86.nbt` | ✅ CPU | ✅ | — | — |
-| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.3.0.nbt` | ✅ | ✅ | — | — |
+| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | — | — |
+| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — | — |
 | EntryNav2 | — | — | — | — | — |
 
 [Compatibilidade e verificação](../compatibility.md) · [Evidence](../evidence/) · [Car validation](../car-validation.md)

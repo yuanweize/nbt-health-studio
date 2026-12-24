@@ -10,10 +10,10 @@
 6. No private data: `git grep -nI -E "VIN|BEGIN (RSA |)PRIVATE KEY"` shows nothing unexpected.
 
 ## Versioning
-SemVer. `APP_VERSION` (Makefile) and `APP_SEQ` (`tools/dev.sh`, strictly increasing: 0.1.0 = 1, 0.2.0 = 2, 0.3.0 = 3, 0.4.0 = 4, planned 0.4.1 = 5). While nothing has run in a car, every release is a GitHub **pre-release**.
+SemVer. `APP_VERSION` (Makefile) and `APP_SEQ` (`tools/dev.sh`, strictly increasing: 0.1.0 = 1, 0.2.0 = 2, 0.3.0 = 3, 0.4.0 = 4, 0.4.1 = 5). While nothing has run in a car, every release is a GitHub **pre-release**.
 
 ## Signing
-- Development: your own RSA-3072 key, outside the repository (e.g. `~/.nbt/healthstudio-dev-key.pem`, mode 600). Its public half is `release/developer-public.pem`; owners add it once in NBT Manager (Developer keys).
+- Development: your own RSA-3072 key, outside the repository (e.g. `~/.nbt/healthstudio-dev-key.pem`, mode 600). Its public half is `release/developer-public.pem`; owners add it once in NBT Manager (Developer keys). Developer sequence 5 is not an upgrade to community 0.4.0 (sequence 4000); community signing and sequence calculation are independent. Do not uninstall to switch signing channels just to upgrade.
 - CI: `.github/workflows/release.yml` (started by hand on a tag) calls NBT Manager's `app-release.yml` (pinned commit), which builds both packages on a plain runner and signs with the `APPS_SIGNING_KEY` secret of the `release` environment (NBTFoundry's apps key only through the community catalog; or your own key with `public-key:`). Not used for 0.x: the repository holds no key.
 
 ## SOP (as done for 0.3.0)

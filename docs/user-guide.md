@@ -3,7 +3,7 @@
 
 ## English
 
-**Install (pre-release, at your own risk).** You need NBT Manager working on the head unit. From the [release page](https://github.com/yuanweize/nbt-health-studio/releases) take `healthstudio-0.4.0-x86.nbt` for a classic NBT (software `NBT_…`, e.g. F10/F11 LCI) or `healthstudio-0.4.0.nbt` for an NBT EVO, plus `SHA256SUMS` and `developer-public.pem`; check with `shasum -a 256 -c SHA256SUMS --ignore-missing`. Parked: NBT Manager phone app › Car › Manage › Developer keys › pick `developer-public.pem`, confirm the same fingerprint on the car; then send the `.nbt` from the phone app and approve the install on the car. **Remove:** delete Health Studio in NBT Manager (its data goes with it). **Go back:** with NBT Manager 0.55.0 or later, install the 0.3.0 package the same way; older managers refuse an older version from the phone, so remove Health Studio first (its data goes with it), then install 0.3.0.
+**Install (pre-release, at your own risk).** Prefer the [NBTFoundry community-signed 0.4.0 Beta](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) in the phone app Apps tab; the community 0.4.1 update awaits signing. The developer-signed 0.4.1 (sequence 5) is not a direct upgrade from community 0.4.0 (sequence 4000). Do not uninstall to upgrade, because uninstall deletes data.  You need NBT Manager working on the head unit. From the [release page](https://github.com/yuanweize/nbt-health-studio/releases) take `healthstudio-0.4.1-x86.nbt` for a classic NBT (software `NBT_…`, e.g. F10/F11 LCI) or `healthstudio-0.4.1.nbt` for an NBT EVO, plus `SHA256SUMS` and `developer-public.pem`; check with `shasum -a 256 -c SHA256SUMS --ignore-missing`. Parked: NBT Manager phone app › Car › Manage › Developer keys › pick `developer-public.pem`, confirm the same fingerprint on the car; then send the `.nbt` from the phone app and approve the install on the car. **Remove:** delete Health Studio in NBT Manager (its data goes with it). **Go back:** with NBT Manager 0.55.0 or later, install the 0.3.0 package the same way; older managers refuse an older version from the phone, so remove Health Studio first (its data goes with it), then install 0.3.0.
 
 **Controls.** Turn or tilt the iDrive controller to move between views (the dots at the top show where you are; dim dots are locked while moving). Push to open a view's selection (Overview cards, Systems components, Trends values, Expert rows); turn to select; BACK to close the selection; BACK on a view returns to Overview; hold BACK to leave. In list views (Trip & history, Fault memory, Share report, Data sources) turn moves through the rows and tilt changes views. Push (or OPTION) on Advanced switches its set.
 
@@ -16,7 +16,7 @@ filled green = *Checked OK* (its key values are live and within guidance); hollo
 
 **Fault explanations.** In Fault memory, push on a code: the meaning (generic SAE text for a few common codes; BMW unit codes are not decoded), what the status means, the system concerned, and where to check. Confirm with a workshop tool before replacing anything.
 
-**History storage (next version, unreleased).** The application keeps the newest 256 complete trip summaries, regeneration events and finished-session summaries in each local CSV. Older records age out in append order; raw sessions retain their existing separate limits. Upgrade compacts normal older summary files; a severely damaged file is preserved if it cannot be safely compacted. No cloud or new car requests.
+**History storage (v0.4.1).** The application keeps the newest 256 complete trip summaries, regeneration events and finished-session summaries in each local CSV. Older records age out in append order; raw sessions retain their existing separate limits. Upgrade compacts normal older summary files; a severely damaged file is preserved if it cannot be safely compacted. No cloud or new car requests.
 
 **Maintenance reminders.** After an oil change, parked: Trip & history › Mark oil service done › Mark. The interval is a setting (10 000–30 000 km); it uses the odometer from iDrive. After a brake-fluid change: Trip & history › Mark brake fluid changed › Mark; Health Studio shows the month and when generic two-year guidance says it is due (it needs the head unit's clock). Both are your own marks: the car's own service display (Condition Based Service) decides, and Health Studio cannot read it.
 
@@ -26,7 +26,7 @@ filled green = *Checked OK* (its key values are live and within guidance); hollo
 
 ## 简体中文
 
-**安装（预发布版，风险自负）。**车机上需已安装并能正常运行 NBT Manager。从[发布页](https://github.com/yuanweize/nbt-health-studio/releases)下载：经典 NBT（软件版本以 `NBT_…` 开头，例如 F10/F11 LCI）用 `healthstudio-0.4.0-x86.nbt`，NBT EVO 用 `healthstudio-0.4.0.nbt`，另下载 `SHA256SUMS` 与 `developer-public.pem`，用 `shasum -a 256 -c SHA256SUMS --ignore-missing` 校验。驻车后：NBT Manager 手机应用 › Car › Manage › Developer keys › 选择 `developer-public.pem`，在车机上确认指纹一致；再从手机应用发送 `.nbt` 并在车机上确认安装。**卸载：**在 NBT Manager 中删除 Health Studio（其数据一并删除）。**回退：**NBT Manager 0.55.0 或更新版本可用同样方式安装 0.3.0 安装包；更早的版本会在手机端拒绝旧版本，需先删除 Health Studio（数据一并删除），再安装 0.3.0。
+**安装（预发布版，风险自负）。**普通用户建议从手机 Apps 安装 [NBTFoundry 社区签名 0.4.0 Beta](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0)，0.4.1 等待社区审核签名。开发者签名 0.4.1（序列号 5）并非社区 0.4.0（序列号 4000）的直接升级。切勿为升级而卸载，否则会删除数据。车机上需已安装并能正常运行 NBT Manager。从[发布页](https://github.com/yuanweize/nbt-health-studio/releases)下载：经典 NBT（软件版本以 `NBT_…` 开头，例如 F10/F11 LCI）用 `healthstudio-0.4.1-x86.nbt`，NBT EVO 用 `healthstudio-0.4.1.nbt`，另下载 `SHA256SUMS` 与 `developer-public.pem`，用 `shasum -a 256 -c SHA256SUMS --ignore-missing` 校验。驻车后：NBT Manager 手机应用 › Car › Manage › Developer keys › 选择 `developer-public.pem`，在车机上确认指纹一致；再从手机应用发送 `.nbt` 并在车机上确认安装。**卸载：**在 NBT Manager 中删除 Health Studio（其数据一并删除）。**回退：**NBT Manager 0.55.0 或更新版本可用同样方式安装 0.3.0 安装包；更早的版本会在手机端拒绝旧版本，需先删除 Health Studio（数据一并删除），再安装 0.3.0。
 
 **操作。**旋转或拨动 iDrive 控制器在视图间切换（顶部圆点表示当前位置；暗色圆点表示行驶中已锁定）。按下进入当前视图的选择模式（总览卡片、系统部件、趋势数值、专家行），旋转进行选择，按返回退出选择；在视图中按返回回到总览；长按返回退出应用。在列表视图（行程与历史、故障存储、分享报告、数据来源）中，旋转在行间移动，拨动切换视图。在进阶视图中按下（或 OPTION）切换数值组。
 
@@ -38,7 +38,7 @@ filled green = *Checked OK* (its key values are live and within guidance); hollo
 
 **故障解释。**在故障存储中对某个故障码按下：显示含义（少数常见代码为 SAE 通用含义；宝马控制单元代码不解码）、状态含义、涉及系统和建议核对方向。更换任何零件前请先用诊断仪确认。
 
-**历史存储（下一版本，尚未发布）。** 本地 CSV 分别保留最新 256 条完整行程摘要、再生事件及已结束会话摘要。旧记录按写入顺序淘汰，原始会话文件继续使用现有独立上限。升级会自动整理正常的旧摘要文件；若严重损坏而无法安全整理，则保留原文件。不增加云端服务或车辆请求。
+**历史存储（v0.4.1）。** 本地 CSV 分别保留最新 256 条完整行程摘要、再生事件及已结束会话摘要。旧记录按写入顺序淘汰，原始会话文件继续使用现有独立上限。升级会自动整理正常的旧摘要文件；若严重损坏而无法安全整理，则保留原文件。不增加云端服务或车辆请求。
 
 **保养提醒。**换完机油后，在驻车状态下：行程与历史 › 标记已完成机油保养 › 标记。保养间隔在设置中选择（10000–30000 公里），使用 iDrive 的总里程。更换制动液后：行程与历史 › 标记制动液已更换 › 标记；Health Studio 显示更换月份，以及按通用 2 年周期的到期时间（需要车机时钟已设置）。两者都是车主自己的标记：以车辆自身的保养显示（CBS）为准，Health Studio 无法读取它。
 

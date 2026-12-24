@@ -22,7 +22,7 @@
 
 > **Warning: installing software on a head unit can brick it.** Read the [risk and liability disclaimer](DISCLAIMER.md).
 > Health Studio is **read only** by design: it never clears fault codes, codes, flashes or actuates anything. Detailed head-unit views and active fault reading work **only while parked**. The opted-in passenger phone page can show existing read-only values while moving.
-> Not a BMW product. Not affiliated with or endorsed by BMW AG or NBTFoundry. BMW, iDrive and NBT are trademarks of BMW AG.
+> An independent project, not a BMW product. The NBTFoundry community signed and published v0.4.0 as a beta; this is not BMW endorsement or physical-vehicle validation. BMW, iDrive and NBT are trademarks of BMW AG.
 
 <p align="center">
   <img src="docs/screens/v0.4.0/en/overview.png" alt="Overview: every system's health at a glance" width="720">
@@ -37,6 +37,10 @@ https://github.com/user-attachments/assets/918f7cea-bf75-4c37-be4e-f4dfb0eba06b
 The recording shows the new instrument and actual parked consent. The final evidence card displays real Companion protocol responses from the desktop simulation; it is **not** a Manager phone UI mockup or a physical-car test.
 
 [Download MP4](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.4.0/healthstudio-0.4.0-demo-en.mp4) · [中文演示](README.zh-CN.md#演示视频) · [Media archive](https://github.com/yuanweize/nbt-health-studio/issues/1#issuecomment-8042517871) · [Earlier v0.3.0 full demo](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-en.mp4)
+
+## Maintenance update v0.4.1
+
+Each of the three summary CSVs retains the most recent 256 valid, complete rows. Normal legacy files migrate automatically and older records are retired; a severely damaged file that cannot be safely migrated is preserved. The UI and read-only permissions are unchanged. See [verification](docs/evidence/retention-0.4.1-candidate.md).
 
 ## What's new in v0.4.0
 
@@ -108,8 +112,8 @@ Verification levels: **D** = desktop with simulated data · **B** = built for th
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT, iDrive 4, x86 (`NBT_…`), e.g. F10/F11 LCI with Navigation Professional | `healthstudio-0.4.0-x86.nbt` | ✅ (CPU-frame path) | ✅ | — | — |
-| NBT EVO, iDrive 6, ARMv7 (`NBTevo_…`) | `healthstudio-0.4.0.nbt` | ✅ | ✅ | — | — |
+| NBT, iDrive 4, x86 (`NBT_…`), e.g. F10/F11 LCI with Navigation Professional | `healthstudio-0.4.1-x86.nbt` | ✅ (CPU-frame path) | ✅ | — | — |
+| NBT EVO, iDrive 6, ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — | — |
 | EntryNav2 | not packaged | — | — | — | — |
 
 | Feature | D | B | C | Depends on |
@@ -152,15 +156,15 @@ Replay a recorded session on the desktop: `NBT_HS_REPLAY=path/to/session-0001.cs
 You need NBT Manager installed and working on the head unit ([NBTFoundry install guide](https://nbtfoundry.github.io/install.html)), and the head unit coded for apps. **Park first. Do not install while driving.**
 
 1. Download the package for your head unit from the [latest release](https://github.com/yuanweize/nbt-health-studio/releases) with `SHA256SUMS` and `developer-public.pem`, and check it: `shasum -a 256 -c SHA256SUMS --ignore-missing`.
-   - classic NBT (e.g. F11 LCI, `NBT_…` software): `healthstudio-0.4.0-x86.nbt`
-   - NBT EVO (`NBTevo_…`): `healthstudio-0.4.0.nbt`
+   - classic NBT (e.g. F11 LCI, `NBT_…` software): `healthstudio-0.4.1-x86.nbt`
+   - NBT EVO (`NBTevo_…`): `healthstudio-0.4.1.nbt`
    - or build and sign them yourself: `tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem` (into `dist/`).
-2. Until NBTFoundry's catalog signs it, add your developer key once. Copy `release/developer-public.pem` (or your own) to the phone; in the NBT Manager app go to Car › Manage › Developer keys › Pick a key file, then confirm the same fingerprint on the car.
+2. For ordinary installation prefer the NBT Manager phone app’s Apps tab and the [NBTFoundry-signed beta](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) (no developer key required). The community 0.4.1 update awaits upstream review and release. To test the independent developer-signed build, add its developer key once. Copy `release/developer-public.pem` (or your own) to the phone; in the NBT Manager app go to Car › Manage › Developer keys › Pick a key file, then confirm the same fingerprint on the car.
 3. Open App Manager on the car (NBT: MENU › Multimedia › App Manager), send the `.nbt` from the NBT Manager phone app and approve the install on the car screen.
 4. NBT Manager runs a health check (no screen) before it lists the app. Start it from App Manager.
 
 **Uninstall:** remove Health Studio in NBT Manager (phone app or car screen). This also deletes its data on the head unit: history, trips, service mark and reports.
-**Roll back:** the [0.3.0 release](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) keeps its packages. With **NBT Manager 0.55.0 or later**, send the older package from the phone the same way and approve it on the car. Older managers refuse it from the phone ("not newer than the installed", fixed upstream in 0.55.0, commit `0d7cd85`): remove Health Studio first, which deletes its data, then install 0.3.0. The v0.4.0 local developer-mode preference is ignored by v0.3.0.
+**Roll back:** stay on the same signing channel. The community 0.4.0 sequence is 4000; the developer-signed 0.4.1 sequence is 5, so it is not a direct upgrade from the community package. Do not uninstall just to upgrade (that deletes data); wait for the signed community update. The developer [0.3.0 release](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) keeps its packages. With **NBT Manager 0.55.0 or later**, send the older package from the phone the same way and approve it on the car. Older managers refuse it from the phone ("not newer than the installed", fixed upstream in 0.55.0, commit `0d7cd85`): remove Health Studio first, which deletes its data, then install 0.3.0. The v0.4.0 local developer-mode preference is ignored by v0.3.0.
 **Nothing else changes:** Health Studio adds no plugin, coding, service or startup entry of its own. NBT Manager owns installation.
 
 ## Settings

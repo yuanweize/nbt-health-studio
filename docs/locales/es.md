@@ -14,9 +14,12 @@ La interfaz está disponible en español. Esta guía y las cadenas de texto espa
 
 Documentación completa localizada para v0.3.0; las referencias mantenidas son inglés y chino simplificado. No es un producto BMW ni está afiliado o avalado por BMW AG o NBTFoundry. BMW, iDrive y NBT son marcas de BMW AG.
 
-[Descargar (versión preliminar)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) · [Idiomas](README.md)
+[Descargar (versión preliminar)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [Idiomas](README.md)
 
 > v0.4.0: cuadro deportivo y diagnóstico de desarrollo opcional y de solo lectura para el pasajero, activado en parado. Sin nuevas solicitudes. La galería y el vídeo siguientes siguen siendo v0.3.0.
+> v0.4.1: conserva las últimas 256 entradas válidas de cada CSV de resumen; las anteriores se eliminan al migrar. La interfaz y los permisos no cambian.
+> [v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.0](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) · [Installation / 安装](../user-guide.md)
+
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
 [▶ v0.4.0 demo — English / 简体中文](https://github.com/yuanweize/nbt-health-studio/issues/1#issuecomment-8042517871)
@@ -77,8 +80,8 @@ D = escritorio con simulación; B = compilado para destino, comprobación SDK `c
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.3.0-x86.nbt` | ✅ CPU | ✅ | — | — |
-| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.3.0.nbt` | ✅ | ✅ | — | — |
+| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | — | — |
+| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — | — |
 | EntryNav2 | — | — | — | — | — |
 
 [Compatibilidad y verificación](../compatibility.md) · [Evidence](../evidence/) · [Car validation](../car-validation.md)
