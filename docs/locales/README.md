@@ -21,6 +21,8 @@ As of v0.3.0 all seven supported catalogs contain the same 393 text IDs. This is
 
 ## Extending application languages
 
+Upstream request: [NBTFoundry/sdk #6 — locale support and fallback](https://github.com/NBTFoundry/sdk/issues/6) (open; not implemented).
+
 The pinned [SDK language enum](https://github.com/NBTFoundry/sdk/blob/cf21a8296fe56789dfb3f09edf78542f97d35039/include/nbt/ui/text.hpp) has exactly seven languages, and unknown codes fall back to English. Its [catalog generator](https://github.com/NBTFoundry/sdk/blob/cf21a8296fe56789dfb3f09edf78542f97d35039/tools/ui_text.py) uses the same fixed list. The [UI documentation](https://github.com/NBTFoundry/sdk/blob/cf21a8296fe56789dfb3f09edf78542f97d35039/docs/ui.md#texts) explains that the application follows the Manager's language, including the phone page. No supported app-local locale override is documented. Adding an extra text file would not activate a new language.
 
 To expand UI coverage without a private SDK fork: coordinate the language enum, Manager selection and lifecycle language code, catalog/kit labels, glyph coverage (including Korean), and frontend/phone compatibility with upstream; then pin a supporting public SDK revision, add complete translations, regenerate assets, verify placeholders and limits, render screenshots for each language, and rebuild both target architectures. Until that is available, additional guides remain documentation-only. Please see [CONTRIBUTING](../../CONTRIBUTING.md#translations).
