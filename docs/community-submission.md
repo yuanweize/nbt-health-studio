@@ -11,7 +11,7 @@ NBTFoundry builds community applications from their source, signs them with its 
 - [x] Notices: `legal/NOTICE.txt` (`make notice-check`); licence line in package properties.
 - [ ] Car report: at least one car per supported unit, with the software build, posted in the compatibility thread.
 - [x] Description texts honest about levels (no car claim without evidence).
-- [ ] Their source scan (`tools/scan_sources.py`) on the pinned commit: run it before the pull request.
+- [x] Their entry check and source scan on `v0.3.0` (run locally): entry accepted; **0 Fail**, 6 Warn, each explained in [evidence/community-scan-0.3.0.md](evidence/community-scan-0.3.0.md).
 - [x] Screenshots from the application's own drawing, all marked DEMO (`docs/screens/{en,zh}`, 25 each).
 - [x] Settings within the manager's limits (12 settings, ≤ 6 choices, choices ≤ 12 characters; PolicyTest).
 - [x] Policy unchanged since 0.1.0 (read + codes on the same seven units): no new permission to explain.
@@ -19,12 +19,12 @@ NBTFoundry builds community applications from their source, signs them with its 
 
 ## Entry: `apps/healthstudio.json` (pull request to NBTFoundry/community-apps)
 
-Format as of 2026-12-24 (re-check their README before submitting):
+Format as of 2026-12-24 (re-check their README before submitting). Ready to submit as it stands for 0.3.0 (`v0.3.0` = `24af7d2`):
 
 ```json
 {
   "repository": "yuanweize/nbt-health-studio",
-  "commit": "<the 40-digit commit of v0.3.0: git rev-parse v0.3.0^{commit}>",
+  "commit": "24af7d2eae5628eed49593339037cf7d35cdc982",
   "version": "0.3.0",
   "sdk": "cf21a8296fe56789dfb3f09edf78542f97d35039",
   "build": "make -j\"$(nproc)\" module",
