@@ -433,7 +433,7 @@ service_brake_confirm = Liquide de frein changé aujourd'hui ? Le rappel suit la
 service_owner_note = Rappels du propriétaire, pas les données d'entretien BMW (illisibles ici).
 
 #@ max 40
-dev_mode = Diagnostic développeur
+dev_mode = Mode développeur
 
 #@ max 120
 dev_prompt = Activer le diagnostic détaillé en lecture seule pour le passager ? Aucun écrit. Plus tard = arrêt.

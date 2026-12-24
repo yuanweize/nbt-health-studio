@@ -27,6 +27,7 @@
 
 extern "C" {
 extern const nbt_ui_font_set healthstudio_fonts;
+extern const char healthstudio_version[];
 }
 
 using namespace hs;
@@ -73,6 +74,7 @@ const Scene kScenes[] = {
     {"faults-explain", kDemoWarning, 25000, kViewFaults, true, 0, 0, F, 2},
     {"report-qr", kDemoParked, 900000, kViewReport, false, 0, 0, F, 0},
     {"sources", kDemoParked, 900000, kViewSources, false, 0, 0, F, 0},
+    {"developer-opt-in", kDemoParked, 900000, kViewSources, false, 0, 0, F, 0},
     {"locked-while-moving", kDemoFull, kDemoMotorwayMs, kViewExpert, false, 0, 0, F, 0},
 };
 
@@ -119,7 +121,8 @@ int main(int argc, char** argv) {
   nbt::ui::PageRenderer* renderer = new nbt::ui::PageRenderer;
   Screens* screens = new Screens;
   bool rebound = false;
-  if (!frame.pixels || !surface->bind(frame, false, &rebound) || !screens->init(surface->screen(), width, height, 0, false)) {
+  const bool night = getenv("NBT_HS_SHOT_NIGHT") != NULL;
+  if (!frame.pixels || !surface->bind(frame, false, &rebound) || !screens->init(surface->screen(), width, height, 0, night)) {
     fprintf(stderr, "no display\n");
     return 1;
   }
@@ -217,7 +220,8 @@ int main(int argc, char** argv) {
     st.wall = 1798113600;                     // 2026-12-24 12:00, the demo's day
     st.oil_interval_km = 15000;
     st.report_text = report;
-    st.version = "0.3.0";
+    st.version = healthstudio_version;
+    st.night = night;
     st.platform = "desktop";
     st.history_on = true;
     st.caps = &caps;
@@ -245,6 +249,7 @@ int main(int argc, char** argv) {
       screens->on_action(a, st);
       screens->update(st);
     }
+    if (!strcmp(sc.name, "developer-opt-in")) { screens->prompt_developer(); screens->update(st); }
     if (screens->is_page_view()) {
       renderer->invalidate();
       renderer->render(screens->page(), frame, NULL);

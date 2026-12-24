@@ -433,7 +433,7 @@ service_brake_confirm = ¿Líquido de frenos cambiado hoy? El aviso sigue la pau
 service_owner_note = Avisos del propietario, no datos de servicio de BMW (no legibles aquí).
 
 #@ max 40
-dev_mode = Diagnóstico de desarrollo
+dev_mode = Modo diagnóstico
 
 #@ max 120
 dev_prompt = ¿Activar diagnóstico detallado de solo lectura para el pasajero? Sin escritura. Más tarde queda apagado.

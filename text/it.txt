@@ -433,7 +433,7 @@ service_brake_confirm = Liquido freni cambiato oggi? Il promemoria segue la rego
 service_owner_note = Promemoria del proprietario, non dati di servizio BMW (non leggibili qui).
 
 #@ max 40
-dev_mode = Diagnostica sviluppatore
+dev_mode = Modo sviluppatore
 
 #@ max 120
 dev_prompt = Attivare la diagnostica dettagliata in sola lettura per il passeggero? Nessuna scrittura. Dopo = off.

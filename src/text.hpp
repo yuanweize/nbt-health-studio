@@ -401,6 +401,12 @@ enum TextId {
   T_SERVICE_NO_CLOCK,  // at most 60 bytes
   T_SERVICE_BRAKE_CONFIRM,
   T_SERVICE_OWNER_NOTE,
+  T_DEV_MODE,  // at most 40 bytes
+  T_DEV_PROMPT,
+  T_DEV_ENABLE,  // at most 40 bytes
+  T_DEV_KEEP_OFF,  // at most 40 bytes
+  T_DEV_LATER,  // at most 40 bytes
+  T_DEV_PASSENGER,
   kTextCount
 };
 

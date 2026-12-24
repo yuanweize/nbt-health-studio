@@ -20,8 +20,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 IMAGE=nbt-health-studio-dev
-VERSION="${APP_VERSION:-0.3.0}"
-SEQ="${APP_SEQ:-3}"
+VERSION="${APP_VERSION:-0.4.0}"
+SEQ="${APP_SEQ:-4}"
 
 gmake() {
   if command -v gmake >/dev/null 2>&1; then command gmake "$@";

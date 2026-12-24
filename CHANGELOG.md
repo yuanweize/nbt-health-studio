@@ -5,6 +5,15 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Added
+- Optional developer diagnostics for passengers, initially disabled until explicit consent. The parked head-unit prompt and Sources setting offer Enable, Keep off and Later; an explicit choice is stored locally, Later is not. The paired Manager phone page offers the same settings only while parked.
+- Developer phone page: system categories, paged existing signal catalog, data quality, stable key, unit and source. No additional polling, ECU requests or permissions. Phone can show previously enabled diagnostics while the vehicle is moving; head-unit detail locks remain unchanged.
+- The Companion protocol exposes a page while Health Studio is running. It does not expose a native background phone app, free-text search or a separate always-on vehicle service.
+
+### Changed
+- Speed-first Essential instrument, numeric RPM scale and gear, subtle motorsport-inspired bezel, blue telemetry and clear health warnings. No vehicle-specific redline or shift-light claim.
+- More distinct warning/critical Overview borders and clearer stale/unavailable states.
+
 ## [0.3.0] - 2026-12-24
 
 First public pre-release. Desktop-tested with simulated data; built, signed with the developer key and verified for both head units; **not yet run in a QNX VM, the NBTFoundry simulator or a car**. 0.2.0 stays the rollback.

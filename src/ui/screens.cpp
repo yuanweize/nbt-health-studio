@@ -633,7 +633,10 @@ void Screens::build_essential() {
   const int32_t cx = 118, cy = 82, d = 140;
   lv_obj_t* dial_face = rect(p, u(cx - 53), u(cy - 53), u(106), u(106), mix(l.panel, l.bg, 125), u(53));
   set_border(dial_face, mix(l.rule, l.panel, 96), u(1));
-  /* Major/minor RPM graduations, and a distinct red zone from 4500. */
+  /* Motorsport-inspired, not a vehicle-specific redline: calibrated scale
+   * marks only. Warning red is reserved for actual health assessments. */
+  rect(p, u(19), u(12), u(30), u(2), mix(l.data, l.panel, 140), u(1));
+  rect(p, u(187), u(12), u(30), u(2), mix(l.crit, l.panel, 75), u(1));
   for (int i = 0; i < 11; ++i) {
     const float a = (135.0f + i * 27.0f) * 3.14159265f / 180.0f;
     const float r0 = d / 2.0f + 2, r1 = d / 2.0f + (i % 2 ? 5 : 8);
@@ -641,9 +644,9 @@ void Screens::build_essential() {
     es_tick_pts_[i][0].y = u(cy) + static_cast<int32_t>(u(1) * r0 * sinf(a));
     es_tick_pts_[i][1].x = u(cx) + static_cast<int32_t>(u(1) * r1 * cosf(a));
     es_tick_pts_[i][1].y = u(cy) + static_cast<int32_t>(u(1) * r1 * sinf(a));
-    es_ticks_[i] = make_line(p, es_tick_pts_[i], 2, u(1) + (i % 2 ? 0 : 1), i >= 9 ? l.crit : l.muted);
+    es_ticks_[i] = make_line(p, es_tick_pts_[i], 2, u(1) + (i % 2 ? 0 : 1), l.muted);
   }
-  es_red_ = make_arc(p, cx, cy, d, 3, 135 + 243, 27, mix(l.crit, l.bg, 60), false);
+  es_red_ = make_arc(p, cx, cy, d, 2, 135, 270, mix(l.rule, l.panel, 100), false);
   es_arc_ = make_arc(p, cx, cy, d - 10, 7, 135, 270, l.track, true);
   make_arc(p, cx, cy, d - 31, 1, 135, 270, mix(l.rule, l.panel, 64), false);
   es_speed_q_ = text(p, l.line, l.muted, u(cx - 55), u(30), u(110), LV_TEXT_ALIGN_CENTER, tr(T_SIG_SPEED));
@@ -652,6 +655,10 @@ void Screens::build_essential() {
   es_speed_unit_ = text(p, l.line, l.muted, u(cx - 55), u(101), u(110), LV_TEXT_ALIGN_CENTER);
   /* Label the RPM scale in thousands; the exact value is still shown below. */
   text(p, l.line, l.muted, u(35), u(119), u(25), LV_TEXT_ALIGN_CENTER, "0");
+  text(p, l.line, l.muted, u(14), u(60), u(25), LV_TEXT_ALIGN_CENTER, "1");
+  text(p, l.line, l.muted, u(59), u(11), u(25), LV_TEXT_ALIGN_CENTER, "2");
+  text(p, l.line, l.muted, u(152), u(11), u(25), LV_TEXT_ALIGN_CENTER, "3");
+  text(p, l.line, l.muted, u(197), u(60), u(25), LV_TEXT_ALIGN_CENTER, "4");
   text(p, l.line, l.muted, u(64), u(119), u(108), LV_TEXT_ALIGN_CENTER, "rpm x1000");
   text(p, l.line, l.muted, u(176), u(119), u(25), LV_TEXT_ALIGN_CENTER, "5");
   rect(p, u(19), u(140), u(198), u(1), l.rule);
@@ -1084,6 +1091,7 @@ void Screens::update(const UiState& s) {
   const int drive = s.health->drive;
   if (drive != drive_) {
     drive_ = drive;
+    if (drive_ != kDriveParked && dialog_open_ && dialog_kind_ == 3) { dialog_open_ = false; page_.dialog = NULL; }
     if (!allowed(view_, drive_, s.demo)) {
       snprintf(toast_, sizeof(toast_), "%s", tr(T_LOCKED_TEXT));
       toast_until_ = now_ + 5000;
@@ -1339,7 +1347,7 @@ void Screens::update_essential(const UiState& s) {
   const float bounded = rpm.value > max ? max : rpm.value < 0 ? 0 : rpm.value;
   const int angle = fresh(rpm) ? static_cast<int>(bounded * 270.0f / max) : 0;
   if (lv_arc_get_angle_end(es_arc_) != angle) lv_arc_set_angles(es_arc_, 0, angle);
-  lv_obj_set_style_arc_color(es_arc_, lv_color_hex(fresh(rpm) && rpm.value > 4200 ? l.warn : l.data), LV_PART_INDICATOR);
+  lv_obj_set_style_arc_color(es_arc_, lv_color_hex(l.data), LV_PART_INDICATOR);
   char sub[64], g[8], sp[16];
   const Reading& gear = s.snap->r[kGear];
   const Reading& speed = s.snap->r[kSpeed];

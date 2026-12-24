@@ -135,7 +135,7 @@ class UserLaunchTest(unittest.TestCase):
         self.x.wait(timeout=5)
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def start(self, extra_env=None, caps="show,controller", **settings):
+    def start(self, extra_env=None, caps="show,controller", extra_fds=(), **settings):
         env = {
             "NBT_LAUNCH": "user", "DISPLAY": self.display, "LIBGL_ALWAYS_SOFTWARE": "1",
             "NBT_NO_AUDIO": "1", "NBT_DATA_DIR": str(self.tmp),
@@ -144,7 +144,7 @@ class UserLaunchTest(unittest.TestCase):
         }
         env.update({"NBT_SETTING_" + k.upper(): v for k, v in settings.items()})
         env.update(extra_env or {})
-        app = App(env, pass_fds=(self.controller_app.fileno(),))
+        app = App(env, pass_fds=(self.controller_app.fileno(), *extra_fds))
         self.addCleanup(lambda: app.proc.poll() is None and app.proc.kill())
         app.wait(r"ready, 1280x480, caps " + caps)
         return app
@@ -152,6 +152,88 @@ class UserLaunchTest(unittest.TestCase):
     def send(self, keys=0, rotation=0):
         self.seq += 1
         self.controller.send(controller_state(self.seq, keys, rotation))
+
+    def test_developer_consent_and_companion_catalog(self):
+        """Actual companion protocol: later remains off, opt-in is persisted,
+        system rows and values are visible only with consent, off persists."""
+        page = self.tmp / "companion.page"
+        events = self.tmp / "companion.events"
+        fd = os.open(page, os.O_CREAT | os.O_RDWR, 0o600)
+        previous = None
+        if fd != 11:
+            try:
+                previous = os.dup(11)
+            except OSError:
+                pass
+            os.dup2(fd, 11)
+        def launch(moving=False):
+            events.write_text("")
+            return self.start({"NBT_COMPANION_FD": "11", "NBT_COMPANION_EVENTS": str(events),
+                               "NBT_LANGUAGE": "en", "NBT_HS_DEMO_AT": "250" if moving else "0"},
+                              caps="show,controller,companion", extra_fds=(11,),
+                              source="demo" if moving else "demo-parked")
+        def wait_for(needle):
+            until = time.monotonic() + 8
+            while time.monotonic() < until:
+                body = page.read_text(errors="replace")
+                if needle in body:
+                    return body
+                time.sleep(0.1)
+            self.fail(f"missing {needle!r} in companion page: {body!r}")
+        def event(seq, name, value=""):
+            events.write_text(f"{seq}\t{name}\t{value}\n")
+        pref = self.tmp / "developer-mode.txt"
+        try:
+            a = launch()
+            wait_for("button\tdev-on")
+            event(1, "dev-later")
+            time.sleep(1)
+            self.assertFalse(pref.exists())
+            self.assertEqual(a.stop(), 0)
+            a = launch()
+            wait_for("button\tdev-on")
+            event(1, "dev-on")
+            a.wait("developer mode on: saved")
+            self.assertEqual(pref.read_text(), "on\n")
+            event(2, "tab", "Developer diagnostics")
+            wait_for("list\tsystem")
+            event(3, "system", "sys5")
+            wait_for("list\tcatalog")
+            self.assertEqual(a.stop(), 0)
+            a = launch(moving=True)
+            time.sleep(2)
+            event(1, "tab", "Developer diagnostics")
+            moving_page = wait_for("list\tsystem")
+            self.assertNotIn("button\tdev-off", moving_page)
+            event(2, "dev-off")
+            time.sleep(1)
+            self.assertEqual(pref.read_text(), "on\n")
+            self.assertEqual(a.stop(), 0)
+            a = launch()
+            time.sleep(3)
+            event(1, "tab", "Developer diagnostics")
+            wait_for("button\tdev-off")
+            event(2, "dev-off")
+            a.wait("developer mode off: saved")
+            self.assertEqual(pref.read_text(), "off\n")
+            self.assertEqual(a.stop(), 0)
+            a = launch()
+            time.sleep(3)
+            self.assertNotIn("button\tdev-on", page.read_text())
+            self.assertEqual(a.stop(), 0)
+            a = launch(moving=True)
+            time.sleep(2)
+            event(1, "dev-on")
+            time.sleep(1)
+            self.assertEqual(pref.read_text(), "off\n")
+            self.assertEqual(a.stop(), 0)
+        finally:
+            if previous is not None:
+                os.dup2(previous, 11)
+                os.close(previous)
+            elif fd != 11:
+                os.close(11)
+            os.close(fd)
 
     def test_demo_runs_and_stops_when_asked(self):
         app = self.start(source="demo", debug_log="on")

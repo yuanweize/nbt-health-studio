@@ -41,3 +41,12 @@ filled green = *Checked OK* (its key values are live and within guidance); hollo
 **故障存储。**驻车时：故障存储 › 立即读取故障存储。Health Studio 只读取，从不清除。手机页面上每个故障码都有网络搜索按钮。
 
 **报告。**分享报告页显示一个二维码，内含纯文本摘要，任何手机相机都能离线读取；“将报告保存到车机”会在车机上写入 `report.md`。
+
+
+## Developer diagnostics (development preview)
+
+When first opening Health Studio and the vehicle is confirmed parked, the optional mode asks for explicit consent. **Enable** permits the additional read-only passenger catalog; **Keep off** remembers an explicit refusal; **Later** keeps it disabled and asks next launch. Change it in Sources while parked. The first-launch prompt never appears while moving or if the drive state is unknown.
+
+The paired NBT Manager phone page has a Developer diagnostics tab. Existing live values are grouped by 12 systems, with pagination and a selected signal's name, key, physical unit, quality and data source. Unknown, unsupported and stale values are not invented. The page consumes the application's existing snapshot: it does not add diagnostic requests. After an explicit opt-in while parked it can show data to a passenger during a drive; complex head-unit views and active fault reading remain governed by the original parked safety policy.
+
+The SDK does not have a native mobile background application or free-text input. System categories and selectable rows are the supported discovery mechanism. The Manager phone page polls while visible and only while Health Studio or a declared service runs; this application does not add a separate always-on service.

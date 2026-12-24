@@ -61,7 +61,7 @@ Command PhonePage::update(const UiState& s) {
   for (nbt::app::Companion::Event e; companion_.next(&e);) {
     unsigned first = 0;
     if (nbt::app::Companion::window(e, &first)) {
-      first_ = first;
+      if (!strcmp(e.id, "values") || !strcmp(e.id, "catalog")) first_ = first;
     } else if (!strcmp(e.id, "tab")) {
       for (int i = 0; i < kTabs; ++i)
         if (!strcmp(e.value, tabs[i])) tab_ = i, first_ = 0;
@@ -72,8 +72,10 @@ Command PhonePage::update(const UiState& s) {
     } else if (!strcmp(e.id, "dev-later")) {
       prompt_later_ = true;
     } else if (!strcmp(e.id, "system") && s.developer_mode == kDevOn) {
-      for (int k = 0; k < kSysCount; ++k)
-        if (!strcmp(e.value, systems[k])) system_ = k, first_ = 0, selected_ = -1;
+      for (int k = 0; k < kSysCount; ++k) {
+        char key[8]; snprintf(key, sizeof(key), "sys%d", k);
+        if (!strcmp(e.value, key)) system_ = k, first_ = 0, selected_ = -1;
+      }
     } else if (!strcmp(e.id, "catalog") && s.developer_mode == kDevOn) {
       const int i = signal_by_key(e.value);
       if (i >= 0 && signal_def(i).system == system_) selected_ = i;
@@ -289,7 +291,14 @@ Command PhonePage::update(const UiState& s) {
         if (s.developer_mode != kDevOff) companion_.button("dev-off", tr(T_DEV_KEEP_OFF));
       }
       if (s.developer_mode != kDevOn) break;
-      companion_.choice("system", tr(T_SRC_PROFILE), systems[system_], systems, kSysCount);
+      char keys[kSysCount][8];
+      nbt::app::Companion::Row groups[kSysCount];
+      for (int k = 0; k < kSysCount; ++k) {
+        snprintf(keys[k], sizeof(keys[k]), "sys%d", k);
+        groups[k].key = keys[k]; groups[k].text = systems[k];
+      }
+      companion_.list("system", tr(T_SRC_PROFILE), kSysCount, 0, groups, kSysCount);
+      companion_.text(systems[system_]);
       if (selected_ >= 0) {
         value_line(s, selected_, line, sizeof(line));
         companion_.text(line);

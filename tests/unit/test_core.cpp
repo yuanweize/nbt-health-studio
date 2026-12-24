@@ -366,6 +366,12 @@ static void test_journal() {
   Journal j;
   j.open(dir, true);
   CHECK(j.enabled());
+  CHECK(j.load_developer_mode() == kDevUnchosen);
+  CHECK(!j.save_developer_mode(kDevUnchosen));
+  CHECK(j.save_developer_mode(kDevOn));
+  { Journal restart; restart.open(dir, false); CHECK(restart.load_developer_mode() == kDevOn); }
+  CHECK(j.save_developer_mode(kDevOff));
+  { Journal restart; restart.open(dir, false); CHECK(restart.load_developer_mode() == kDevOff); }
   Store st;
   Snapshot s;
   for (uint64_t t = 1; t < 30000; t += 1000) {
