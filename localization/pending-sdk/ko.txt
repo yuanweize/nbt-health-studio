@@ -1,0 +1,451 @@
+# SPDX-License-Identifier: MPL-2.0
+# Health Studio's texts: one `key = text` per line, the same keys in every
+# language file (this one, English, defines them and their order). `make text`
+# turns them into src/text.hpp / src/text.cpp (the SDK's tools/ui_text.py) and
+# the Chinese and Japanese characters into src/fonts; `make test` fails while
+# either is stale. Units, signal keys and the status line are not here.
+# Translations other than English and Simplified Chinese are first drafts:
+# corrections by native speakers are welcome (CONTRIBUTING.md).
+
+#@ max 40
+app_name = Health Studio
+view_overview = 개요
+view_essential = 기본
+view_advanced = 고급
+view_systems = 시스템
+view_trends = 추세
+view_expert = 전문가
+view_faults = 고장 기록
+view_trip = 주행 및 기록
+view_report = 보고서 공유
+view_sources = 데이터 출처
+
+# Short value names (tiles, lists).
+sig_rpm = 엔진 회전수
+sig_load = 엔진 부하
+sig_torque = 토크
+sig_pedal = 가속 페달
+sig_engine_runtime = 작동 시간
+sig_engine_state = 엔진
+sig_coolant = 냉각수
+sig_oil_temp = 엔진 오일
+sig_intake_air = 흡입 공기
+sig_map = 매니폴드 압력
+sig_baro = 대기압
+sig_boost = 과급압
+sig_boost_target = 목표 과급압
+sig_maf = 흡입 공기 유량
+sig_egr_cmd = EGR 제어값
+sig_rail_pressure = 연료 레일 압력
+sig_fuel_rate = 연료 유량
+sig_fuel_level = 연료 잔량
+sig_fuel_litres = 탱크 내 연료량
+sig_range = 주행 가능 거리
+sig_avg_consumption = 평균 연료 소비량
+sig_module_voltage = 공급 전압
+sig_battery_charge = 배터리 충전량
+sig_battery_soh = 배터리 상태
+sig_battery_current = 배터리 전류
+sig_egt = 배기가스
+sig_dpf_dp = DPF 차압
+sig_dpf_in = DPF 입구
+sig_dpf_out = DPF 출구
+sig_dpf_soot = DPF 매연량
+sig_dpf_since = 마지막 재생 이후
+sig_dpf_avg = 재생 간격
+sig_adblue_level = 요소수 잔량
+sig_speed = 차량 속도
+sig_gear = 기어
+sig_gearbox_oil = 변속기 오일
+sig_tpms = 타이어 공기압 시스템
+sig_park_brake = 주차 브레이크
+sig_ambient = 외기
+sig_odometer = 누적 주행 거리
+sig_mil = 경고등
+sig_obd_dtc_count = 배출가스 고장 코드
+sig_dist_mil = 경고등 점등 주행 km
+sig_dist_clear = 코드 삭제 이후
+sig_day_night = 주간/야간
+
+sys_engine = 엔진
+sys_cooling = 냉각
+sys_lubrication = 윤활
+sys_air = 흡기 및 과급
+sys_fuel = 연료
+sys_electrical = 전기 계통
+sys_exhaust = 배기
+sys_drivetrain = 구동계
+sys_chassis = 섀시
+sys_climate = 공조
+sys_vehicle = 차량
+
+node_intake = 흡기
+node_turbo = 터보
+node_engine = 엔진
+node_fuel = 연료
+node_cooling = 냉각
+node_oil = 오일
+node_exhaust = 배기
+node_dpf = DPF
+node_scr = SCR
+node_electrical = 배터리
+node_gearbox = 변속기
+node_chassis = 섀시
+node_obd = OBD
+
+lvl_unknown = 데이터 없음
+lvl_absent = 보고 안 됨
+lvl_ok = 정상
+lvl_info = 참고
+lvl_warn = 주의
+lvl_crit = 위험
+
+q_none = 사용 불가
+q_unsupported = 이 차량 미지원
+q_live = 실시간
+q_estimated = 계산값
+q_stale = 미갱신
+q_sim = 데모
+
+src_none = 없음
+src_derived = 계산값
+src_cds = iDrive 차량 데이터
+src_obd = OBD 모드 01
+src_uds = UDS 표준
+src_builtin = UDS 제조사
+src_definition = 정의 파일
+src_demo = 시뮬레이션
+
+drive_parked = 정차 중
+drive_moving = 주행 중
+drive_unknown = 속도 확인 불가
+on = 켜짐
+off = 꺼짐
+yes = 예
+no = 아니요
+demo = 데모
+
+#@ max 120
+rsn_no_data = 이 시스템의 실시간 데이터가 아직 없습니다.
+rsn_stale = 값 갱신이 중단되어 마지막 값을 회색으로 표시합니다.
+rsn_not_reported = 차량이 이 값들을 보고하지 않습니다.
+rsn_normal = 모든 실시간 값이 권장 범위 내입니다.
+rsn_above = {1}: 일반 범위 초과.
+rsn_below = {1}: 일반 범위 미만.
+rsn_critical = {1}: 위험 한계 초과.
+rsn_volt_low_run = 엔진 작동 중 충전 전압이 낮습니다.
+rsn_volt_high_run = 충전 전압이 높습니다. 충전 계통을 점검하세요.
+rsn_volt_low_rest = 정지 상태의 배터리 전압이 낮습니다. 충전을 고려하세요.
+rsn_cold_long = 오래 주행해도 엔진이 차갑습니다(서모스탯?).
+rsn_boost_short = 부하 시 과급압이 엔진의 목표값보다 크게 낮습니다.
+rsn_regen_overdue = 마지막 DPF 재생 이후 시간이 평소보다 훨씬 길어졌습니다.
+rsn_mil = 엔진 제어기가 경고등 점등을 요청했습니다.
+rsn_obd_codes = 배출가스 고장 코드가 저장되어 있습니다.
+rsn_tpms = 타이어 공기압 시스템이 상태를 보고했습니다. 타이어를 점검하세요.
+rsn_unit_codes = 고장 기록이 있습니다. 고장 기록 화면을 확인하세요.
+
+verdict_ok = 특이 사항 없음
+verdict_info = 참고 사항 있음
+verdict_warn = 점검 필요
+verdict_crit = 위험: 안전하게 정차 후 확인
+verdict_unknown = 차량 데이터 대기 중
+counts = 실시간 {1} · 미갱신 {2}
+heuristic = 참고 판단이며 확정 진단이 아닙니다.
+
+#@ max 60
+hint_browse = 회전/틸트: 화면·누름: 열기·BACK 길게: 종료
+hint_focus = 회전: 선택 · BACK: 돌아가기
+hint_list = 회전: 선택 · 기울임: 화면 · BACK 길게: 종료
+locked_title = 정차 시 사용 가능
+locked_text = 상세 정보는 차량 정지 시에만 표시합니다.
+schematic = 개략도(축척 없음)
+window_10min = 최근 10분
+min = 최소
+max = 최대
+mean = 평균
+age = 경과 시간
+source = 출처
+quality = 품질
+range = 범위
+guidance = 권장 범위
+session = 현재 세션
+no_signal = 아직 표시할 내용 없음
+seconds_ago = {1}초 전
+minutes_ago = {1}분 전
+
+#@ max 120
+exp_engine = 엔진 제어기 또는 iDrive에서 회전수, 부하, 토크를 읽습니다.
+exp_cooling = 냉각수 온도: 일반 주행은 약 80-110 °C입니다.
+exp_lubrication = 오일 온도는 냉각수보다 늦게 올라 실제 예열 상태를 보여 줍니다.
+exp_air = 과급압은 매니폴드 압력에서 대기압을 뺀 값입니다.
+exp_fuel = iDrive 및 엔진 제어기의 연료 정보입니다.
+exp_electrical = 배터리 단자가 아닌 엔진 제어기에서 측정한 공급 전압입니다.
+exp_exhaust = 엔진 제어기가 제공하는 배기 및 매연 필터 정보입니다.
+exp_drivetrain = 속도와 기어, 변속기 응답 시 변속기 정보입니다.
+exp_chassis = iDrive의 상태값이며 코드는 해석하지 않습니다.
+exp_climate = iDrive가 보고하는 외기 온도입니다.
+exp_vehicle = 배출가스 경고 상태와 누적 주행 거리입니다.
+exp_custom = 사용자가 제공한 정의 파일에서 읽은 값입니다.
+
+#@ max 60
+faults_read = 지금 고장 기록 읽기
+faults_reading = 제어기 읽는 중…
+faults_not_read = 현재 세션에서 읽지 않음
+faults_none = 응답한 제어기에 고장 기록 없음
+faults_count = 기록: {1} · 응답 제어기: {2}
+faults_locked = 고장 기록은 정차 시에만 읽습니다.
+faults_unavailable = 진단 기능을 사용할 수 없습니다
+faults_never_clear = Health Studio는 고장 코드를 삭제하지 않습니다.
+fault_stored = 저장됨
+fault_pending = 확인 대기
+fault_active = 현재 발생
+fault_history = 이력
+fault_obd = 배출가스 코드
+fault_unit = 제어기 고장 코드
+fault_generic = 일반
+fault_maker = 제조사
+fault_search = 웹 검색
+
+trip_current = 현재 주행
+trip_none = 아직 주행 기록 없음
+trip_distance = 거리
+trip_duration = 소요 시간
+trip_fuel = 사용 연료
+trip_max_coolant = 최고 냉각수 온도
+trip_min_voltage = 최저 전압
+trip_regen = DPF 재생 감지됨
+trip_recent = 최근 주행
+trip_estimated = 추정값
+service_oil = 오일 정비
+service_used = {2} 중 {1}% 사용
+service_unset = 미설정: 오일 교환 후 기록하세요
+service_mark = 오일 정비 완료 기록
+service_confirm = {1}에 오일 정비 완료로 기록할까요?
+dlg_mark = 기록
+dlg_cancel = 취소
+service_marked = 오일 정비를 {1}에 기록함
+service_locked = 정차 시 기록하세요
+
+report_title = 현재 세션 보고서
+report_scan = 폰 카메라로 스캔: 일반 텍스트, 오프라인
+report_save = 헤드 유닛에 보고서 저장
+report_saved = 앱 폴더에 report.md 저장됨
+report_failed = 보고서를 저장하지 못했습니다
+
+src_cardata_title = iDrive 차량 데이터
+src_diag_title = 엔진 진단
+src_granted = 권한 있음
+src_not_granted = NBT Manager에서 권한을 부여하지 않음
+src_values = 값 {1}개
+src_waiting = 값 대기 중
+src_silent = 변경 사항이 보고되지 않음
+diag_off = 설정에서 꺼짐
+diag_no_channel = 사용 불가(NBT Manager 버전 또는 권한 확인)
+diag_searching = 검색 중
+diag_running = 읽는 중
+diag_no_route = 엔진 제어기에 연결할 경로 없음
+diag_busy = 다른 진단 장비가 연결됨
+diag_no_answer = 응답 없음(점화 꺼짐?)
+diag_via_gateway = 게이트웨이 경유
+diag_via_most = 헤드 유닛의 MOST 터널 경유
+diag_rate = 초당 응답 {1}개
+diag_standard = 표준 값: {1}
+diag_defs = 사용 중인 정의: {1}
+phone_page = 휴대폰 화면
+phone_on = NBT Manager 휴대폰 앱에서 사용 가능
+phone_off = 사용 불가: 보고서의 QR 코드 사용
+history_log = 헤드 유닛 내 기록
+version = 버전
+read_only = 읽기 전용: 코딩·삭제·작동 제어 안 함.
+not_bmw = BMW 제품이 아닙니다.
+demo_banner = 시뮬레이션 데이터: 실제 차량 아님
+
+# 0.2.0: profiles, coverage, battery, diesel aftertreatment, history.
+#@ max 40
+view_battery = 배터리 및 충전
+view_diesel = 디젤 배기 후처리
+tier_essential = 기본
+tier_advanced = 고급
+tier_expert = 전문가
+adv_engine = 엔진
+adv_diesel = 디젤
+adv_thermal = 열 관리
+adv_electrical = 전기 계통
+adv_scr = SCR / 요소수
+sig_adblue_temp = 요소수 온도
+sig_adblue_pressure = 요소수 압력
+sig_adblue_heater = 요소수 히터
+sig_adblue_range = 요소수 주행 가능 거리
+sig_nox_up = SCR 전단 NOx
+sig_nox_down = SCR 후단 NOx
+sig_battery_temp = 배터리 온도
+sig_battery_voltage = 배터리 전압(센서)
+sig_alternator_load = 발전기 부하
+sig_dpf_load = DPF 부하
+sig_dpf_regen = DPF 재생
+sig_fuel_temp = 연료 온도
+ss_map = 매니폴드
+ss_avg_consumption = 평균 소비량
+ss_module_voltage = 전압
+ss_battery_charge = 배터리 SOC
+ss_battery_current = 전류
+ss_dpf_dp = DPF 차압
+ss_dpf_soot = DPF 매연
+ss_dpf_since = 재생 이후
+ss_dpf_avg = 재생 간격
+ss_tpms = TPMS
+ss_dist_mil = 경고등 점등 km
+ss_dist_clear = 삭제 이후
+ss_adblue_temp = 요소수 온도
+ss_adblue_pressure = 요소수 압력
+ss_nox_up = 유입 NOx
+ss_nox_down = 유출 NOx
+ss_battery_temp = 배터리 온도
+ss_battery_voltage = 배터리 V
+ss_alternator_load = 발전기
+ss_dpf_regen = 재생 중
+ss_fuel_temp = 연료 온도
+sys_scr = SCR / 요소수
+node_climate = 외기
+st_not_fitted = 미장착
+st_not_reported = 보고 안 됨
+st_not_monitored = 모니터링 안 됨
+st_no_data = 데이터 없음
+st_stale = 미갱신
+st_partial = 일부 확인
+st_ok = 점검 정상
+st_note = 참고
+st_attention = 주의
+st_critical = 위험
+pres_fitted = 장착됨
+pres_absent = 미장착
+pres_unknown = 장착 여부 불명
+ev_none = 근거 없음
+ev_model = 차종
+ev_owner = 차량 소유자 진술
+ev_tool = 정비 진단기
+ev_discovered = 현재 차량에서 읽음
+profile_generic = 모든 차량(가정 없음)
+profile_f1x_n57 = N57 디젤 F10/F11
+profile_f11_n57_scr = SCR 장착 F11 530d xDrive
+q_replay = 재생 데이터
+src_replay = 기록된 세션
+replay = 기록 재생
+chg_unknown = 충전 상태 불명
+chg_charging = 충전 중
+chg_holding = 유지(에너지 관리)
+chg_discharging = 방전 중
+chg_resting = 휴지 상태
+measured = 측정 전류
+estimated_v = 전압 기준 추정값
+bat_soc = 충전 상태
+bat_soh = 건강 상태
+bat_min_session = 세션 최저값
+bat_volt_trend = 최근 10분 전압
+dpf_title = 매연 필터
+scr_title = SCR / 요소수
+regen_title = 재생 이력
+regen_active = 재생 중
+regen_active_est = 재생 중(추정)
+regen_idle = 재생 안 함
+regen_unknown = 재생 상태 불명
+regen_confirmed = 완료
+regen_unconfirmed = 미확인
+regen_interrupted = 중단됨
+regen_ev_temp = 추정값
+regen_ev_counter = DDE 카운터
+regen_ev_ecu = DDE 플래그
+regen_for = {1}분 동안
+dpf_load_ecu = 매연량(DDE)
+dpf_of_interval = 평소 재생 간격 대비
+dpf_no_load = 부하 정보 사용 불가
+nox_reduction = NOx 저감률
+hist_trip = 주행
+hist_session = 세션
+hist_regen = 재생
+dlg_close = 닫기
+src_profile = 차량 프로필
+src_confirmed = 장착 확인(진단기/차량)
+phone_checked = 완전히 점검된 시스템
+axis_10min = -10분
+axis_5min = -5
+axis_now = 현재
+#@ max 60
+cov_caption = 시스템 점검 현황
+cov_checked = {1}개 점검됨
+cov_partial = {1}개 부분 점검
+cov_unchecked = {1}개 미점검
+verdict_none = 점검 범위 내 특이 사항 없음
+verdict_none_all = 전체 점검 완료, 특이 사항 없음
+hint_advanced = 누름: 다음 세트·회전: 화면·BACK 길게: 종료
+hint_faults = 코드 누름: 설명 · 기울임: 화면
+trend_rising = 분당 {1} 상승
+trend_falling = 분당 {1} 하락
+trend_steady = 변화 없음
+#@ max 120
+exp_scr = 요소수 잔량, 온도, 압력 및 NOx 센서: 대부분 소유자가 확인한 정의 파일이 필요합니다.
+rsn_battery_low = 배터리 충전량이 낮습니다. 충전을 고려하세요.
+rsn_not_monitored = 장착되었으나 값을 제공하는 출처가 아직 없습니다.
+rsn_partial = 실시간 값은 권장 범위 내이나 주요 값이 없어 점검 불완전.
+verdict_all_checked = 점검한 {1}개 시스템에 특이 사항 없음
+verdict_partial = 특이 사항 없음 · 시스템 {2}개 중 {1}개 완전 점검
+bat_no_ibs = 배터리 센서 값(전류, 상태, 온도)은 정의 파일이 필요합니다.
+bat_ibs_def = 사용자의 정의 파일에서 읽은 배터리 센서 값입니다.
+bat_note = 일반 12 V 범위입니다. BMW 에너지 관리는 의도적으로 전압을 바꿉니다.
+scr_not_monitored = SCR 장착됨({1}). 요소수 값을 읽으려면 정의 파일이 필요합니다.
+scr_unknown = 이 차량의 요소수 정보가 없어 SCR 장착 여부를 알 수 없습니다.
+faults_not_asked = 조회 안 함(주소 비공개): {1}
+fault_ev_generic = (일반 SAE 의미이며 BMW 설명은 더 구체적일 수 있음)
+fault_ev_group = Health Studio 목록에 의미가 없어 분류만 확인됩니다.
+fault_ev_notext = BMW 제어기 코드의 설명이 비공개라 의미를 해석하지 않습니다.
+fault_st_active = 현재 발생: 제어기의 자체 시험이 실패 중입니다.
+fault_st_stored = 저장됨: 이전에 확인됐으나 현재 발생 여부는 불명.
+fault_st_pending = 확인 대기: 감지됐으나 확정되지 않음.
+fault_st_history = 이력만 있음: 현재 고장 없음.
+fault_st_lamp = 제어기가 경고등 점등을 요청했습니다.
+fault_check = {1} 관련: 부품 교환 전 정비 진단기와 실시간 값을 확인하세요.
+obd_p0087 = 연료 레일 압력이 너무 낮습니다.
+obd_p0101 = 흡입 공기량 센서 범위/성능 이상.
+obd_p0299 = 터보차저 과급압 부족.
+obd_p0401 = EGR 유량 부족.
+obd_p0420 = 촉매 효율이 기준값 미만.
+obd_p0562 = 시스템 전압 낮음.
+obd_p0563 = 시스템 전압 높음.
+obd_p2002 = 매연 필터 효율이 기준값 미만.
+obd_p2463 = 매연 축적으로 매연 필터 막힘.
+obd_p20ee = SCR NOx 촉매 효율이 기준값 미만.
+#@ max 120
+replay_banner = 기록된 데이터 재생: 실시간 아님
+regen_none = 아직 재생 기록이 없습니다. 재생이 감지되면 표시됩니다.
+#@ max 40
+st_not_read = 읽지 않음
+#@ max 60
+src_confirmed_n = 시스템 {2}개 중 {1}개
+#@ max 60
+service_brake = 브레이크액
+service_brake_state = 교환 {1} · 예정 {2}
+service_brake_overdue = 교환 {1} · {2}부터 기한 초과
+service_brake_unset = 미설정: 교환 후 기록하세요
+service_brake_mark = 브레이크액 교환 기록
+service_no_clock = 헤드 유닛의 시계가 설정되지 않음
+#@ max 120
+service_brake_confirm = 오늘 브레이크액을 교환했나요? 알림은 일반 2년 기준이며 차량 정비 표시를 따르세요.
+service_owner_note = 소유자의 알림이며 BMW 정비 데이터가 아닙니다(읽기 불가).
+
+#@ max 40
+dev_mode = 개발자 진단
+
+#@ max 120
+dev_prompt = 동승자용 읽기 전용 상세 진단을 켤까요? 차량 쓰기 없음. 나중에 선택 시 꺼짐 유지.
+
+#@ max 40
+dev_enable = 켜기
+
+#@ max 40
+dev_keep_off = 꺼진 상태 유지
+
+#@ max 40
+dev_later = 나중에
+
+#@ max 120
+dev_passenger = 동승자 전용. 새 요청 없이 기존 값만 표시합니다.

@@ -1,0 +1,451 @@
+# SPDX-License-Identifier: MPL-2.0
+# Health Studio's texts: one `key = text` per line, the same keys in every
+# language file (this one, English, defines them and their order). `make text`
+# turns them into src/text.hpp / src/text.cpp (the SDK's tools/ui_text.py) and
+# the Chinese and Japanese characters into src/fonts; `make test` fails while
+# either is stale. Units, signal keys and the status line are not here.
+# Translations other than English and Simplified Chinese are first drafts:
+# corrections by native speakers are welcome (CONTRIBUTING.md).
+
+#@ max 40
+app_name = Health Studio
+view_overview = Přehled
+view_essential = Základní
+view_advanced = Pokročilé
+view_systems = Systémy
+view_trends = Trendy
+view_expert = Expert
+view_faults = Paměť závad
+view_trip = Jízda a historie
+view_report = Sdílet zprávu
+view_sources = Zdroje dat
+
+# Short value names (tiles, lists).
+sig_rpm = Otáčky motoru
+sig_load = Zatížení motoru
+sig_torque = Točivý moment
+sig_pedal = Plynový pedál
+sig_engine_runtime = Doba chodu
+sig_engine_state = Motor
+sig_coolant = Chladicí kapalina
+sig_oil_temp = Motorový olej
+sig_intake_air = Nasávaný vzduch
+sig_map = Tlak v sání
+sig_baro = Tlak vzduchu
+sig_boost = Plnicí tlak
+sig_boost_target = Cílový plnicí tlak
+sig_maf = Hmotnostní průtok vzduchu
+sig_egr_cmd = Požadavek EGR
+sig_rail_pressure = Tlak v palivové liště
+sig_fuel_rate = Průtok paliva
+sig_fuel_level = Hladina paliva
+sig_fuel_litres = Palivo v nádrži
+sig_range = Dojezd
+sig_avg_consumption = Prům. spotřeba
+sig_module_voltage = Napájecí napětí
+sig_battery_charge = Nabití baterie
+sig_battery_soh = Kondice baterie
+sig_battery_current = Proud baterie
+sig_egt = Výfukové plyny
+sig_dpf_dp = Rozdíl tlaků DPF
+sig_dpf_in = Vstup DPF
+sig_dpf_out = Výstup DPF
+sig_dpf_soot = Saze v DPF
+sig_dpf_since = Od regenerace
+sig_dpf_avg = Mezi regeneracemi
+sig_adblue_level = Hladina AdBlue
+sig_speed = Rychlost
+sig_gear = Převodový stupeň
+sig_gearbox_oil = Převodový olej
+sig_tpms = Kontrola tlaku pneumatik
+sig_park_brake = Parkovací brzda
+sig_ambient = Venkovní vzduch
+sig_odometer = Stav počítadla km
+sig_mil = Kontrolka závady
+sig_obd_dtc_count = Emisní kódy závad
+sig_dist_mil = Km s kontrolkou
+sig_dist_clear = Od vymazání kódů
+sig_day_night = Den/noc
+
+sys_engine = Motor
+sys_cooling = Chlazení
+sys_lubrication = Mazání
+sys_air = Vzduch a přeplňování
+sys_fuel = Palivo
+sys_electrical = Elektrická soustava
+sys_exhaust = Výfuk
+sys_drivetrain = Hnací ústrojí
+sys_chassis = Podvozek
+sys_climate = Klimatizace
+sys_vehicle = Vozidlo
+
+node_intake = Sání
+node_turbo = Turbo
+node_engine = Motor
+node_fuel = Palivo
+node_cooling = Chlazení
+node_oil = Olej
+node_exhaust = Výfuk
+node_dpf = DPF
+node_scr = SCR
+node_electrical = Baterie
+node_gearbox = Převodovka
+node_chassis = Podvozek
+node_obd = OBD
+
+lvl_unknown = Bez dat
+lvl_absent = Nehlášeno
+lvl_ok = OK
+lvl_info = Poznámka
+lvl_warn = Pozor
+lvl_crit = Kritické
+
+q_none = Nedostupné
+q_unsupported = Tento vůz nemá
+q_live = Živá data
+q_estimated = Vypočteno
+q_stale = Neaktuální
+q_sim = Demo
+
+src_none = Žádný
+src_derived = Vypočteno
+src_cds = Data vozu z iDrive
+src_obd = OBD režim 01
+src_uds = Standardní UDS
+src_builtin = UDS výrobce
+src_definition = Definiční soubor
+src_demo = Simulace
+
+drive_parked = Stojí
+drive_moving = Za jízdy
+drive_unknown = Rychlost neznámá
+on = Zapnuto
+off = Vypnuto
+yes = Ano
+no = Ne
+demo = DEMO
+
+#@ max 120
+rsn_no_data = Z tohoto systému zatím nejsou živá data.
+rsn_stale = Hodnoty se přestaly aktualizovat; poslední jsou šedé.
+rsn_not_reported = Vůz žádnou z těchto hodnot nehlásí.
+rsn_normal = Všechny živé hodnoty jsou v orientačních mezích.
+rsn_above = {1}: nad obvyklým rozsahem.
+rsn_below = {1}: pod obvyklým rozsahem.
+rsn_critical = {1}: mimo kritickou mez.
+rsn_volt_low_run = Nízké dobíjecí napětí při běžícím motoru.
+rsn_volt_high_run = Vysoké dobíjecí napětí: zkontrolujte dobíjení.
+rsn_volt_low_rest = Nízké napětí baterie v klidu: zvažte dobití.
+rsn_cold_long = Motor je i po dlouhé jízdě studený (termostat?).
+rsn_boost_short = Při zátěži je plnicí tlak hluboko pod cílem motoru.
+rsn_regen_overdue = Od poslední regenerace DPF uplynulo více než obvykle.
+rsn_mil = Řídicí jednotka motoru požaduje rozsvícení kontrolky.
+rsn_obd_codes = Emisní kódy závad jsou uloženy.
+rsn_tpms = Systém kontroly tlaku hlásí stav: zkontrolujte pneumatiky.
+rsn_unit_codes = Nalezeny záznamy závad: otevřete paměť závad.
+
+verdict_ok = Bez nálezů
+verdict_info = Nalezeny poznámky
+verdict_warn = Vyžaduje pozornost
+verdict_crit = Kritické: bezpečně zastavte a zkontrolujte
+verdict_unknown = Čeká se na data vozu
+counts = živé: {1} · neaktuální: {2}
+heuristic = Orientační posouzení, nikoli diagnóza.
+
+#@ max 60
+hint_browse = Otoč/nakloň: náhledy · stisk: vstup · BACK: podrž
+hint_focus = Otoč: vybrat · BACK: zpět
+hint_list = Otoč: vybrat · nakloň: náhledy · podrž BACK
+locked_title = Dostupné při stání
+locked_text = Detaily se zobrazují pouze při stání vozu.
+schematic = Schéma, bez měřítka
+window_10min = Posledních 10 minut
+min = Min
+max = Max
+mean = Průměr
+age = Stáří
+source = Zdroj
+quality = Kvalita
+range = Rozsah
+guidance = Orientační meze
+session = Tato relace
+no_signal = Zatím není co zobrazit
+seconds_ago = před {1} s
+minutes_ago = před {1} min
+
+#@ max 120
+exp_engine = Otáčky, zatížení a moment z řídicí jednotky motoru nebo iDrive.
+exp_cooling = Teplota chladicí kapaliny: za běžné jízdy asi 80–110 °C.
+exp_lubrication = Teplota oleje roste pomaleji než teplota chladiva; ukazuje skutečné zahřátí.
+exp_air = Plnicí tlak je tlak v sání minus tlak okolního vzduchu.
+exp_fuel = Údaje o palivu z iDrive a řídicí jednotky motoru.
+exp_electrical = Napětí měřené u řídicí jednotky motoru, nikoli na svorkách baterie.
+exp_exhaust = Hodnoty výfuku a filtru pevných částic hlášené jednotkou motoru.
+exp_drivetrain = Rychlost a stupeň; údaje z převodovky, pokud její jednotka odpovídá.
+exp_chassis = Stavové hodnoty z iDrive; jejich kódy nejsou dekódovány.
+exp_climate = Venkovní teplota hlášená systémem iDrive.
+exp_vehicle = Stav emisní kontrolky a počítadla kilometrů.
+exp_custom = Hodnota z definičního souboru dodaného uživatelem.
+
+#@ max 60
+faults_read = Načíst paměť závad
+faults_reading = Čtení řídicích jednotek…
+faults_not_read = V této relaci nenačteno
+faults_none = V jednotkách, které odpověděly, nejsou záznamy
+faults_count = Záznamy: {1} · jednotky s odpovědí: {2}
+faults_locked = Paměť závad se čte pouze při stání vozu.
+faults_unavailable = Diagnostika není dostupná
+faults_never_clear = Health Studio nikdy nemaže kódy závad.
+fault_stored = Uloženo
+fault_pending = Čeká na potvrzení
+fault_active = Aktivní
+fault_history = Historie
+fault_obd = Emisní kód
+fault_unit = Kód závady jednotky
+fault_generic = Obecný
+fault_maker = Výrobce
+fault_search = Vyhledat na webu
+
+trip_current = Aktuální jízda
+trip_none = Zatím žádná jízda
+trip_distance = Vzdálenost
+trip_duration = Doba
+trip_fuel = Spotřebované palivo
+trip_max_coolant = Max. teplota chladiva
+trip_min_voltage = Min. napětí
+trip_regen = Pozorována regenerace DPF
+trip_recent = Poslední jízdy
+trip_estimated = odhad
+service_oil = Výměna oleje
+service_used = vyčerpáno {1} % z {2}
+service_unset = Nenastaveno: označte po výměně oleje
+service_mark = Označit výměnu oleje
+service_confirm = Označit výměnu oleje při {1}?
+dlg_mark = Označit
+dlg_cancel = Zrušit
+service_marked = Výměna oleje označena při {1}
+service_locked = Označte při stání vozu
+
+report_title = Zpráva za tuto relaci
+report_scan = Naskenujte fotoaparátem telefonu: text, offline
+report_save = Uložit zprávu do jednotky
+report_saved = Uloženo: report.md ve složce aplikace
+report_failed = Zprávu se nepodařilo uložit
+
+src_cardata_title = Data vozu z iDrive
+src_diag_title = Diagnostika motoru
+src_granted = Povoleno
+src_not_granted = NBT Manager nepovolil
+src_values = Počet hodnot: {1}
+src_waiting = Čeká se na hodnoty
+src_silent = Nehlášeny změny
+diag_off = Vypnuto v nastavení
+diag_no_channel = Nedostupné (starý NBT Manager nebo chybí oprávnění)
+diag_searching = Hledání
+diag_running = Čtení
+diag_no_route = Chybí spojení s řídicí jednotkou motoru
+diag_busy = Připojen jiný diagnostický tester
+diag_no_answer = Bez odpovědi (vypnuté zapalování?)
+diag_via_gateway = přes bránu
+diag_via_most = přes MOST tunel hlavní jednotky
+diag_rate = {1} odp./s
+diag_standard = Standardní hodnoty: {1}
+diag_defs = Použité definice: {1}
+phone_page = Stránka v telefonu
+phone_on = V mobilní aplikaci NBT Manager
+phone_off = Nedostupné: použijte QR kód zprávy
+history_log = Historie v hlavní jednotce
+version = Verze
+read_only = Jen čtení: bez kódování, mazání a ovládání.
+not_bmw = Nejde o výrobek BMW.
+demo_banner = Simulovaná data: nikoli váš vůz
+
+# 0.2.0: profiles, coverage, battery, diesel aftertreatment, history.
+#@ max 40
+view_battery = Baterie a dobíjení
+view_diesel = Úprava emisí dieselu
+tier_essential = Základní
+tier_advanced = Pokročilé
+tier_expert = Expert
+adv_engine = Motor
+adv_diesel = Diesel
+adv_thermal = Teploty
+adv_electrical = Elektrická soustava
+adv_scr = SCR / AdBlue
+sig_adblue_temp = Teplota AdBlue
+sig_adblue_pressure = Tlak AdBlue
+sig_adblue_heater = Ohřev AdBlue
+sig_adblue_range = Dojezd s AdBlue
+sig_nox_up = NOx před SCR
+sig_nox_down = NOx za SCR
+sig_battery_temp = Teplota baterie
+sig_battery_voltage = Napětí baterie (snímač)
+sig_alternator_load = Zátěž alternátoru
+sig_dpf_load = Zanesení DPF
+sig_dpf_regen = Regenerace DPF
+sig_fuel_temp = Teplota paliva
+ss_map = Tlak sání
+ss_avg_consumption = Prům. spotřeba
+ss_module_voltage = Napětí
+ss_battery_charge = Nabití baterie
+ss_battery_current = Proud
+ss_dpf_dp = Rozdíl tlaků DPF
+ss_dpf_soot = Saze v DPF
+ss_dpf_since = Od regenerace
+ss_dpf_avg = Interval regenerace
+ss_tpms = TPMS
+ss_dist_mil = Km s kontrolkou MIL
+ss_dist_clear = Od vymazání
+ss_adblue_temp = Tepl. AdBlue
+ss_adblue_pressure = Tlak AdBlue
+ss_nox_up = NOx vstup
+ss_nox_down = NOx výstup
+ss_battery_temp = Tepl. baterie
+ss_battery_voltage = Napětí bat.
+ss_alternator_load = Alternátor
+ss_dpf_regen = Regeneruje
+ss_fuel_temp = Tepl. paliva
+sys_scr = SCR / AdBlue
+node_climate = Okolí
+st_not_fitted = Nenamontováno
+st_not_reported = Nehlášeno
+st_not_monitored = Nesledováno
+st_no_data = Bez dat
+st_stale = Neaktuální
+st_partial = Částečně ověřeno
+st_ok = Ověřeno: OK
+st_note = Poznámka
+st_attention = Pozor
+st_critical = Kritické
+pres_fitted = Namontováno
+pres_absent = Nenamontováno
+pres_unknown = Výbava neznámá
+ev_none = bez důkazu
+ev_model = modelová řada
+ev_owner = údaj majitele
+ev_tool = servisní diagnostika
+ev_discovered = načteno z vozu
+profile_generic = Libovolný vůz (bez předpokladů)
+profile_f1x_n57 = F10/F11 s dieselem N57
+profile_f11_n57_scr = F11 530d xDrive se SCR
+q_replay = Přehrávaná data
+src_replay = Zaznamenaná relace
+replay = ZÁZNAM
+chg_unknown = Stav dobíjení neznámý
+chg_charging = Dobíjení
+chg_holding = Udržování (řízení energie)
+chg_discharging = Vybíjení
+chg_resting = V klidu
+measured = Měřený proud
+estimated_v = Odhad z napětí
+bat_soc = Stav nabití
+bat_soh = Kondice
+bat_min_session = Minimum relace
+bat_volt_trend = Napětí, posledních 10 min
+dpf_title = Filtr pevných částic
+scr_title = SCR / AdBlue
+regen_title = Regenerace
+regen_active = Regeneruje
+regen_active_est = Regeneruje (odhad)
+regen_idle = Neregeneruje
+regen_unknown = Stav regenerace neznámý
+regen_confirmed = dokončeno
+regen_unconfirmed = nepotvrzeno
+regen_interrupted = přerušeno
+regen_ev_temp = odhad
+regen_ev_counter = Čítač DDE
+regen_ev_ecu = Příznak DDE
+regen_for = po dobu {1} min
+dpf_load_ecu = Saze v DPF (DDE)
+dpf_of_interval = Z obvyklého intervalu
+dpf_no_load = Zanesení nedostupné
+nox_reduction = Snížení NOx
+hist_trip = Jízda
+hist_session = Relace
+hist_regen = Regenerace
+dlg_close = Zavřít
+src_profile = Profil vozidla
+src_confirmed = Výbava ověřena (diagnostika/vůz)
+phone_checked = Plně ověřené systémy
+axis_10min = -10 min
+axis_5min = -5
+axis_now = nyní
+#@ max 60
+cov_caption = ověřené systémy
+cov_checked = ověřeno: {1}
+cov_partial = částečně: {1}
+cov_unchecked = neověřeno: {1}
+verdict_none = V ověřených systémech bez nálezů
+verdict_none_all = Bez nálezů, vše ověřeno
+hint_advanced = Stisk: další sada · otoč: náhled · podrž BACK
+hint_faults = Stisk kódu: vysvětlení · naklonit: náhledy
+trend_rising = Roste o {1}/min
+trend_falling = Klesá o {1}/min
+trend_steady = Stabilní
+#@ max 120
+exp_scr = Hladina, teplota, tlak AdBlue a snímače NOx: většinou nutný ověřený definiční soubor.
+rsn_battery_low = Nízké nabití baterie: zvažte dobití.
+rsn_not_monitored = Namontováno, ale zatím žádný zdroj neposkytuje hodnoty.
+rsn_partial = Živé hodnoty v mezích, ale klíčové chybí: neúplná kontrola.
+verdict_all_checked = Ve všech ověřených systémech ({1}) bez nálezů
+verdict_partial = Bez nálezů · plně ověřeno {1} z {2} systémů
+bat_no_ibs = Údaje snímače baterie (proud, kondice, teplota) vyžadují definiční soubor.
+bat_ibs_def = Hodnoty snímače baterie z vašeho definičního souboru.
+bat_note = Obecná pásma 12 V; řízení energie BMW mění napětí záměrně.
+scr_not_monitored = SCR je namontováno ({1}). Údaje AdBlue zatím nelze načíst: je nutný definiční soubor.
+scr_unknown = Z vozu nejsou hodnoty AdBlue; není známo, zda je SCR namontováno.
+faults_not_asked = Bez dotazu (adresa neveřejná): {1}
+fault_ev_generic = (obecný význam SAE; vlastní text BMW může být podrobnější)
+fault_ev_group = Význam není v seznamu Health Studio: známa je pouze skupina.
+fault_ev_notext = Kód jednotky BMW: text není veřejný, význam není dekódován.
+fault_st_active = Aktivní: test jednotky právě selhává.
+fault_st_stored = Uloženo: potvrzeno dříve, nyní se nemusí projevit.
+fault_st_pending = Čekající: zjištěno, zatím nepotvrzeno.
+fault_st_history = Pouze historie: právě se neprojevuje.
+fault_st_lamp = Jednotka požaduje rozsvícení kontrolky.
+fault_check = Týká se {1}: před výměnou dílů ověřte diagnostikou a živými hodnotami.
+obd_p0087 = Příliš nízký tlak v palivové liště.
+obd_p0101 = Snímač hmotnosti vzduchu: rozsah/funkce.
+obd_p0299 = Příliš nízký plnicí tlak turbodmychadla.
+obd_p0401 = Nedostatečný průtok EGR.
+obd_p0420 = Účinnost katalyzátoru pod mezí.
+obd_p0562 = Nízké napětí soustavy.
+obd_p0563 = Vysoké napětí soustavy.
+obd_p2002 = Účinnost filtru pevných částic pod mezí.
+obd_p2463 = Omezený průtok filtrem: nahromaděné saze.
+obd_p20ee = Účinnost katalyzátoru SCR NOx pod mezí.
+#@ max 120
+replay_banner = Přehrává se záznam dat, nikoli živá data
+regen_none = Zatím bez záznamu regenerace. Zobrazí se, jakmile ji Health Studio zaznamená.
+#@ max 40
+st_not_read = Nenačteno
+#@ max 60
+src_confirmed_n = {1} z {2} systémů
+#@ max 60
+service_brake = Brzdová kapalina
+service_brake_state = výměna {1} · termín {2}
+service_brake_overdue = výměna {1} · po termínu od {2}
+service_brake_unset = nenastaveno; označte po výměně
+service_brake_mark = Označit výměnu brzdové kapaliny
+service_no_clock = Čas v hlavní jednotce není nastaven
+#@ max 120
+service_brake_confirm = Dnes výměna brzdové kapaliny? Připomínka: obvykle 2 roky; rozhoduje servisní ukazatel vozu.
+service_owner_note = Připomínky majitele, nikoli servisní data BMW (zde je nelze číst).
+
+#@ max 40
+dev_mode = Vývojářská diagnostika
+
+#@ max 120
+dev_prompt = Povolit podrobnou diagnostiku pro spolujezdce (jen čtení)? Bez zápisu do vozu. Později ponechá vypnuto.
+
+#@ max 40
+dev_enable = Povolit
+
+#@ max 40
+dev_keep_off = Ponechat vypnuté
+
+#@ max 40
+dev_later = Později
+
+#@ max 120
+dev_passenger = Pouze pro spolujezdce. Žádné nové dotazy; zobrazuje dostupné hodnoty.

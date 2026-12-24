@@ -1,0 +1,451 @@
+# SPDX-License-Identifier: MPL-2.0
+# Health Studio's texts: one `key = text` per line, the same keys in every
+# language file (this one, English, defines them and their order). `make text`
+# turns them into src/text.hpp / src/text.cpp (the SDK's tools/ui_text.py) and
+# the Chinese and Japanese characters into src/fonts; `make test` fails while
+# either is stale. Units, signal keys and the status line are not here.
+# Translations other than English and Simplified Chinese are first drafts:
+# corrections by native speakers are welcome (CONTRIBUTING.md).
+
+#@ max 40
+app_name = Health Studio
+view_overview = Visão geral
+view_essential = Essencial
+view_advanced = Avançado
+view_systems = Sistemas
+view_trends = Tendências
+view_expert = Especialista
+view_faults = Memória de avarias
+view_trip = Viagens e histórico
+view_report = Partilhar relatório
+view_sources = Fontes de dados
+
+# Short value names (tiles, lists).
+sig_rpm = Rotações do motor
+sig_load = Carga do motor
+sig_torque = Binário
+sig_pedal = Acelerador
+sig_engine_runtime = Tempo de funcionamento
+sig_engine_state = Motor
+sig_coolant = Líquido de refrigeração
+sig_oil_temp = Óleo do motor
+sig_intake_air = Ar de admissão
+sig_map = Pressão no coletor
+sig_baro = Pressão atmosférica
+sig_boost = Sobrealimentação
+sig_boost_target = Pressão pretendida
+sig_maf = Caudal mássico de ar
+sig_egr_cmd = Comando EGR
+sig_rail_pressure = Pressão da rampa
+sig_fuel_rate = Caudal de combustível
+sig_fuel_level = Nível de combustível
+sig_fuel_litres = Combustível no depósito
+sig_range = Autonomia
+sig_avg_consumption = Consumo médio
+sig_module_voltage = Tensão de alimentação
+sig_battery_charge = Carga da bateria
+sig_battery_soh = Estado da bateria
+sig_battery_current = Corrente da bateria
+sig_egt = Gases de escape
+sig_dpf_dp = Diferença de pressão DPF
+sig_dpf_in = Entrada DPF
+sig_dpf_out = Saída DPF
+sig_dpf_soot = Fuligem no DPF
+sig_dpf_since = Desde a regeneração
+sig_dpf_avg = Entre regenerações
+sig_adblue_level = Nível de AdBlue
+sig_speed = Velocidade
+sig_gear = Mudança
+sig_gearbox_oil = Óleo da caixa
+sig_tpms = Controlo de pressão dos pneus
+sig_park_brake = Travão de estacionamento
+sig_ambient = Ar exterior
+sig_odometer = Conta-quilómetros
+sig_mil = Luz de aviso
+sig_obd_dtc_count = Códigos de emissões
+sig_dist_mil = Km com luz de aviso
+sig_dist_clear = Desde apagar os códigos
+sig_day_night = Dia/noite
+
+sys_engine = Motor
+sys_cooling = Refrigeração
+sys_lubrication = Lubrificação
+sys_air = Ar e sobrealimentação
+sys_fuel = Combustível
+sys_electrical = Sistema elétrico
+sys_exhaust = Escape
+sys_drivetrain = Transmissão
+sys_chassis = Chassis
+sys_climate = Climatização
+sys_vehicle = Veículo
+
+node_intake = Admissão
+node_turbo = Turbo
+node_engine = Motor
+node_fuel = Combustível
+node_cooling = Refrigeração
+node_oil = Óleo
+node_exhaust = Escape
+node_dpf = DPF
+node_scr = SCR
+node_electrical = Bateria
+node_gearbox = Caixa de velocidades
+node_chassis = Chassis
+node_obd = OBD
+
+lvl_unknown = Sem dados
+lvl_absent = Não comunicado
+lvl_ok = OK
+lvl_info = Nota
+lvl_warn = Atenção
+lvl_crit = Crítico
+
+q_none = Indisponível
+q_unsupported = Ausente neste veículo
+q_live = Em direto
+q_estimated = Calculado
+q_stale = Desatualizado
+q_sim = Demonstração
+
+src_none = Nenhuma
+src_derived = Calculado
+src_cds = Dados iDrive
+src_obd = OBD modo 01
+src_uds = UDS normalizado
+src_builtin = UDS do fabricante
+src_definition = Ficheiro de definições
+src_demo = Simulação
+
+drive_parked = Estacionado
+drive_moving = Em movimento
+drive_unknown = Velocidade desconhecida
+on = Ligado
+off = Desligado
+yes = Sim
+no = Não
+demo = DEMO
+
+#@ max 120
+rsn_no_data = Este sistema ainda não tem valores em direto.
+rsn_stale = Os valores deixaram de se atualizar; os últimos são apresentados a cinzento.
+rsn_not_reported = O veículo não comunica nenhum destes valores.
+rsn_normal = Valores em direto dentro dos limites indicativos.
+rsn_above = {1} está acima do intervalo habitual.
+rsn_below = {1} está abaixo do intervalo habitual.
+rsn_critical = {1} ultrapassa o limite crítico.
+rsn_volt_low_run = Tensão de carga baixa com o motor em funcionamento.
+rsn_volt_high_run = Tensão de carga alta: verificar o sistema de carga.
+rsn_volt_low_rest = Tensão baixa da bateria em repouso: considere carregá-la.
+rsn_cold_long = Motor ainda frio após longo percurso (termóstato?).
+rsn_boost_short = Pressão do turbo muito abaixo da pretendida pelo motor sob carga.
+rsn_regen_overdue = Muito mais tempo que o habitual desde a última regeneração do DPF.
+rsn_mil = A centralina do motor solicita a luz de aviso.
+rsn_obd_codes = Existem códigos de avaria de emissões guardados.
+rsn_tpms = O sistema de pressão dos pneus comunica um estado: verifique os pneus.
+rsn_unit_codes = Há registos de avaria: consulte a memória de avarias.
+
+verdict_ok = Sem ocorrências
+verdict_info = Há observações
+verdict_warn = Requer atenção
+verdict_crit = Crítico: pare em segurança e verifique
+verdict_unknown = A aguardar dados do veículo
+counts = {1} em direto · {2} desatualiz.
+heuristic = Indicação orientativa, não diagnóstico.
+
+#@ max 60
+hint_browse = Rodar/inclinar: vistas · Premir: abrir · BACK longo: sair
+hint_focus = Rodar: selecionar · BACK: voltar
+hint_list = Rodar: escolher · Inclinar: vistas · BACK longo: sair
+locked_title = Disponível quando estacionado
+locked_text = Os detalhes só são visíveis com o veículo parado.
+schematic = Esquema, sem escala
+window_10min = Últimos 10 minutos
+min = Mín.
+max = Máx.
+mean = Média
+age = Idade
+source = Fonte
+quality = Qualidade
+range = Intervalo
+guidance = Referência
+session = Esta sessão
+no_signal = Ainda sem dados para mostrar
+seconds_ago = Há {1} s
+minutes_ago = Há {1} min
+
+#@ max 120
+exp_engine = Rotações, carga e binário da centralina do motor ou iDrive.
+exp_cooling = Líquido de refrigeração: em condução normal, cerca de 80-110 °C.
+exp_lubrication = O óleo aquece depois do líquido de refrigeração; indica o aquecimento real.
+exp_air = Pressão do turbo: pressão no coletor menos a pressão atmosférica.
+exp_fuel = Dados de combustível do iDrive e da centralina do motor.
+exp_electrical = Tensão medida na centralina do motor, não no borne da bateria.
+exp_exhaust = Dados de escape e do filtro de partículas fornecidos pela centralina do motor.
+exp_drivetrain = Velocidade e mudança; dados da caixa se esta responder.
+exp_chassis = Estados do iDrive: os respetivos códigos não são descodificados.
+exp_climate = Temperatura exterior comunicada pelo iDrive.
+exp_vehicle = Estado do aviso de emissões e conta-quilómetros.
+exp_custom = Valor de um ficheiro de definições fornecido por si.
+
+#@ max 60
+faults_read = Ler agora a memória de avarias
+faults_reading = A ler centralinas…
+faults_not_read = Não lida nesta sessão
+faults_none = Sem registos nas centralinas que responderam
+faults_count = Registos: {1} · centralinas com resposta: {2}
+faults_locked = Só se lê a memória de avarias com o veículo parado.
+faults_unavailable = Diagnóstico indisponível
+faults_never_clear = Health Studio nunca apaga códigos de avaria.
+fault_stored = Guardado
+fault_pending = Pendente
+fault_active = Ativo
+fault_history = Histórico
+fault_obd = Código de emissões
+fault_unit = Código de avaria da centralina
+fault_generic = Genérico
+fault_maker = Fabricante
+fault_search = Pesquisar na Internet
+
+trip_current = Viagem atual
+trip_none = Ainda sem viagens
+trip_distance = Distância
+trip_duration = Duração
+trip_fuel = Combustível consumido
+trip_max_coolant = Máx. líquido refrig.
+trip_min_voltage = Tensão mín.
+trip_regen = Regeneração DPF detetada
+trip_recent = Viagens recentes
+trip_estimated = estimado
+service_oil = Serviço de óleo
+service_used = {1} % de {2} utilizado
+service_unset = Por definir: marque após mudar o óleo
+service_mark = Marcar serviço de óleo concluído
+service_confirm = Marcar o serviço de óleo em {1}?
+dlg_mark = Marcar
+dlg_cancel = Cancelar
+service_marked = Serviço de óleo marcado em {1}
+service_locked = Marque com o veículo estacionado
+
+report_title = Relatório desta sessão
+report_scan = Leia com a câmara do telefone: texto simples, offline
+report_save = Guardar relatório na unidade multimédia
+report_saved = Guardado: report.md na pasta da aplicação
+report_failed = Não foi possível guardar o relatório
+
+src_cardata_title = Dados do veículo via iDrive
+src_diag_title = Diagnóstico do motor
+src_granted = Concedido
+src_not_granted = Não concedido pelo NBT Manager
+src_values = {1} valores
+src_waiting = A aguardar valores
+src_silent = Sem alterações comunicadas
+diag_off = Desativado nas definições
+diag_no_channel = Indisponível (NBT Manager antigo ou sem permissão)
+diag_searching = A procurar
+diag_running = A ler
+diag_no_route = Sem ligação à centralina do motor
+diag_busy = Outro aparelho de diagnóstico ligado
+diag_no_answer = Sem resposta (ignição desligada?)
+diag_via_gateway = através da gateway
+diag_via_most = pelo túnel MOST da unidade multimédia
+diag_rate = {1} respostas/s
+diag_standard = Valores normalizados: {1}
+diag_defs = Definições em uso: {1}
+phone_page = Página no telefone
+phone_on = Na app NBT Manager do telefone
+phone_off = Indisponível: use o código QR do relatório
+history_log = Histórico na unidade multimédia
+version = Versão
+read_only = Só leitura: sem codificar, apagar ou acionar nada.
+not_bmw = Não é um produto BMW.
+demo_banner = Dados simulados: não são do seu veículo
+
+# 0.2.0: profiles, coverage, battery, diesel aftertreatment, history.
+#@ max 40
+view_battery = Bateria e carga
+view_diesel = Pós-tratamento diesel
+tier_essential = Essencial
+tier_advanced = Avançado
+tier_expert = Especialista
+adv_engine = Motor
+adv_diesel = Diesel
+adv_thermal = Temperatura
+adv_electrical = Sistema elétrico
+adv_scr = SCR / AdBlue
+sig_adblue_temp = Temperatura do AdBlue
+sig_adblue_pressure = Pressão do AdBlue
+sig_adblue_heater = Aquecedor do AdBlue
+sig_adblue_range = Autonomia de AdBlue
+sig_nox_up = NOx antes do SCR
+sig_nox_down = NOx após o SCR
+sig_battery_temp = Temperatura da bateria
+sig_battery_voltage = Tensão da bateria (sensor)
+sig_alternator_load = Carga do alternador
+sig_dpf_load = Carga do DPF
+sig_dpf_regen = Regeneração do DPF
+sig_fuel_temp = Temperatura do combustível
+ss_map = Coletor
+ss_avg_consumption = Consumo médio
+ss_module_voltage = Tensão
+ss_battery_charge = SOC da bateria
+ss_battery_current = Corrente
+ss_dpf_dp = Pressão dif. DPF
+ss_dpf_soot = Fuligem DPF
+ss_dpf_since = Desde regen.
+ss_dpf_avg = Intervalo regen.
+ss_tpms = TPMS
+ss_dist_mil = Km com MIL
+ss_dist_clear = Desde apagar
+ss_adblue_temp = Temp. AdBlue
+ss_adblue_pressure = Pressão AdBlue
+ss_nox_up = NOx entrada
+ss_nox_down = NOx saída
+ss_battery_temp = Temp. bateria
+ss_battery_voltage = Tensão bat.
+ss_alternator_load = Alternador
+ss_dpf_regen = A regenerar
+ss_fuel_temp = Temp. combustível
+sys_scr = SCR / AdBlue
+node_climate = Ambiente
+st_not_fitted = Não instalado
+st_not_reported = Não comunicado
+st_not_monitored = Não monitorizado
+st_no_data = Sem dados
+st_stale = Desatualizado
+st_partial = Verificação parcial
+st_ok = Verificado: OK
+st_note = Nota
+st_attention = Atenção
+st_critical = Crítico
+pres_fitted = Instalado
+pres_absent = Não instalado
+pres_unknown = Instalação desconhecida
+ev_none = sem evidência
+ev_model = linha do modelo
+ev_owner = informação do proprietário
+ev_tool = ferramenta de oficina
+ev_discovered = lido neste veículo
+profile_generic = Qualquer veículo (sem pressupostos)
+profile_f1x_n57 = F10/F11 com diesel N57
+profile_f11_n57_scr = F11 530d xDrive com SCR
+q_replay = Reprodução
+src_replay = Sessão gravada
+replay = REPRODUÇÃO
+chg_unknown = Estado de carga desconhecido
+chg_charging = A carregar
+chg_holding = A manter (gestão de energia)
+chg_discharging = A descarregar
+chg_resting = Em repouso
+measured = Corrente medida
+estimated_v = Estimado a partir da tensão
+bat_soc = Estado da carga
+bat_soh = Estado da bateria
+bat_min_session = Mínimo da sessão
+bat_volt_trend = Tensão: últimos 10 min
+dpf_title = Filtro de partículas
+scr_title = SCR / AdBlue
+regen_title = Regenerações
+regen_active = A regenerar
+regen_active_est = A regenerar (estimado)
+regen_idle = Sem regeneração
+regen_unknown = Estado de regeneração desconhecido
+regen_confirmed = concluída
+regen_unconfirmed = não confirmada
+regen_interrupted = interrompida
+regen_ev_temp = estimado
+regen_ev_counter = Contador DDE
+regen_ev_ecu = Indicador DDE
+regen_for = há {1} min
+dpf_load_ecu = Carga de fuligem (DDE)
+dpf_of_interval = Do intervalo habitual
+dpf_no_load = Carga indisponível
+nox_reduction = Redução de NOx
+hist_trip = Viagem
+hist_session = Sessão
+hist_regen = Regeneração
+dlg_close = Fechar
+src_profile = Perfil do veículo
+src_confirmed = Instalado (ferramenta ou veículo)
+phone_checked = Sistemas totalmente verificados
+axis_10min = -10 min
+axis_5min = -5
+axis_now = agora
+#@ max 60
+cov_caption = sistemas verificados
+cov_checked = {1} verificados
+cov_partial = {1} parciais
+cov_unchecked = {1} não verificados
+verdict_none = Sem ocorrências no que foi verificado
+verdict_none_all = Sem ocorrências, tudo verificado
+hint_advanced = Premir: grupo seguinte · Rodar: vistas · BACK longo: sair
+hint_faults = Premir código: explicação · Inclinar: vistas
+trend_rising = A subir {1}/min
+trend_falling = A descer {1}/min
+trend_steady = Estável
+#@ max 120
+exp_scr = Nível, temperatura, pressão do AdBlue e sensores NOx: a maioria requer definições verificadas pelo proprietário.
+rsn_battery_low = Carga baixa da bateria: considere carregá-la.
+rsn_not_monitored = Instalado, mas ainda sem fonte de dados para os seus valores.
+rsn_partial = Valores em direto dentro da referência, mas faltam valores essenciais: verificação parcial.
+verdict_all_checked = Sem ocorrências nos {1} sistemas verificados
+verdict_partial = Sem ocorrências · {1} de {2} sistemas totalmente verificados
+bat_no_ibs = Dados do sensor da bateria (corrente, estado, temperatura) precisam de um ficheiro de definições.
+bat_ibs_def = Dados do sensor da bateria do seu ficheiro de definições.
+bat_note = Intervalos genéricos de 12 V; a gestão de energia BMW varia intencionalmente a tensão.
+scr_not_monitored = SCR instalado ({1}). Os dados de AdBlue ainda não estão acessíveis: requerem um ficheiro de definições.
+scr_unknown = Sem dados AdBlue deste veículo; não se sabe se o SCR está instalado.
+faults_not_asked = Não consultado (endereço não público): {1}
+fault_ev_generic = (Significado SAE genérico; o texto BMW pode ser mais específico)
+fault_ev_group = Significado fora da lista Health Studio: só se conhece o grupo.
+fault_ev_notext = Código de centralina BMW: texto não público, significado não descodificado.
+fault_st_active = Ativo: o teste da centralina falha neste momento.
+fault_st_stored = Guardado: confirmado antes, pode não falhar agora.
+fault_st_pending = Pendente: observado, ainda não confirmado.
+fault_st_history = Só histórico: não falha agora.
+fault_st_lamp = A centralina solicita uma luz de aviso.
+fault_check = Afeta {1}: confirme com uma ferramenta de oficina e dados em direto antes de substituir peças.
+obd_p0087 = Pressão da rampa de combustível demasiado baixa.
+obd_p0101 = Intervalo/desempenho do sensor de massa de ar.
+obd_p0299 = Pressão do turbocompressor insuficiente.
+obd_p0401 = Caudal EGR insuficiente.
+obd_p0420 = Eficiência do catalisador abaixo do limite.
+obd_p0562 = Tensão do sistema baixa.
+obd_p0563 = Tensão do sistema alta.
+obd_p2002 = Eficiência do filtro de partículas abaixo do limite.
+obd_p2463 = Restrição no filtro de partículas: acumulação de fuligem.
+obd_p20ee = Eficiência do catalisador NOx SCR abaixo do limite.
+#@ max 120
+replay_banner = Reprodução de dados gravados: não em direto
+regen_none = Ainda sem regenerações registadas. Surgem aqui à medida que o Health Studio as deteta.
+#@ max 40
+st_not_read = Não lido
+#@ max 60
+src_confirmed_n = {1} de {2} sistemas
+#@ max 60
+service_brake = Líquido dos travões
+service_brake_state = mudado {1} · prazo {2}
+service_brake_overdue = mudado {1} · em atraso desde {2}
+service_brake_unset = por definir; marque após a mudança
+service_brake_mark = Marcar mudança do líquido dos travões
+service_no_clock = Relógio da unidade multimédia por acertar
+#@ max 120
+service_brake_confirm = Mudou o líquido dos travões hoje? Lembrete genérico de 2 anos; prevalece o indicador de serviço do veículo.
+service_owner_note = Lembretes do proprietário, não dados de serviço BMW (indisponíveis aqui).
+
+#@ max 40
+dev_mode = Diagnóstico de desenvolvimento
+
+#@ max 120
+dev_prompt = Ativar diagnóstico detalhado só de leitura para passageiro? Sem escritas no veículo. Mais tarde mantém desativado.
+
+#@ max 40
+dev_enable = Ativar
+
+#@ max 40
+dev_keep_off = Manter desativado
+
+#@ max 40
+dev_later = Mais tarde
+
+#@ max 120
+dev_passenger = Só para passageiros. Sem pedidos novos; mostra as leituras existentes.
