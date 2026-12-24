@@ -45,6 +45,7 @@ Quality Store::quality_of(const Slot& s, uint64_t now_ms) const {
   const uint64_t age = now_ms > s.time_ms ? now_ms - s.time_ms : 0;
   if (age > stale_after_ms(s.period_ms)) return kQualStale;
   if (s.source == kSrcDemo) return kQualSimulated;
+  if (s.source == kSrcReplay) return kQualReplayed;
   return s.estimated ? kQualEstimated : kQualLive;
 }
 
@@ -101,7 +102,8 @@ void Store::snapshot(uint64_t now_ms, Snapshot* out) const {
     switch (r.quality) {
       case kQualLive:
       case kQualEstimated:
-      case kQualSimulated: ++out->live; break;
+      case kQualSimulated:
+      case kQualReplayed: ++out->live; break;
       case kQualStale: ++out->stale; break;
       case kQualUnsupported: ++out->unsupported; break;
       default: ++out->unavailable; break;
@@ -119,7 +121,7 @@ void Store::tick(uint64_t now_ms) {
     for (int i = 0; i < kSignalCount; ++i) {
       const Slot& s = slots_[i];
       const Quality q = quality_of(s, now_ms);
-      const bool ok = q == kQualLive || q == kQualEstimated || q == kQualSimulated;
+      const bool ok = q == kQualLive || q == kQualEstimated || q == kQualSimulated || q == kQualReplayed;
       hist_[i][hist_head_] = ok ? s.value : NAN;
     }
     hist_head_ = (hist_head_ + 1) % kHistoryPoints;

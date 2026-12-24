@@ -1,12 +1,13 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 # First test in a car (F11 530d, classic NBT)
 
-**Not done yet.** This is the plan; record results in `docs/compatibility.md`, the engineering log and a car compatibility issue. Never post a VIN or full logs.
+**Not done yet** (0.2.0: the owner's car is not ready for testing; no driving test and no head-unit flashing were done). This is the plan; record results in `docs/compatibility.md`, the engineering log and a car compatibility issue. Never post a VIN or full logs.
 
 ## Before the car
 1. Read the head unit's software build (E-Sys or NBT Manager's self test: Car › Self test › Head unit › software build). It must start with `NBT_`.
 2. Install NBT Manager per NBTFoundry's guide; confirm App Manager under Multimedia opens and the phone pairs.
-3. On the desktop: `tools/dev.sh test` passes; take `dist/healthstudio-<v>-x86.nbt` and its SHA-256.
+3. On the desktop: `tools/dev.sh test` passes; take `dist/healthstudio-<v>-x86.nbt` and its SHA-256. Keep the previous version's package (`dist/healthstudio-0.1.0-x86.nbt`) on the phone as the rollback.
+4. In the phone app's settings: Vehicle profile `f11-n57-scr` (the owner's car), Data source `auto`.
 
 ## In the car (parked, handbrake on, engine idling or ignition on)
 | # | Step | Expect | Record |
@@ -23,6 +24,18 @@
 | 10 | Drive a short loop (passenger watching) | Essential/Advanced only; Expert locked; values live | |
 | 11 | Engine off, ignition off | app stops or values go stale; head unit sleeps normally | battery voltage next morning |
 | 12 | Repeat 3–4 with an ENET cable in the OBD port (nothing else connected) | gateway path may appear | |
+
+## 0.2.0 additions (same visit, parked, after the steps above)
+| # | Step | Expect | Record |
+| --- | --- | --- | --- |
+| 13 | Overview with the F11 profile | SCR / AdBlue "Not monitored" (unless PID 85/9B answer); Electrical "Partly checked" without IBS values; the banner's count plausible | screenshot (phone) |
+| 14 | Data sources, Expert | whether PIDs 85 / 9B are in the support bitmap (AdBlue level "Live" or "Not on this car") | list |
+| 15 | Battery & charging, engine idling 5 min | charge state Charging / Holding plausible, "Estimated from voltage"; the voltage chart without gaps | |
+| 16 | Diesel aftertreatment | DPF since/interval from the DDE identifiers; "Of the usual interval" plausible | values |
+| 17 | After a drive with a regeneration (passenger notes when the DDE's counter goes back) | Trip & history lists it "completed · DDE counter"; temperatures plausible | count only |
+| 18 | Fault memory › push on a code | the explanation opens; units with unknown addresses listed as "not asked" | |
+| 19 | Ignition off, copy the data folder, `python3 tools/hs_report.py <folder>` on a computer | `sessions.csv` has a row; the HTML report opens offline | never share it publicly |
+| 20 | Frame time on the NBT's CPU path on Overview, Systems, Battery, Diesel | turning stays smooth; iDrive responsive | subjective + log |
 
 ## Stop conditions
 Stop and remove the app if iDrive becomes slow, the camera does not show, audio drops, any warning lights appear that were not there, or the head unit does not sleep. Report what happened.

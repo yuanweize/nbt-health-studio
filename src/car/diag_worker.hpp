@@ -56,6 +56,8 @@ struct DiagStatus {
   int fault_progress;   // percent of the units asked
   int fault_count;
   int units_answered;
+  uint32_t answered_mask;  // bit i: kFaultUnits[i] answered its fault memory read
+  bool engine_index_read;  // 22 F150 answered
 };
 
 class DiagWorker {

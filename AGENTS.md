@@ -10,6 +10,8 @@ NBT Health Studio: an NBT Manager **module** (C++11, NBT App SDK, LVGL 9.6) for 
 4. **No private data** in the repository: VIN, keys, accounts, positions, real car logs. Synthetic data only. Private keys live outside (`~/.nbt/`).
 5. **Licences.** MPL-2.0 code only. Do not read or copy the CIC reference project (licence excludes AI developers; ADR 0007). Credit facts taken from compatible projects where used.
 6. **Claims match evidence**: desktop (D), built (B), VM (V), car (C). Nothing is C yet.
+7. **Vehicle facts are profiles with evidence** (`src/core/profile.cpp`, ADR 0008): never infer equipment from a model year; discovery never concludes "not fitted"; never guess a diagnostic address.
+8. **Coverage before verdicts** (ADR 0009): a system is "Checked OK" only with its key values live; partial, stale, no data and not monitored stay distinct on every screen, the phone and the report.
 
 ## Build and test
 ```sh
@@ -27,7 +29,7 @@ C++11, no exceptions, no RTTI, nothing before `main`, bounded buffers. `src/core
 - Manager: `.deps/manager/docs/app-bridge.md`, `diag-bridge.md`, `engine-diagnostics.md`, `original-nbt.md`, `car-data-properties.tsv`, `PROTOCOL.md`.
 
 ## Project skills
-`.claude/skills/hs-add-value`, `hs-release`, `hs-car-report`.
+`.claude/skills/hs-add-value`, `hs-add-profile`, `hs-release`, `hs-car-report`.
 
 ## Records to keep current
-CHANGELOG, `docs/engineering-log.md` (dated findings + evidence), ADRs for decisions, `docs/compatibility.md` for car results, `docs/evidence/` for a release's test logs.
+CHANGELOG, `docs/engineering-log.md` (dated findings + evidence), ADRs for decisions, `docs/compatibility.md` for car results and profiles, `docs/evidence/` for a release's test logs, `docs/release-notes/<v>.md`. Keep older packages in `dist/` (rollback).

@@ -24,27 +24,34 @@
 
 Health Studio turns the iDrive screen into a calm, readable vehicle health console:
 
-- **Overview**: one verdict and eleven systems (engine, cooling, lubrication, air & boost, fuel, electrical, exhaust & DPF, drivetrain, chassis, climate, vehicle), each judged only from **fresh** values. Missing data is shown as *No data*, never as *OK*.
-- **Essential**: large, glanceable figures for daily driving: engine speed, coolant, oil, supply voltage, fuel.
-- **Advanced**: eight values with ten-minute sparklines and session minimum/maximum, in three sets (engine, diesel, thermal).
-- **Systems**: an interactive schematic of intake, turbo, engine, fuel, cooling, lubrication, exhaust, DPF, SCR, electrical, gearbox, chassis and OBD. Select a component to see its values and why it is judged as it is. It is a schematic, not a CAD drawing of your car.
-- **Trends**: any value over the last ten minutes, with gaps where no fresh data came.
-- **Expert** (parked): every value with its unit, quality (live / calculated / stale / unavailable / not on this car), age, exact source path (e.g. `UDS 22 F405 · DME/DDE 12`, `iDrive car data · engine.temperature`), session statistics and guidance.
-- **Fault memory** (parked): emission codes (OBD 03/07) and the stored fault memory of seven control units (UDS 19 02), with ISO 14229 status decoding and a web search per code from the phone. **It never clears.**
-- **Trip & service**: the current trip, recent trips, and an oil-service reminder you set yourself.
-- **Share report**: a plain-text summary as a **QR code** that any phone camera reads offline, and a Markdown report saved on the head unit.
-- **Data sources**: what the car granted and answered: iDrive car data, the diagnostic path (gateway or MOST tunnel), the engine computer's identity and the request rate.
-- **Phone page**: through NBT Manager's own companion, the overview, every value with its quality, fault memory with searches, and trips. Local only: no cloud, no account.
+- **Overview**: a health verdict that **states its coverage** ("No findings in what was checked · 10/12") and twelve systems (engine, air & boost, fuel, cooling, lubrication, exhaust & DPF, SCR / AdBlue, electrical, drivetrain, chassis, climate, vehicle). Each tile says *Checked OK*, *Partly checked*, *Stale*, *No data*, *Not monitored* or a finding, by colour **and** shape, with a coverage bar: a system is never shown as checked when its key values are missing.
+- **Essential**: large, glanceable figures for daily driving: a tacho with red zone, gear and speed, coolant, oil, voltage, fuel; a badge while the particulate filter regenerates.
+- **Advanced**: eight values with sparklines, session min/max and guidance marks, in five sets (engine, diesel, thermal, electrical, SCR). Push for the next set.
+- **Battery & charging** (parked): state of charge and health, charge state (*measured* from the battery sensor's current, or *estimated* from the voltage), current, temperature, alternator load, the session's lowest voltage and a ten-minute voltage chart with its bands.
+- **Diesel aftertreatment** (parked): particulate filter load (the DDE's own, or the share of its usual interval), regeneration state, the last regenerations with their evidence (DDE counter, DDE flag or temperature estimate), and the SCR / AdBlue tank, range, temperature, pressure and NOx reduction where a source gives them.
+- **Systems**: a flow schematic (outside air → intake → turbo → engine → exhaust → DPF → SCR; fuel, cooling, battery, oil, gearbox → chassis) with status per component and a detail panel with the evidence for what is fitted. A schematic, not a drawing of your car.
+- **Trends**: any value over ten minutes, gaps where no fresh data came, guidance limits as dashed lines, the trend of the last five minutes.
+- **Expert** (parked): every value with its unit, quality (live / calculated / stale / unavailable / not on this car / replayed), age, exact source path (e.g. `UDS 22 F405 · DME/DDE 12`), session statistics and guidance.
+- **Fault memory** (parked): emission codes (OBD 03/07) and the stored fault memory of seven control units (UDS 19 02), each with an **explanation**: meaning and its evidence, the status in words, the system concerned and where to check, never "replace this part". **It never clears.**
+- **Trip & history**: the current trip, trips, recorded sessions and regenerations, the oil-service reminder.
+- **Share report**: a plain-text summary as an offline **QR code**, and a Markdown report on the head unit; `tools/hs_report.py` turns the app's data folder into an offline HTML report with charts.
+- **Data sources**: the vehicle profile and what is fitted on what evidence, what the car granted and answered, the diagnostic path and request rate.
+- **Vehicle profiles**: `auto` assumes nothing; `f1x-n57` (F10/F11 with N57); `f11-n57-scr` (an F11 530d xDrive whose workshop tool lists an SCR unit). Discovery on the car adds evidence, never removes a system.
+- **Phone page** (NBT Manager's companion): coverage, every value with its quality and trend, diesel, battery, fault memory with explanations and searches, trips and sessions, the vehicle profile. Local only.
 
 Seven languages (English, 简体中文, Deutsch, Français, Italiano, Español, 日本語), NBT Manager's BMW, MINI and Supra themes, metric and imperial units, bar/kPa/psi, day and night.
 
-| Essential (motorway) | Advanced, diesel set during a DPF regeneration |
+| Overview: SCR fitted but not monitored, Electrical partly checked | Overview with findings |
 | --- | --- |
-| ![](docs/screens/en/essential-motorway.png) | ![](docs/screens/en/advanced-diesel-regen.png) |
-| **Systems** | **Expert** |
-| ![](docs/screens/en/systems.png) | ![](docs/screens/en/expert.png) |
-| **Fault memory** | **Share report (offline QR)** |
-| ![](docs/screens/en/faults.png) | ![](docs/screens/en/report-qr.png) |
+| ![](docs/screens/en/overview-standard.png) | ![](docs/screens/en/overview-warning.png) |
+| **Battery & charging** | **Diesel aftertreatment** |
+| ![](docs/screens/en/battery.png) | ![](docs/screens/en/diesel.png) |
+| **Essential during a regeneration** | **Systems** |
+| ![](docs/screens/en/essential-regen.png) | ![](docs/screens/en/systems-standard.png) |
+| **Advanced, diesel set** | **Trends with guidance** |
+| ![](docs/screens/en/advanced-diesel-regen.png) | ![](docs/screens/en/trends.png) |
+| **A fault explained** | **Data sources and profile** |
+| ![](docs/screens/en/faults-explain.png) | ![](docs/screens/en/sources.png) |
 | **Stale data is greyed and labelled** | **Locked while moving** |
 | ![](docs/screens/en/essential-stale.png) | ![](docs/screens/en/locked-while-moving.png) |
 
@@ -57,7 +64,8 @@ Every picture is drawn by the application's own code from its **simulated drive*
 | iDrive car data (CDS) | NBT Manager capability `car-data` | rpm, coolant and oil temperature, torque, speed, gear, odometer, parking brake, battery charge, fuel and range, outside temperature, TPMS status, engine info | 13 names, no VIN, no position. Formats come from NBT EVO firmware; on the classic NBT they are **unverified**. |
 | Engine computer, standard values | NBT Manager capability `diag`, UDS `22 F4xx` or OBD mode 01 | load, boost (MAP − baro), boost target, MAF, rail pressure, fuel rate, EGT, DPF pressure and temperatures, supply voltage, MIL and code count, and more | **Capability discovery**: only values listed in the engine computer's support bitmaps are requested. |
 | Engine computer, manufacturer values | the same, `22` | DPF distance since and between regenerations, DPF inlet temperature, boost target (DDE 7.x incl. N57); 8HP oil temperature | Documented upstream (nf-gauges). **Experimental**: asked once, dropped for good when the unit says no. |
-| Definition files | NBT Manager capability `files` (CSV from the phone) | anything else, e.g. IBS battery values | nf-gauges' CSV format, so one file serves both apps. |
+| Engine computer, SCR standard values | the same, PID `85` / `9B` | AdBlue level | Only where the bitmap lists them (rare on EU cars); only the level byte is decoded. |
+| Definition files | NBT Manager capability `files` (CSV from the phone) | anything else: AdBlue temperature/pressure/heater/NOx, IBS current/health/temperature, DPF load | nf-gauges' CSV format. `examples/definitions/scr-ibs-template.csv` has the lines with placeholders: identifiers must be verified by the owner. |
 | Fault memory | `diag`, UDS `19 02 0D`, OBD `03`/`07` | DME/DDE 12, EGS 18, VTG 19, DSC 29, CAS/FEM 40, KOMBI 60, IHKA 78 | Parked only. Codes and status are shown; BMW's fault texts are not public and not included. |
 
 The full catalog, with units, thresholds and where each comes from, is in [docs/data-catalog.md](docs/data-catalog.md).
@@ -68,13 +76,17 @@ Verification levels: **D** = desktop with simulated data · **B** = built for th
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT, iDrive 4, x86 (`NBT_…`), e.g. F10/F11 LCI with Navigation Professional | `healthstudio-0.1.0-x86.nbt` | ✅ (CPU-frame path) | ✅ | — | — |
-| NBT EVO, iDrive 6, ARMv7 (`NBTevo_…`) | `healthstudio-0.1.0.nbt` | ✅ | ✅ | — | — |
+| NBT, iDrive 4, x86 (`NBT_…`), e.g. F10/F11 LCI with Navigation Professional | `healthstudio-0.2.0-x86.nbt` | ✅ (CPU-frame path) | ✅ | — | — |
+| NBT EVO, iDrive 6, ARMv7 (`NBTevo_…`) | `healthstudio-0.2.0.nbt` | ✅ | ✅ | — | — |
 | EntryNav2 | not packaged | — | — | — | — |
 
 | Feature | D | B | C | Depends on |
 | --- | --- | --- | --- | --- |
-| Overview, Essential, Advanced, Systems, Trends, Expert | ✅ | ✅ | — | the data below |
+| Overview, Essential, Advanced, Battery, Diesel, Systems, Trends, Expert | ✅ | ✅ | — | the data below |
+| Coverage-aware health, vehicle profiles | ✅ unit tests, screenshots | ✅ | — | |
+| Regeneration tracking | ✅ unit tests (counter, temperature, interrupted) | ✅ | — | DDE counter `44BF` or DPF temperatures |
+| SCR / AdBlue, IBS values | simulated only | ✅ | — | definition files with verified identifiers (or PID 85/9B for the level) |
+| Desktop replay, offline HTML report | ✅ launch test; tool run on a simulated data folder | — | — | |
 | Data quality: live / calculated / stale / unavailable / not on this car | ✅ unit and launch tests | ✅ | — | |
 | Driving lock (details only when parked; unknown speed is never "parked") | ✅ unit tests, screenshot | ✅ | — | a speed source |
 | iDrive car data | simulated | ✅ | — | NBT Manager with `car-data`; names on NBT unverified |
@@ -83,7 +95,7 @@ Verification levels: **D** = desktop with simulated data · **B** = built for th
 | Fault memory read (never clear) | simulated; parser unit-tested | ✅ | — | the same |
 | Phone page (companion) | builds; not run without a phone | ✅ | — | NBT Manager 0.8.0 or later, a paired phone |
 | QR report, history, trips, oil reminder | ✅ | ✅ | — | |
-| Split screen / iDrive status bar | — | — | — | Not offered by the SDK on NBT. NBT Manager's **status line** is used instead (`OK 92C 14.1V`). |
+| Split screen / iDrive status bar | — | — | — | Not offered by the SDK on NBT. NBT Manager's **status line** is used instead (`NO FINDING 10/12`, or `CHECK 92C 12.0V` with a finding). |
 
 Nothing has run in a car yet. [docs/compatibility.md](docs/compatibility.md) lists what each unit and model is known or expected to give, and [docs/car-validation.md](docs/car-validation.md) gives the steps for a first, safe test.
 
@@ -93,21 +105,23 @@ Nothing has run in a car yet. [docs/compatibility.md](docs/compatibility.md) lis
 git clone <this repository> nbt-health-studio && cd nbt-health-studio
 tools/dev.sh bootstrap        # NBTFoundry SDK + manager at the pinned commits, the NBT toolchain
 tools/dev.sh image            # macOS/Windows: the Docker image for the Linux desktop build
-tools/dev.sh test             # desktop build, 260 unit checks, 16 launch/policy/package tests
+tools/dev.sh test             # desktop build, 424 unit checks, 17 launch/policy/package tests
 tools/dev.sh shots            # docs/screens/*.png from the simulated drive
 tools/dev.sh run demo-parked  # the app in a window (Linux X11, or XQuartz on macOS)
 ```
 
 Keys on the desktop: arrows = tilt, Return = push, Backspace = BACK, Tab = OPTION, Escape = quit.
-Simulated sources (setting `source`, or `NBT_SETTING_SOURCE`): `demo`, `demo-parked`, `demo-warning`, `demo-nodata`, plus `demo-stale` and `demo-cardata` for tests.
+Simulated sources (setting `source`, or `NBT_SETTING_SOURCE`): `demo`, `demo-parked`, `demo-std` (what the classic NBT can be expected to give the F11 without definition files), `demo-warning`, plus `demo-nodata`, `demo-stale` and `demo-cardata` for tests.
+Replay a recorded session on the desktop: `NBT_HS_REPLAY=path/to/session-0001.csv` with source `demo` (shown as REPLAY). Offline report from a data folder: `python3 tools/hs_report.py <folder> -o report.html`.
 
 ## Install on the head unit
 
 You need NBT Manager installed and working on the head unit ([NBTFoundry install guide](https://nbtfoundry.github.io/install.html)), and the head unit coded for apps. **Park first. Do not install while driving.**
 
 1. Build and sign (or take a release): `tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem`. The packages land in `dist/`:
-   - classic NBT (e.g. F11 LCI): `healthstudio-0.1.0-x86.nbt`
-   - NBT EVO: `healthstudio-0.1.0.nbt`
+   - classic NBT (e.g. F11 LCI): `healthstudio-0.2.0-x86.nbt`
+   - NBT EVO: `healthstudio-0.2.0.nbt`
+   - the previous version (`healthstudio-0.1.0*.nbt`) stays in `dist/` as the rollback
 2. Until NBTFoundry's catalog signs it, add your developer key once. Copy `release/developer-public.pem` (or your own) to the phone; in the NBT Manager app go to Car › Manage › Developer keys › Pick a key file, then confirm the same fingerprint on the car.
 3. Open App Manager on the car (NBT: MENU › Multimedia › App Manager), send the `.nbt` from the NBT Manager phone app and approve the install on the car screen.
 4. NBT Manager runs a health check (no screen) before it lists the app. Start it from App Manager.
@@ -122,9 +136,10 @@ Change these in the NBT Manager phone app. Most apply live; the data source appl
 
 | Setting | Choices |
 | --- | --- |
-| Data source | `auto` (iDrive car data + diagnostics), `cardata` (no diagnostic requests at all), `demo`, `demo-parked`, `demo-warning`, `demo-nodata` |
+| Data source | `auto` (iDrive car data + diagnostics), `cardata` (no diagnostic requests at all), `demo`, `demo-parked`, `demo-std`, `demo-warning` |
+| Vehicle profile | `auto` (no assumptions), `f1x-n57`, `f11-n57-scr` |
 | Units; boost pressure in | metric/imperial; bar/kPa/psi |
-| Start with; Advanced set | overview/essential/advanced; engine/diesel/thermal |
+| Start with; Advanced set | overview/essential/advanced; engine/diesel/thermal/electrical/scr |
 | Display | auto/day/night |
 | Diagnostic requests | `gentle` (2/s, 1/s while moving) or `normal` (4/s, 2/s while moving) |
 | Oil service every km; keep history; manufacturer values; debug log | |

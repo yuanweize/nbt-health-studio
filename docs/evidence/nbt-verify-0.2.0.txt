@@ -1,0 +1,33 @@
+app=healthstudio
+version=0.2.0
+sequence=2
+package_sha256=f4b08de71cb1377344828ec76c6852838399c939813133f3e4505683779d7496
+format=NBTMGR2
+size=4696600
+stored_size=1429209
+assets_size=30720
+bridge=1.26
+bridge-uses=show,controller,runner
+bridge-optional=status,live-settings,car-data,files,diag,companion
+bridge-files=csv|1|4
+bridge-cds=engine.RPMSpeed,engine.temperature,engine.torque,engine.status,engine.info,driving.speedActual,driving.gear,driving.odometer,driving.parkingBrake,sensors.battery,sensors.fuel,sensors.temperatureExterior,sensors.tirePressureWarning
+bridge-diag=12:read+codes,18:read+codes,19:codes,29:codes,40:codes,60:codes,78:codes
+app=healthstudio
+version=0.2.0
+sequence=2
+package_sha256=bf2c60f87b36400d7c07f2be4bfb0b4e5c76adeb6204add181aafde3a780259e
+format=NBTMGR2
+size=4753620
+stored_size=1467853
+assets_size=30720
+bridge=1.26
+bridge-uses=show,controller,runner
+bridge-optional=status,live-settings,car-data,files,diag,companion
+bridge-files=csv|1|4
+bridge-cds=engine.RPMSpeed,engine.temperature,engine.torque,engine.status,engine.info,driving.speedActual,driving.gear,driving.odometer,driving.parkingBrake,sensors.battery,sensors.fuel,sensors.temperatureExterior,sensors.tirePressureWarning
+bridge-diag=12:read+codes,18:read+codes,19:codes,29:codes,40:codes,60:codes,78:codes
+nbt-verify exit status: 0
+healthstudio-0.1.0-x86.nbt: OK
+healthstudio-0.1.0.nbt: OK
+healthstudio-0.2.0-x86.nbt: OK
+healthstudio-0.2.0.nbt: OK

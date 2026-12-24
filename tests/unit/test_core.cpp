@@ -8,13 +8,17 @@
 #include <string.h>
 #include <unistd.h>
 
+#include "core/analysis.hpp"
 #include "core/cds.hpp"
 #include "core/defs.hpp"
 #include "core/demo.hpp"
 #include "core/dtc.hpp"
 #include "core/health.hpp"
+#include "core/history.hpp"
 #include "core/journal.hpp"
 #include "core/obd.hpp"
+#include "core/profile.hpp"
+#include "core/regen.hpp"
 #include "core/signals.hpp"
 #include "core/store.hpp"
 #include "core/trip.hpp"
@@ -194,7 +198,7 @@ static void test_health() {
   HealthReport h;
   Snapshot s;
   st.snapshot(1000, &s);
-  HealthInput in = {&s, -1};
+  HealthInput in = {&s, -1, NULL, NULL};
   health_evaluate(in, &m, &h);
   CHECK(h.overall == kLvlUnknown);  // nothing to judge is never OK
   CHECK(h.drive == kDriveUnknown);  // unknown speed is never "parked"
@@ -381,7 +385,7 @@ static void test_journal() {
   HealthMemory m;
   health_init(&m);
   HealthReport h;
-  HealthInput in = {&s, 0};
+  HealthInput in = {&s, 0, NULL, NULL};
   health_evaluate(in, &m, &h);
   char text[256];
   Dtc d[4];
@@ -418,6 +422,356 @@ static void test_example_files() {
     if (f == 0) CHECK(added == 5 && set.error_count == 0);
     else CHECK(added == 0 && set.error_count == 2);  // XXXX placeholders are refused
   }
+  /* 0.2.0's SCR/battery template: refused as shipped; once an owner fills in
+   * identifiers every line maps onto a catalog value (no custom slot used). */
+  FILE* in = fopen("examples/definitions/scr-ibs-template.csv", "rb");
+  if (!in) {
+    fprintf(stderr, "skipped scr-ibs-template.csv (run from the repository root)\n");
+    return;
+  }
+  static char text[4096];
+  const size_t n = fread(text, 1, sizeof(text) - 1, in);
+  fclose(in);
+  text[n] = 0;
+  DefinitionSet set;
+  defs_clear(&set);
+  CHECK(defs_parse(&set, "scr-ibs-template.csv", text, n) == 0 && set.error_count >= 1);
+  for (char* p = strstr(text, "XXXX"); p; p = strstr(p, "XXXX")) memcpy(p, "4A01", 4);  // synthetic identifiers
+  defs_clear(&set);
+  CHECK(defs_parse(&set, "filled.csv", text, n) == 13 && set.error_count == 0 && set.custom_used == 0);
+  bool scr = false, ibs = false;
+  for (int i = 0; i < set.count; ++i) {
+    scr = scr || set.defs[i].signal == kAdblueTemp;
+    ibs = ibs || set.defs[i].signal == kBatteryCurrent;
+    CHECK(set.defs[i].ecu == 0x12);
+  }
+  CHECK(scr && ibs);
+}
+
+
+/* 0.2.0: profiles, capabilities and coverage (ADR 0008, 0009). */
+static void test_profiles_and_coverage() {
+  CHECK(profile_by_id("f11-n57-scr") == kProfileF11N57Scr);
+  CHECK(profile_by_id("auto") == kProfileGeneric);
+  CHECK(profile_by_id(NULL) == kProfileGeneric);
+  const Profile& f11 = profile_get(kProfileF11N57Scr);
+  CHECK(f11.system_presence[kSysScr] == kPresFitted && f11.system_evidence[kSysScr] == kEvWorkshopTool);
+  /* The model line does not decide SCR: unknown until the car says. */
+  CHECK(profile_get(kProfileF1xN57).system_presence[kSysScr] == kPresUnknown);
+  bool scr_unit = false;
+  for (int u = 0; u < f11.unit_count; ++u) {
+    if (!strcmp(f11.units[u].name, "SCR")) {
+      scr_unit = true;
+      CHECK(f11.units[u].address == 0);  // not public: never guessed
+    }
+  }
+  CHECK(scr_unit);
+  /* No profile says "absent" by default, and discovery never does. */
+  for (int p = 0; p < kProfileCount; ++p)
+    for (int k = 0; k < kSysCount; ++k) CHECK(profile_get(p).system_presence[k] != kPresAbsent);
+
+  /* The F11 with SCR, values as the classic NBT may give them (standard
+   * values only, no definition files). */
+  Store st;
+  st.set(kSpeed, 0, kSrcCarData, 1000);
+  st.set(kRpm, 800, kSrcUdsStandard, 1000);
+  st.set(kLoad, 20, kSrcUdsStandard, 1000);
+  st.set(kCoolant, 88, kSrcUdsStandard, 1000);
+  st.set(kModuleVoltage, 14.1f, kSrcUdsStandard, 1000);
+  st.unsupported(kAdblueLevel, kSrcUdsStandard);  // PIDs 85/9B not in the bitmap
+  Snapshot s;
+  st.snapshot(1000, &s);
+  Discovery d;
+  discovery_init(&d);
+  Capabilities caps;
+  capabilities_make(kProfileF11N57Scr, d, s, &caps);
+  CHECK(caps.presence[kSysCooling] == kPresFitted && caps.evidence[kSysCooling] == kEvDiscovered);
+  HealthMemory m;
+  health_init(&m);
+  HealthReport h;
+  HealthInput in = {&s, -1, &caps, NULL};
+  health_evaluate(in, &m, &h);
+  CHECK(h.sys[kSysCooling].status == kStOk);
+  CHECK(h.sys[kSysScr].status == kStNotMonitored && h.sys[kSysScr].reason == kRsnNotMonitored);
+  /* Voltage alone is not a checked electrical system (no IBS values). */
+  CHECK(h.sys[kSysElectrical].status == kStPartial && h.sys[kSysElectrical].coverage == kCovPartial);
+  CHECK(h.sys[kSysElectrical].key_live == 1 && h.sys[kSysElectrical].key_total == 4);
+  CHECK(h.findings == 0 && h.checked < h.considered && h.unchecked > 0);
+  CHECK(h.checked + h.partial + h.unchecked == h.considered);
+  /* The generic profile: SCR presence unknown and unreadable: not reported,
+   * left out of the count. */
+  capabilities_make(kProfileGeneric, d, s, &caps);
+  health_init(&m);
+  health_evaluate(in, &m, &h);
+  CHECK(h.sys[kSysScr].status == kStNotReported);
+  /* A definition file for the AdBlue values: no data yet, then checked. */
+  uint8_t defined[kSignalCount];
+  memset(defined, 0, sizeof(defined));
+  defined[kAdblueTemp] = defined[kAdbluePressure] = defined[kNoxDown] = 1;
+  capabilities_make(kProfileF11N57Scr, d, s, &caps);
+  HealthInput in2 = {&s, -1, &caps, defined};
+  health_init(&m);
+  health_evaluate(in2, &m, &h);
+  CHECK(h.sys[kSysScr].status == kStNoData);
+  st.set(kAdblueTemp, 20, kSrcDefinition, 1000);
+  st.set(kAdbluePressure, 500, kSrcDefinition, 1000);
+  st.set(kNoxDown, 15, kSrcDefinition, 1000);
+  st.snapshot(1000, &s);
+  health_evaluate(in2, &m, &h);
+  CHECK(h.sys[kSysScr].status == kStOk && h.sys[kSysScr].coverage == kCovGood);
+  /* A finding with partial coverage is a finding, and still partly checked. */
+  st.set(kModuleVoltage, 12.0f, kSrcUdsStandard, 1000);
+  st.snapshot(1000, &s);
+  health_evaluate(in2, &m, &h);
+  CHECK(h.sys[kSysElectrical].status == kStAttention && h.findings >= 1);
+  /* Stale is its own state, never OK. */
+  st.snapshot(90000, &s);
+  health_evaluate(in2, &m, &h);
+  CHECK(h.sys[kSysCooling].status == kStStale);
+  CHECK(status_level(kStPartial) == kLvlUnknown && status_level(kStOk) == kLvlOk);
+  /* A unit that answered is discovered. */
+  d.units_answered = 1u << 1;
+  capabilities_make(kProfileF1xN57, d, s, &caps);
+  CHECK(caps.unit_presence[1] == kPresFitted && caps.unit_evidence[1] == kEvDiscovered);
+}
+
+static void feed(RegenTracker* t, Store* st, uint64_t* now, int seconds, float rpm, float dpf_in, float since,
+                 int* ended_count, RegenEvent* last) {
+  for (int i = 0; i < seconds; ++i) {
+    *now += 1000;
+    st->set(kRpm, rpm, kSrcUdsStandard, *now);
+    st->set(kSpeed, rpm > 300 ? 100.0f : 0.0f, kSrcUdsStandard, *now);
+    st->set(kDpfInTemp, dpf_in, kSrcUdsStandard, *now);
+    if (since >= 0) st->set(kDpfSinceRegen, since, kSrcUdsBuiltIn, *now);
+    Snapshot s;
+    st->snapshot(*now, &s);
+    RegenEvent e;
+    if (t->update(s, 1700000000 + static_cast<int64_t>(*now / 1000), &e)) {
+      ++*ended_count;
+      *last = e;
+    }
+  }
+}
+
+static void test_regen() {
+  {
+    Store st;
+    RegenTracker t;
+    uint64_t now = 0;
+    int ended = 0;
+    RegenEvent e;
+    feed(&t, &st, &now, 20, 1500, 300, 520, &ended, &e);
+    CHECK(!t.active());
+    feed(&t, &st, &now, 59, 1800, 610, 521, &ended, &e);
+    CHECK(!t.active());  // not yet a minute hot
+    feed(&t, &st, &now, 5, 1800, 610, 521, &ended, &e);
+    CHECK(t.active() && t.estimated());
+    feed(&t, &st, &now, 300, 1800, 620, 522, &ended, &e);
+    feed(&t, &st, &now, 5, 1800, 600, 0.3f, &ended, &e);  // the counter goes back
+    CHECK(t.active() && !t.estimated());
+    feed(&t, &st, &now, 40, 1500, 300, 0.4f, &ended, &e);
+    CHECK(!t.active() && ended == 1);
+    CHECK(e.evidence == kRegenEvCounter && e.outcome == kRegenConfirmed);
+    NEAR(e.since_before_km, 522, 0.6);
+    CHECK(e.duration_s > 300 && e.max_temp >= 619);
+    CHECK(e.distance_km > 8 && e.distance_km < 12);  // ~6 min at 100 km/h
+  }
+  {
+    /* A counter reset seen alone: completed, duration unknown. */
+    Store st;
+    RegenTracker t;
+    uint64_t now = 0;
+    int ended = 0;
+    RegenEvent e;
+    feed(&t, &st, &now, 5, 1500, 300, 400, &ended, &e);
+    feed(&t, &st, &now, 2, 1500, 300, 1, &ended, &e);
+    CHECK(ended == 1 && e.evidence == kRegenEvCounter && e.duration_s == 0);
+  }
+  {
+    /* Hot, then the engine stops: interrupted. Hot without a counter and
+     * cooled down: unconfirmed, reported once the confirmation window ends. */
+    Store st;
+    RegenTracker t;
+    uint64_t now = 0;
+    int ended = 0;
+    RegenEvent e;
+    feed(&t, &st, &now, 70, 1800, 600, -1, &ended, &e);
+    CHECK(t.active());
+    feed(&t, &st, &now, 2, 0, 600, -1, &ended, &e);
+    CHECK(ended == 1 && e.outcome == kRegenInterrupted);
+    feed(&t, &st, &now, 70, 1800, 600, -1, &ended, &e);
+    feed(&t, &st, &now, 40, 1800, 300, -1, &ended, &e);
+    CHECK(!t.active() && ended == 1);
+    feed(&t, &st, &now, 610, 1800, 300, -1, &ended, &e);
+    CHECK(ended == 2 && e.outcome == kRegenUnconfirmed && e.evidence == kRegenEvTemperature);
+  }
+}
+
+static void test_analysis() {
+  Store st;
+  st.set(kModuleVoltage, 14.2f, kSrcUdsStandard, 1000);
+  st.set(kBatteryCurrent, 12, kSrcDefinition, 1000);
+  Snapshot s;
+  st.snapshot(1000, &s);
+  ChargeView c = charge_view(s, true, true);
+  CHECK(c.state == kChgCharging && c.measured);
+  st.set(kBatteryCurrent, -5, kSrcDefinition, 1000);
+  st.snapshot(1000, &s);
+  CHECK(charge_view(s, true, true).state == kChgDischarging);
+  Store st2;
+  st2.set(kModuleVoltage, 12.6f, kSrcUdsStandard, 1000);
+  st2.snapshot(1000, &s);
+  c = charge_view(s, true, true);
+  CHECK(c.state == kChgHolding && !c.measured);  // BMW's energy management, estimated
+  CHECK(charge_view(s, true, false).state == kChgResting);
+  CHECK(charge_view(s, false, false).state == kChgUnknown);
+  float v[40], slope = 0;
+  for (int i = 0; i < 40; ++i) v[i] = i % 7 == 3 ? NAN : static_cast<float>(i);
+  CHECK(trend_slope(v, 40, 2500, &slope));
+  NEAR(slope, 24.0, 0.01);
+  CHECK(trend_direction(slope, 100) == 1 && trend_direction(-slope, 100) == -1 && trend_direction(0.5f, 100) == 0);
+  CHECK(!trend_slope(v, 5, 2500, &slope));
+}
+
+static void test_history_reader() {
+  const char text[] =
+      "# Health Studio history\nutc,coolant,rpm,future_value,module_voltage,dpf_in\n"
+      "1700000000,85,800,1,14.1,300\n1700000005,,820,,13.9,510\n\n1700000010,90,,2,,\n";
+  HistoryReader r;
+  CHECK(r.parse(text, sizeof(text) - 1));
+  CHECK(r.mapped() == 4 && r.rows() == 3);
+  float v[kSignalCount];
+  int64_t w = 0;
+  CHECK(r.next(&w, v) && w == 1700000000);
+  NEAR(v[kCoolant], 85, 0.01);
+  NEAR(v[kModuleVoltage], 14.1, 0.01);
+  CHECK(v[kOilTemp] != v[kOilTemp]);  // not in the file: NaN
+  SessionSummary m;
+  session_summary_init(&m, 3);
+  session_summary_add(&m, w, v);
+  CHECK(r.next(&w, v) && v[kCoolant] != v[kCoolant]);
+  session_summary_add(&m, w, v);
+  CHECK(r.next(&w, v));
+  session_summary_add(&m, w, v);
+  CHECK(!r.next(&w, v));
+  CHECK(m.rows == 3 && m.wall_start == 1700000000 && m.wall_end == 1700000010);
+  NEAR(m.max_coolant, 90, 0.01);
+  NEAR(m.min_voltage, 13.9, 0.01);
+  CHECK(m.regen_hot);
+  r.rewind();
+  CHECK(r.next(&w, v));
+  Store st;
+  CHECK(replay_apply(v, &st, 5000) == 4);
+  Snapshot s;
+  st.snapshot(5000, &s);
+  CHECK(s.r[kCoolant].quality == kQualReplayed && s.r[kCoolant].source == kSrcReplay && fresh(s.r[kCoolant]));
+  HistoryReader bad;
+  CHECK(!bad.parse("no header\n1,2\n", 14));
+}
+
+static void test_scr_pids_and_codes() {
+  Store st;
+  ObdContext ctx = {0, 0};
+  const uint8_t def[4] = {0x01, 0x00, 0x00, 0x80};
+  CHECK(obd_decode(0x9B, def, 4, &ctx, &st, kSrcObdMode01, 1000) == 1);
+  const uint8_t nox[10] = {0, 0, 0, 0, 0, 0xFF, 0, 0, 0, 0};
+  Snapshot s;
+  st.snapshot(1000, &s);
+  NEAR(s.r[kAdblueLevel].value, 50.2, 0.1);
+  CHECK(obd_decode(0x85, nox, 10, &ctx, &st, kSrcObdMode01, 1000) == 1);
+  st.snapshot(1000, &s);
+  NEAR(s.r[kAdblueLevel].value, 100, 0.01);
+  CHECK(obd_decode(0x9B, def, 3, &ctx, &st, kSrcObdMode01, 1000) == 0);  // too short
+  int sigs[4];
+  CHECK(obd_signals(0x85, sigs) == 1 && sigs[0] == kAdblueLevel);
+  CHECK(dtc_obd_known(0x2463) == kObdDpfSoot && dtc_obd_known(0x20EE) == kObdScrEff);
+  CHECK(dtc_obd_known(0x1234) == kObdUnknown);
+  Dtc a = {kDtcObdStored, 0x12, 0x0401, 0};
+  CHECK(dtc_system(a) == kSysAirBoost);
+  Dtc b = {kDtcObdStored, 0x12, 0x0455, 0};
+  CHECK(dtc_system(b) == kSysExhaust);  // P04xx: auxiliary emission controls
+  Dtc c = {kDtcUnit, 0x18, 0x123456, kDtcConfirmed};
+  CHECK(dtc_system(c) == kSysDrivetrain);
+  CHECK(signal_def(kAdblueLevel).system == kSysScr);
+  CHECK(signal_by_key("nox_down") == kNoxDown && signal_by_key("custom0") == kCustom0);
+}
+
+static void test_journal_sessions_and_regens() {
+  char dir[] = "/tmp/hs-unit-XXXXXX";
+  if (!mkdtemp(dir)) {
+    CHECK(false);
+    return;
+  }
+  {
+    Journal j;
+    j.open(dir, true);
+    Store st;
+    for (int i = 0; i < 4; ++i) {
+      const uint64_t now = 10000 + static_cast<uint64_t>(i) * 6000;
+      st.set(kCoolant, 80.0f + i, kSrcUdsStandard, now);
+      st.set(kModuleVoltage, 14.0f - i * 0.1f, kSrcUdsStandard, now);
+      st.set(kOdometer, 1000.0f + i, kSrcCarData, now);
+      Snapshot s;
+      st.snapshot(now, &s);
+      j.log(s, 1700000000 + i * 6);
+    }
+    SessionSummary ss[4];
+    CHECK(j.recent_sessions(ss, 4) == 1 && ss[0].rows == 4);  // the current one, in memory
+    RegenEvent e;
+    memset(&e, 0, sizeof(e));
+    e.wall_start = 1700000100;
+    e.duration_s = 540;
+    e.distance_km = 9.5f;
+    e.max_temp = 640;
+    e.since_before_km = 480;
+    e.evidence = kRegenEvCounter;
+    e.outcome = kRegenConfirmed;
+    j.add_regen(e);
+    e.wall_start = 1700009000;
+    j.add_regen(e);
+    RegenEvent back[4];
+    CHECK(j.recent_regens(back, 4) == 2 && back[0].wall_start == 1700009000 && back[1].duration_s == 540);
+    j.close();
+    CHECK(j.recent_sessions(ss, 4) == 1 && ss[0].rows == 4 && ss[0].session == 1);
+    NEAR(ss[0].max_coolant, 83, 0.01);
+    NEAR(ss[0].min_voltage, 13.7, 0.01);
+    NEAR(ss[0].odo_end - ss[0].odo_start, 3, 0.01);
+    /* A report with the context (the support bitmap had no AdBlue PIDs). */
+    st.unsupported(kAdblueLevel, kSrcUdsStandard);
+    Snapshot s;
+    st.snapshot(30000, &s);
+    HealthMemory m;
+    health_init(&m);
+    HealthReport h;
+    Discovery d;
+    discovery_init(&d);
+    Capabilities caps;
+    capabilities_make(kProfileF11N57Scr, d, s, &caps);
+    HealthInput in = {&s, -1, &caps, NULL};
+    health_evaluate(in, &m, &h);
+    ReportContext ctx = {&caps, back, 2, ss, 1, NULL};
+    Trip trip;
+    memset(&trip, 0, sizeof(trip));
+    char text[300];
+    CHECK(j.write_report(s, h, NULL, 0, false, trip, text, sizeof(text), 1700010000, &ctx));
+    CHECK(strstr(text, "checked") != NULL);
+    char p[300];
+    snprintf(p, sizeof(p), "%s/report.md", dir);
+    FILE* f = fopen(p, "r");
+    CHECK(f != NULL);
+    if (f) {
+      static char buf[16384];
+      const size_t n = fread(buf, 1, sizeof(buf) - 1, f);
+      buf[n] = 0;
+      fclose(f);
+      CHECK(strstr(buf, "f11-n57-scr") && strstr(buf, "workshop tool") && strstr(buf, "fitted, not monitored"));
+      CHECK(strstr(buf, "Particulate filter regenerations") && strstr(buf, "DDE counter"));
+      CHECK(strstr(buf, "No findings\\\" covers only") || strstr(buf, "covers only what was checked"));
+    }
+  }
+  char cmd[64];
+  snprintf(cmd, sizeof(cmd), "rm -rf %s", dir);
+  CHECK(system(cmd) == 0);
 }
 
 int main() {
@@ -433,6 +787,12 @@ int main() {
   test_trip_and_demo();
   test_journal();
   test_example_files();
+  test_profiles_and_coverage();
+  test_regen();
+  test_analysis();
+  test_history_reader();
+  test_scr_pids_and_codes();
+  test_journal_sessions_and_regens();
   printf("core: %d checks, %d failed\n", g_checks, g_failed);
   return g_failed ? 1 : 0;
 }

@@ -178,6 +178,7 @@ bool DiagWorker::discover() {
     pthread_mutex_lock(&mu_);
     memcpy(status_.dde_index, data, 3);
     status_.dde_known = dde;
+    status_.engine_index_read = true;
     pthread_mutex_unlock(&mu_);
     nbt::app::log_info("diag: engine computer index %02x%02x%02x%s", data[0], data[1], data[2],
                        dde ? " (a known diesel computer)" : "");
@@ -307,6 +308,7 @@ void DiagWorker::read_faults() {
   typedef nbt::app::Diag D;
   Dtc found[kMaxFaults];
   int count = 0, answered = 0;
+  uint32_t mask = 0;
   for (int u = 0; u < kFaultUnitCount && !stop_; ++u) {
     pthread_mutex_lock(&mu_);
     const bool still_parked = parked_;
@@ -342,6 +344,7 @@ void DiagWorker::read_faults() {
     /* Mask 0D: failed, pending, confirmed (the manager's advice: small answers). */
     const D::Status st = diag_.codes(ecu, 0x0D, rec, sizeof(rec), &n, &nrc);
     note(st);
+    if (st == D::kOk) mask |= 1u << u;  // any answer, even a refusal, proves the unit is there
     if (st == D::kOk && !nrc) {
       ++answered;
       count += dtc_parse_uds(rec, n, ecu, found + count, kMaxFaults - count);
@@ -351,6 +354,7 @@ void DiagWorker::read_faults() {
   memcpy(faults_, found, sizeof(Dtc) * static_cast<size_t>(count));
   status_.fault_count = count;
   status_.units_answered = answered;
+  status_.answered_mask = mask;
   status_.fault_progress = 100;
   status_.fault_state = kFaultsDone;
   pthread_mutex_unlock(&mu_);

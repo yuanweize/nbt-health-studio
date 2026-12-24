@@ -36,7 +36,9 @@ engine.RPMSpeed,engine.temperature,engine.torque,engine.status,engine.info,drivi
 csv|1|4
 # Settings: key|Label|default|choices (NBT Manager shows them on the phone).
 --setting
-source|Data source|auto|auto,cardata,demo,demo-parked,demo-warning,demo-nodata
+source|Data source|auto|auto,cardata,demo,demo-parked,demo-std,demo-warning
+--setting
+profile|Vehicle profile|auto|auto,f1x-n57,f11-n57-scr
 --setting
 units|Units|metric|metric,imperial
 --setting
@@ -44,7 +46,7 @@ pressure|Boost pressure in|bar|bar,kpa,psi
 --setting
 start_view|Start with|overview|overview,essential,advanced
 --setting
-advanced|Advanced set|engine|engine,diesel,thermal
+advanced|Advanced set|engine|engine,diesel,thermal,electrical,scr
 --setting
 display|Display|auto|auto,day,night
 --setting

@@ -19,8 +19,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 IMAGE=nbt-health-studio-dev
-VERSION="${APP_VERSION:-0.1.0}"
-SEQ="${APP_SEQ:-1}"
+VERSION="${APP_VERSION:-0.2.0}"
+SEQ="${APP_SEQ:-2}"
 
 gmake() {
   if command -v gmake >/dev/null 2>&1; then command gmake "$@";
@@ -89,7 +89,7 @@ case "${1:-help}" in
     gmake package APP_KEY="$key" APP_VERSION="$VERSION" APP_SEQ="$SEQ"
     gmake package QNX_CPU=x86 BUILD_DIR=build/x86 APP_KEY="$key" APP_VERSION="$VERSION" APP_SEQ="$SEQ"
     cp "build/healthstudio-$VERSION.nbt" "build/x86/healthstudio-$VERSION-x86.nbt" dist/
-    (cd dist && shasum -a 256 healthstudio-"$VERSION"*.nbt > SHA256SUMS)
+    (cd dist && shasum -a 256 healthstudio-*.nbt > SHA256SUMS)  # every version kept: older ones are the rollback
     cat dist/SHA256SUMS
     ;;
   verify)

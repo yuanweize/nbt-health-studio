@@ -11,6 +11,35 @@ const uint32_t kParkedAfterMs = 2000;      // standing still this long: parked
 const uint32_t kColdAfterMs = 20u * 60000; // running this long and still cold
 const uint32_t kBoostShortMs = 8000;       // boost short of target this long
 
+/* Each system's key values: the slots coverage is measured on, each with up
+ * to two alternatives (either counts). Chosen as what a technician would
+ * look at first for that system (docs/data-catalog.md, "Coverage"). */
+const int8_t kKeys[kSysCount][5][2] = {
+    /* Engine */      {{kRpm, -1}, {kLoad, kTorque}, {-1, -1}, {-1, -1}, {-1, -1}},
+    /* Cooling */     {{kCoolant, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}},
+    /* Lubrication */ {{kOilTemp, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}},
+    /* Air & boost */ {{kBoost, kMap}, {kBoostTarget, -1}, {kIntakeAir, -1}, {kMaf, -1}, {-1, -1}},
+    /* Fuel */        {{kFuelLitres, kFuelLevelPct}, {kRailPressure, -1}, {kFuelRate, -1}, {-1, -1}, {-1, -1}},
+    /* Electrical */  {{kModuleVoltage, kBatteryVoltage}, {kBatteryCharge, -1}, {kBatteryCurrent, -1}, {kBatterySoh, -1}, {-1, -1}},
+    /* Exhaust */     {{kEgt, kDpfInTemp}, {kDpfDeltaP, kDpfLoad}, {kDpfSinceRegen, kDpfSoot}, {-1, -1}, {-1, -1}},
+    /* Drivetrain */  {{kSpeed, -1}, {kGear, -1}, {kGearboxOil, -1}, {-1, -1}, {-1, -1}},
+    /* Chassis */     {{kTpmsStatus, -1}, {kParkBrake, -1}, {-1, -1}, {-1, -1}, {-1, -1}},
+    /* Climate */     {{kAmbient, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}},
+    /* Vehicle */     {{kMil, kObdDtcCount}, {kOdometer, -1}, {-1, -1}, {-1, -1}, {-1, -1}},
+    /* SCR */         {{kAdblueLevel, kAdblueRange}, {kAdblueTemp, -1}, {kAdbluePressure, kAdblueHeater}, {kNoxDown, kNoxUp}, {-1, -1}},
+};
+
+/* Values no built-in source gives: only a definition file (or the demo). */
+bool definition_only(int sig) {
+  switch (sig) {
+    case kAvgConsumption: case kBatterySoh: case kBatteryCurrent: case kDpfSoot: case kDayNight:
+    case kAdblueTemp: case kAdbluePressure: case kAdblueHeater: case kAdblueRange: case kNoxUp: case kNoxDown:
+    case kBatteryTemp: case kBatteryVoltage: case kAlternatorLoad: case kDpfLoad: case kFuelTemp:
+      return true;
+    default: return false;
+  }
+}
+
 void raise(SystemHealth& s, Level level, Reason reason, int signal) {
   if (level > s.level) {
     s.level = static_cast<uint8_t>(level);
@@ -80,14 +109,14 @@ void health_evaluate(const HealthInput& in, HealthMemory* m, HealthReport* out) 
     ++sh.total;
     if (!fresh(r)) continue;
     ++sh.live;
-    if (i == kModuleVoltage || i == kBatteryCharge) continue;  // context below
+    if (i == kModuleVoltage || i == kBatteryVoltage || i == kBatteryCharge) continue;  // context below
     const Level l = signal_level(i, r);
     if (l == kLvlCrit) {
       raise(sh, kLvlCrit, kRsnCritical, i);
     } else if (l == kLvlWarn) {
       const bool low = d.warn_lo != kNoLimit && r.value <= d.warn_lo;
       /* A low fuel level or range is a notice, not a fault. */
-      const bool notice = i == kFuelLevelPct || i == kRange;
+      const bool notice = i == kFuelLevelPct || i == kRange || i == kAdblueLevel;
       raise(sh, notice ? kLvlInfo : kLvlWarn, low ? kRsnBelowGuidance : kRsnAboveGuidance, i);
     } else {
       raise(sh, kLvlOk, kRsnNormal, -1);
@@ -99,17 +128,19 @@ void health_evaluate(const HealthInput& in, HealthMemory* m, HealthReport* out) 
    * fall to about 12.5 V at times) and at rest (the battery itself). */
   {
     SystemHealth& e = out->sys[kSysElectrical];
-    const Reading& v = s.r[kModuleVoltage];
+    /* At the engine computer, else the battery sensor's own (definition file). */
+    const Reading& v = fresh(s.r[kModuleVoltage]) ? s.r[kModuleVoltage] : s.r[kBatteryVoltage];
     if (fresh(v)) {
       const float u = v.value;
+      const int vs = fresh(s.r[kModuleVoltage]) ? kModuleVoltage : kBatteryVoltage;
       if (u <= 11.5f || u >= 15.8f) {
-        raise(e, kLvlCrit, kRsnCritical, kModuleVoltage);
+        raise(e, kLvlCrit, kRsnCritical, vs);
       } else if (out->engine_known && out->engine_running) {
-        if (u < 12.2f) raise(e, kLvlWarn, kRsnVoltLowRunning, kModuleVoltage);
-        else if (u > 15.3f) raise(e, kLvlWarn, kRsnVoltHighRunning, kModuleVoltage);
+        if (u < 12.2f) raise(e, kLvlWarn, kRsnVoltLowRunning, vs);
+        else if (u > 15.3f) raise(e, kLvlWarn, kRsnVoltHighRunning, vs);
         else raise(e, kLvlOk, kRsnNormal, -1);
       } else if (out->engine_known) {
-        if (u < 12.2f) raise(e, kLvlWarn, kRsnVoltLowRest, kModuleVoltage);
+        if (u < 12.2f) raise(e, kLvlWarn, kRsnVoltLowRest, vs);
         else raise(e, kLvlOk, kRsnNormal, -1);
       } else {
         raise(e, kLvlOk, kRsnNormal, -1);
@@ -118,8 +149,8 @@ void health_evaluate(const HealthInput& in, HealthMemory* m, HealthReport* out) 
     const Reading& c = s.r[kBatteryCharge];
     if (fresh(c)) {
       const Level l = signal_level(kBatteryCharge, c);
-      if (l == kLvlCrit) raise(e, kLvlWarn, kRsnBelowGuidance, kBatteryCharge);
-      else if (l == kLvlWarn) raise(e, kLvlInfo, kRsnBelowGuidance, kBatteryCharge);
+      if (l == kLvlCrit) raise(e, kLvlWarn, kRsnBatteryLowRest, kBatteryCharge);
+      else if (l == kLvlWarn) raise(e, kLvlInfo, kRsnBatteryLowRest, kBatteryCharge);
       else raise(e, kLvlOk, kRsnNormal, -1);
     }
   }
@@ -173,7 +204,39 @@ void health_evaluate(const HealthInput& in, HealthMemory* m, HealthReport* out) 
     if (fresh(t) && t.value > 0.5f) raise(out->sys[kSysChassis], kLvlInfo, kRsnTpms, kTpmsStatus);
   }
 
-  /* What could not be judged. */
+  /* What could not be judged, then coverage and status. */
+  {
+    for (int k = 0; k < kSysCount; ++k) {
+      SystemHealth& sh = out->sys[k];
+      sh.presence = in.caps ? in.caps->presence[k] : static_cast<uint8_t>(kPresUnknown);
+      sh.evidence = in.caps ? in.caps->evidence[k] : static_cast<uint8_t>(kEvNone);
+      int8_t slots[5][2];
+      const int n = health_key_slots(k, slots);
+      bool obtainable = false;
+      for (int j = 0; j < n; ++j) {
+        bool declined = true, live = false;
+        for (int a = 0; a < 2 && slots[j][a] >= 0; ++a) {
+          const int sig = slots[j][a];
+          const Reading& r = s.r[sig];
+          if (r.quality != kQualUnsupported) declined = false;
+          if (fresh(r)) live = true;
+          if (r.quality != kQualUnsupported &&
+              (!definition_only(sig) || r.time_ms || (in.defined && in.defined[sig])))
+            obtainable = true;
+        }
+        if (declined) continue;
+        ++sh.key_total;
+        if (live) ++sh.key_live;
+      }
+      sh.coverage = !sh.key_live ? kCovNone : sh.key_live * 10 >= sh.key_total * 6 ? kCovGood : kCovPartial;
+      if (!obtainable && sh.level < kLvlOk) {
+        /* Nothing here can read it: fitted means "not monitored", unknown
+         * presence "not reported" (left out of the count). */
+        sh.level = kLvlUnknown;
+        sh.status = sh.presence == kPresFitted ? kStNotMonitored : kStNotReported;
+      }
+    }
+  }
   for (int k = 0; k < kSysCount; ++k) {
     SystemHealth& sh = out->sys[k];
     if (sh.level == kLvlUnknown) {
@@ -195,6 +258,71 @@ void health_evaluate(const HealthInput& in, HealthMemory* m, HealthReport* out) 
     }
   }
   if (out->overall == 0) out->overall = kLvlUnknown;
+
+  for (int k = 0; k < kSysCount; ++k) {
+    SystemHealth& sh = out->sys[k];
+    if (sh.presence == kPresAbsent) {
+      sh.status = kStNotFitted;
+      continue;
+    }
+    if (sh.status == kStNotMonitored) {
+      sh.reason = kRsnNotMonitored;  // fitted, and nothing here can read it
+    } else if (sh.status == kStNotReported) {
+      sh.level = kLvlAbsent;
+      sh.reason = kRsnNotReported;
+    } else if (sh.level == kLvlCrit) {
+      sh.status = kStCritical;
+    } else if (sh.level == kLvlWarn) {
+      sh.status = kStAttention;
+    } else if (sh.level == kLvlInfo) {
+      sh.status = kStNote;
+    } else if (sh.level == kLvlOk) {
+      sh.status = sh.coverage == kCovGood ? kStOk : kStPartial;
+      if (sh.status == kStPartial) sh.reason = kRsnPartial;
+    } else if (sh.level == kLvlAbsent) {
+      sh.status = sh.presence == kPresFitted ? kStNotMonitored : kStNotReported;
+      if (sh.status == kStNotMonitored) sh.reason = kRsnNotMonitored;
+    } else {
+      sh.status = sh.reason == kRsnStale ? kStStale : kStNoData;
+    }
+    if (sh.status == kStNotReported) continue;
+    ++out->considered;
+    if (sh.level >= kLvlInfo) ++out->findings;
+    switch (sh.status) {
+      case kStOk: ++out->checked; break;
+      case kStPartial: ++out->partial; break;
+      case kStNote:
+      case kStAttention:
+      case kStCritical:
+        if (sh.coverage == kCovGood) ++out->checked;
+        else ++out->partial;
+        break;
+      default: ++out->unchecked; break;
+    }
+  }
+}
+
+int health_key_slots(int system, int8_t (*out)[2]) {
+  if (system < 0 || system >= kSysCount) return 0;
+  int n = 0;
+  for (int j = 0; j < 5 && kKeys[system][j][0] >= 0; ++j) {
+    out[n][0] = kKeys[system][j][0];
+    out[n][1] = kKeys[system][j][1];
+    ++n;
+  }
+  return n;
+}
+
+int status_level(int status) {
+  switch (status) {
+    case kStCritical: return kLvlCrit;
+    case kStAttention: return kLvlWarn;
+    case kStNote: return kLvlInfo;
+    case kStOk: return kLvlOk;
+    case kStNotFitted:
+    case kStNotReported: return kLvlAbsent;
+    default: return kLvlUnknown;
+  }
 }
 
 }  // namespace hs

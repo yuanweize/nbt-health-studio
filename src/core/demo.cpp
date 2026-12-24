@@ -35,7 +35,9 @@ void demo_step(Store* st, uint64_t t_ms, uint64_t now, int scenario) {
   const float total = t_ms / 1000.0f;   // s since the start (warm-up)
   const bool parked = t < 40 || t >= 560;
   const bool motorway = t >= 200 && t < 480;
-  const bool regen = t >= 420 && t < 480;
+  /* A regeneration: hot from 400 s to 500 s; the DDE's counter goes back at
+   * 490 s, as it does when one completes. */
+  const bool regen = t >= 400 && t < 500;
 
   float speed = 0;
   if (!parked) {
@@ -72,7 +74,8 @@ void demo_step(Store* st, uint64_t t_ms, uint64_t now, int scenario) {
   const float fuel_rate = parked ? 0.9f : 1.2f + load * 0.16f;
   const float odo = scenario == kDemoParked ? 186420.0f
                                              : 186420.0f + static_cast<float>(t_ms) / 3600000.0f * 62.0f;  // ~62 km/h
-  const float dpf_since = regen ? 0.1f : t < 420 ? 512 + t * 0.03f : (t - 480) * 0.02f;
+  const float dpf_since = t < 490 ? 512 + t * 0.03f : (t - 490) * 0.02f;
+  const float dpf_load = t < 490 ? 78 + t * 0.04f : 4 + (t - 490) * 0.01f;
 
   const Source cds = kSrcDemo, uds = kSrcDemo;
   st->set(kSpeed, speed, cds, now);
@@ -118,6 +121,34 @@ void demo_step(Store* st, uint64_t t_ms, uint64_t now, int scenario) {
   st->set(kObdDtcCount, scenario == kDemoWarning ? 2 : 0, uds, now);
   st->set(kDistSinceClear, 3124, uds, now);
   st->set(kDistMil, scenario == kDemoWarning ? 37 : 0, uds, now);
+  if (!demo_has_definitions(scenario)) {
+    /* As an EU car's support bitmap would say: no AdBlue standard PIDs. */
+    if (scenario == kDemoStandard) st->unsupported(kAdblueLevel, kSrcObdMode01);
+    return;
+  }
+
+  /* Values only definition files give (the battery sensor, SCR, DPF load):
+   * shown in the demo so the panels can be seen; on a car they need an
+   * owner-verified definition file (docs/data-catalog.md). */
+  const float current = scenario == kDemoWarning ? -6.5f : parked ? 3.2f : voltage < 13.0f ? -0.4f : 11.0f + 2 * noise(loop, 14);
+  st->set(kBatteryCurrent, current, uds, now);
+  st->set(kBatteryVoltage, voltage - 0.08f, uds, now);
+  st->set(kBatterySoh, scenario == kDemoWarning ? 58 : 84, uds, now);
+  st->set(kBatteryTemp, 9 + 10 * warm, uds, now);
+  st->set(kAlternatorLoad, current > 2 ? 38 + 8 * noise(loop, 15) : 6, uds, now);
+  st->set(kDpfLoad, dpf_load, uds, now);
+  st->set(kFuelTemp, 12 + 30 * warm, uds, now);
+  st->set(kAdblueLevel, scenario == kDemoWarning ? 12 : 63, uds, now);
+  st->set(kAdblueRange, scenario == kDemoWarning ? 1800 : 6100, uds, now);
+  st->set(kAdblueTemp, 6 + 14 * warm, uds, now);
+  st->set(kAdbluePressure, coolant > 40 ? 495 + 8 * noise(loop, 16) : 0, uds, now);
+  st->set(kAdblueHeater, 0, uds, now);  // 7.5 degC outside: the tank heater stays off
+  st->set(kNoxUp, 180 + load * 3.2f + 10 * noise(loop, 17), uds, now);
+  st->set(kNoxDown, coolant > 60 ? 12 + 4 * noise(loop, 18) : 160, uds, now);
+}
+
+bool demo_has_definitions(int scenario) {
+  return scenario != kDemoStandard && scenario != kDemoCarData && scenario != kDemoNoData;
 }
 
 int demo_faults(int scenario, Dtc* out, int cap) {

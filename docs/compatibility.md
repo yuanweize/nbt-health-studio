@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 # Compatibility
 
-Status as of 0.1.0 (2026-12-24). **Nothing has been verified in a car.** Levels: **D** desktop (simulated) · **B** built + `check_module.py` + `nbt-verify` · **V** QNX VM · **C** car.
+Status as of 0.2.0 (2026-12-24). **Nothing has been verified in a car.** Levels: **D** desktop (simulated) · **B** built + `check_module.py` + `nbt-verify` · **V** QNX VM · **C** car.
 
 ## Head units
 
@@ -22,17 +22,34 @@ Requirements: NBT Manager with the bridge 1.26 runner for diagnostics in a modul
 | F-series LCI / G-series with NBT EVO | yes | MOST tunnel (reported on a 320i N20 for `22`), gateway with ENET; G31 reported no gateway without ENET |
 | Supra A90 | yes | KOMBI via SOME/IP (not used here) |
 
+## Vehicle profiles (0.2.0)
+
+Chosen with the `profile` setting; `auto` is the generic one. Presence comes with its evidence ([ADR 0008](adr/0008-vehicle-profiles-and-capability-discovery.md)); discovery on the car can only add "fitted (read on this car)".
+
+| Profile | Chassis / engine | DPF | SCR (AdBlue) | Gearbox, xDrive | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| `generic` (`auto`) | any | unknown | unknown | fitted (model line) | none beyond every combustion car |
+| `f1x-n57` | F10/F11, N57 | fitted (model line) | **unknown**: depends on the build | unknown | model line |
+| `f11-n57-scr` | F11 530d xDrive, N57, automatic, ECE, 11/2013, HU_NBT | fitted (model line) | **fitted** (workshop tool) | EGS, VTG fitted (workshop tool) | one owner's ISTA+ 4.39.20 control-unit tree, 2026-02-06 |
+
+Control units in `f11-n57-scr` as that tree lists them, with the addresses Health Studio uses: DDE 12, EGS 18, VTG 19, DSC 29, CAS 40, KOMBI 60, IHKA 78 (fault memory, read only); SCR, EKPS, FRM, JBE, EMF, ICM, VDM, EHC, HU-H: **address not public, never asked**.
+
 ## The F11 530d xDrive (N57D30, 11/2013): what to expect
 
-| Area | Expected | Why |
-| --- | --- | --- |
-| Engine computer | DDE 7.3x (index in `22 F150`, e.g. D73N57A0/E0) | N57 family; nf-gauges lists D73N57A0/E0 indexes |
-| Standard values | most of: rpm, speed, load, MAP, coolant, IAT, baro, MAF, rail pressure, module voltage, EGR, monitor status; possibly oil temperature, fuel rate, EGT, DPF PIDs | EU5-era diesel; the support bitmaps decide |
-| DPF since/between regenerations, DPF inlet | likely, through the DDE identifiers | reported for D73N57A0/E0 |
-| Gearbox oil (8HP, 0x18 `DA12`) | possible | reported for an 8HP on a G31 |
-| AdBlue / SCR | **not expected**: the 2013 EU5 530d has no SCR (verify) | shows "Not reported" |
-| xDrive transfer case (VTG 0x19) | fault memory only | no live values defined |
-| Battery (IBS) | supply voltage at the DDE (PID 42) and iDrive's battery charge; IBS details need definition files | not in standard values |
+**Correction (0.2.0).** 0.1.0 said "AdBlue / SCR not expected: the 2013 EU5 530d has no SCR". That was an inference from the production date and is **wrong for the owner's car**: its ISTA+ control-unit tree lists an SCR control unit, and ISTA read SCR faults on it (owner's report: level signal, heating circuit, pressure). Health Studio now shows SCR as *fitted, not monitored* on that profile until a source gives its values.
+
+| Area | Expected | Level | Why |
+| --- | --- | --- | --- |
+| Engine computer | DDE 7.3x (index in `22 F150`) | — | N57 family; nf-gauges lists D73N57A0/E0 indexes |
+| Standard values | most of: rpm, speed, load, MAP, coolant, IAT, baro, MAF, rail pressure, module voltage, EGR, monitor status; possibly oil temperature, fuel rate, EGT, DPF PIDs | — | EU-era diesel; the support bitmaps decide |
+| DPF since/between regenerations, DPF inlet | likely, through the DDE identifiers | — | reported for D73N57A0/E0 |
+| DPF regeneration | detected from the DDE counter (completed) or temperatures (estimated) | D | `src/core/regen.cpp` |
+| Gearbox oil (8HP, 0x18 `DA12`) | possible | — | reported for an 8HP on a G31 |
+| **SCR / AdBlue** | **fitted** (ISTA). Level through PID 85/9B only if the DDE offers them (rare on EU cars); temperature, pressure, heater, NOx: **definition file only** | D | identifiers not public; SCR unit address not public |
+| xDrive transfer case (VTG 0x19) | fault memory only | — | no live values defined |
+| Battery (IBS) | supply voltage at the DDE (PID 42) and iDrive's battery charge; current, health, temperature need definition files | D | not in standard values |
+
+D = desktop only (simulated, including the "standard" demo that mimics this car without definition files). Nothing here is C (car) yet.
 
 ## Screens and panels
 
@@ -40,4 +57,4 @@ Designed for 1280 × 480 (density 2). Other panel sizes the SDK supports scale b
 
 ## Languages
 
-English and Simplified Chinese maintained; German, French, Italian, Spanish and Japanese drafts. NBT Manager chooses the language (iDrive's, or its own setting).
+English and Simplified Chinese maintained and complete; German, French, Italian, Spanish and Japanese are **unreviewed drafts** (complete key sets, machine-assisted wording, not native-speaker checked). NBT Manager chooses the language (iDrive's, or its own setting).

@@ -14,9 +14,13 @@
 
 #include "car/cds_reader.hpp"
 #include "car/diag_worker.hpp"
+#include "core/analysis.hpp"
 #include "core/demo.hpp"
 #include "core/health.hpp"
+#include "core/history.hpp"
 #include "core/journal.hpp"
+#include "core/profile.hpp"
+#include "core/regen.hpp"
 #include "core/store.hpp"
 #include "core/trip.hpp"
 #include "nbt/app/clock.hpp"
@@ -52,6 +56,7 @@ struct Config {
   float oil_interval;
   bool history;
   bool experimental;
+  int profile;        // ProfileId
 };
 
 bool is(const nbt::app::Settings& s, const char* key, const char* value, const char* fallback) {
@@ -73,6 +78,7 @@ Config read_config(const nbt::app::Lifecycle& lc) {
     else if (!strcmp(src, "demo-warning")) c.scenario = kDemoWarning;
     else if (!strcmp(src, "demo-nodata")) c.scenario = kDemoNoData;
     else if (!strcmp(src, "demo-parked")) c.scenario = kDemoParked;
+    else if (!strcmp(src, "demo-std")) c.scenario = kDemoStandard;
   }
   c.units.imperial = is(s, "units", "imperial", "metric");
   const char* p = s.get("pressure", "bar");
@@ -80,7 +86,11 @@ Config read_config(const nbt::app::Lifecycle& lc) {
   const char* sv = s.get("start_view", "overview");
   c.start_view = !strcmp(sv, "essential") ? kViewEssential : !strcmp(sv, "advanced") ? kViewAdvanced : kViewOverview;
   const char* adv = s.get("advanced", "engine");
-  c.advanced = !strcmp(adv, "diesel") ? kAdvDiesel : !strcmp(adv, "thermal") ? kAdvThermal : kAdvEngine;
+  c.advanced = !strcmp(adv, "diesel")       ? kAdvDiesel
+               : !strcmp(adv, "thermal")    ? kAdvThermal
+               : !strcmp(adv, "electrical") ? kAdvElectrical
+               : !strcmp(adv, "scr")        ? kAdvScr
+                                            : kAdvEngine;
   const char* d = s.get("display", "auto");
   c.display = !strcmp(d, "day") ? 1 : !strcmp(d, "night") ? 2 : 0;
   c.bus_rate = is(s, "bus_rate", "normal", "gentle") ? 4 : 2;
@@ -88,6 +98,7 @@ Config read_config(const nbt::app::Lifecycle& lc) {
   if (c.oil_interval < 1000) c.oil_interval = 15000;
   c.history = !is(s, "history", "off", "on");
   c.experimental = !is(s, "experimental", "off", "on");
+  c.profile = profile_by_id(s.get("profile", "auto"));
   return c;
 }
 
@@ -119,16 +130,62 @@ void load_definitions(const nbt::app::Lifecycle& lc, bool experimental, Definiti
   for (int i = 0; i < defs->error_count; ++i) nbt::app::log_info("definitions: %s", defs->errors[i]);
 }
 
+/* The signals this session can get from definition files (or the demo):
+ * health tells "not monitored" from "no data yet" with it. */
+void defined_mask(const DefinitionSet& defs, bool demo_defs, uint8_t* out) {
+  memset(out, 0, kSignalCount);
+  for (int i = 0; i < defs.count; ++i)
+    if (defs.defs[i].signal >= 0 && defs.defs[i].signal < kSignalCount) out[defs.defs[i].signal] = 1;
+  if (demo_defs) memset(out, 1, kSignalCount);
+}
+
+/* Discovery from the diagnostics: which of the profile's units answered. */
+void discovery_from(const DiagStatus& d, int profile, Discovery* out) {
+  out->engine_index_read = d.engine_index_read;
+  out->diesel_index = d.dde_known;
+  out->units_answered = 0;
+  const Profile& p = profile_get(profile);
+  for (int i = 0; i < DiagWorker::kFaultUnitCount; ++i) {
+    if (!(d.answered_mask & (1u << i))) continue;
+    for (int u = 0; u < p.unit_count && u < 16; ++u)
+      if (p.units[u].address == DiagWorker::kFaultUnits[i]) out->units_answered |= 1u << u;
+  }
+}
+
+#if !defined(__QNX__) && !defined(__QNXNTO__)
+/* Desktop only: a recorded session as the data source (NBT_HS_REPLAY=<file>),
+ * for bug reports and demonstrations without a car. One row per 5 s, looped. */
+HistoryReader* open_replay() {
+  const char* path = getenv("NBT_HS_REPLAY");
+  if (!path || !*path) return NULL;
+  FILE* f = fopen(path, "rb");
+  if (!f) return NULL;
+  static char buf[4 * 1024 * 1024];
+  const size_t n = fread(buf, 1, sizeof(buf), f);
+  fclose(f);
+  HistoryReader* r = new HistoryReader;
+  if (!r->parse(buf, n)) {
+    delete r;
+    return NULL;
+  }
+  nbt::app::log_info("replay: %s, %u rows, %d values", path, static_cast<unsigned>(r->rows()), r->mapped());
+  return r;
+}
+#endif
+
 /* The status line in NBT Manager: 24 printable ASCII characters. */
 void status_line(const Snapshot& s, const HealthReport& h, bool demo, char* out, size_t cap) {
-  static const char* const kWord[] = {"NO DATA", "NO DATA", "OK", "NOTE", "CHECK", "ALERT"};
+  static const char* const kWord[] = {"NO DATA", "NO DATA", "NO FINDING", "NOTE", "CHECK", "ALERT"};
   char v[24] = "";
   int n = 0;
   if (fresh(s.r[kCoolant])) n = snprintf(v, sizeof(v), " %dC", static_cast<int>(s.r[kCoolant].value + 0.5f));
   if (n < 0) n = 0;
   if (fresh(s.r[kModuleVoltage]) && static_cast<size_t>(n) < sizeof(v))
     snprintf(v + n, sizeof(v) - static_cast<size_t>(n), " %.1fV", static_cast<double>(s.r[kModuleVoltage].value));
-  snprintf(out, cap, "%s%s%s", demo ? "DEMO " : "", kWord[h.overall <= kLvlCrit ? h.overall : 0], v);
+  char cov[16] = "";
+  if (h.considered && !h.findings) snprintf(cov, sizeof(cov), " %d/%d", h.checked, h.considered);
+  /* With no finding, how much was checked; with one, the key values. */
+  snprintf(out, cap, "%s%s%s", demo ? "DEMO " : "", kWord[h.overall <= kLvlCrit ? h.overall : 0], h.findings ? v : cov);
   if (cap > 24) out[24] = 0;
 }
 
@@ -191,6 +248,20 @@ int main(int argc, char** argv) {
     }
   }
   if (user) nbt::app::log_info("phone page %s", phone.init() ? "on" : "off");
+  HistoryReader* replay = NULL;
+#if !defined(__QNX__) && !defined(__QNXNTO__)
+  if (cfg.mode == kModeDemo) replay = open_replay();
+#endif
+  static uint8_t defined[kSignalCount];
+  defined_mask(defs, cfg.mode == kModeDemo && !replay && demo_has_definitions(cfg.scenario), defined);
+  Discovery discovery;
+  discovery_init(&discovery);
+  static Capabilities caps;
+  RegenTracker& regen = *new RegenTracker;
+  static RegenEvent regens[8];
+  int regen_count = journal.recent_regens(regens, 8);
+  static SessionSummary sessions[12];
+  int session_count = journal.recent_sessions(sessions, 12);
 
   nbt::ui::Surface own;
   bool rebound = false;
@@ -217,7 +288,8 @@ int main(int argc, char** argv) {
   bool demo_faults_read = false;
   const uint64_t t0 = nbt::app::monotonic_ms();
   store.snapshot(t0, &snap);
-  HealthInput hin = {&snap, -1};
+  capabilities_make(cfg.profile, discovery, snap, &caps);
+  HealthInput hin = {&snap, -1, &caps, defined};
   health_evaluate(hin, &memory, &health);
   UiState st;
   memset(&st, 0, sizeof(st));
@@ -232,8 +304,15 @@ int main(int argc, char** argv) {
   st.platform = platform;
   st.report_text = report_text;
   st.units = cfg.units;
-  st.demo = cfg.mode == kModeDemo;
+  st.demo = cfg.mode == kModeDemo && !replay;
+  st.replay = replay != NULL;
   st.diag = diag.status();
+  st.caps = &caps;
+  st.regen = &regen;
+  st.regens = regens;
+  st.regen_count = regen_count;
+  st.sessions = sessions;
+  st.session_count = session_count;
   screens.update(st);
   /* The first frame, drawn now: the health check logs its digest. */
   window.show(own);
@@ -244,7 +323,7 @@ int main(int argc, char** argv) {
 
   /* 4. The loop. */
   bool was_page = false;
-  uint64_t next_ui = 0, next_slow = 0;
+  uint64_t next_ui = 0, next_slow = 0, next_sessions = 0;
   char status[32] = "STARTING";
   while (!lifecycle.stopping()) {
     const uint64_t now = nbt::app::monotonic_ms();
@@ -273,21 +352,42 @@ int main(int argc, char** argv) {
                                journal.save_service(service) ? "saved" : "not saved");
           }
           break;
-        case kCmdSaveReport:
+        case kCmdSaveReport: {
+          const ReportContext ctx = {&caps, regens, regen_count, sessions, session_count, &st.charge};
           report_saved = journal.write_report(snap, health, dtcs, dtc_count, st.diag.fault_state == kFaultsDone,
-                                              trip_meter.current(), report_text, sizeof(report_text), wall_now())
+                                              trip_meter.current(), report_text, sizeof(report_text), wall_now(), &ctx)
                              ? 1
                              : -1;
           nbt::app::log_info("report %s", report_saved > 0 ? "saved" : "not saved");
           break;
+        }
         case kCmdNextAdvanced: screens.set_advanced((screens.advanced_set() + 1) % kAdvSetCount); break;
         default: break;
       }
     }
 
     /* Sources. */
-    if (cfg.mode == kModeDemo) demo_step(&store, now - t0, now, cfg.scenario);
-    else cds.poll(&store, now);
+    if (replay) {
+      /* A row every 5 s, held (re-stamped) until the next one. */
+      static float row[kSignalCount];
+      static uint64_t next_row = 0;
+      static bool have_row = false;
+      if (now >= next_row) {
+        int64_t w = 0;
+        if (!replay->next(&w, row)) {
+          replay->rewind();
+          have_row = replay->next(&w, row);
+        } else {
+          have_row = true;
+        }
+        next_row = now + kLogEveryMs;
+      }
+      if (have_row) replay_apply(row, &store, now);
+    } else if (cfg.mode == kModeDemo) {
+      demo_step(&store, now - t0, now, cfg.scenario);
+    } else {
+      cds.poll(&store, now);
+    }
     store.tick(now);
 
     /* State, four times a second (and at once after input). */
@@ -302,7 +402,10 @@ int main(int argc, char** argv) {
         dtc_count = diag.faults(dtcs, kMaxFaults);
       }
       hin.unit_fault_count = st.diag.fault_state == kFaultsDone ? dtc_count : -1;
+      if (cfg.mode != kModeDemo) discovery_from(st.diag, cfg.profile, &discovery);
+      capabilities_make(cfg.profile, discovery, snap, &caps);
       health_evaluate(hin, &memory, &health);
+      st.charge = charge_view(snap, health.engine_known, health.engine_running);
       diag.set_drive(health.drive == kDriveParked, health.drive == kDriveMoving);
       if (now >= next_slow) {
         next_slow = now + 1000;
@@ -311,7 +414,27 @@ int main(int argc, char** argv) {
           journal.add_trip(ended);
           trip_count = journal.recent_trips(trips, 8);
         }
+        RegenEvent done;
+        if (regen.update(snap, wall_now(), &done)) {
+          nbt::app::log_info("regeneration: %u s, %s, outcome %d", static_cast<unsigned>(done.duration_s),
+                             done.evidence == kRegenEvTemperature ? "estimated" : "confirmed by the DDE", done.outcome);
+          journal.add_regen(done);
+          regen_count = journal.enabled() ? journal.recent_regens(regens, 8) : regen_count;
+          if (!journal.enabled() && regen_count < 8) {
+            memmove(regens + 1, regens, sizeof(RegenEvent) * static_cast<size_t>(regen_count));
+            regens[0] = done;
+            ++regen_count;
+          }
+        }
+        /* The derived flag, unless the DDE gives its own. */
+        if (!(fresh(snap.r[kDpfRegen]) && snap.r[kDpfRegen].source != kSrcDerived) &&
+            (fresh(snap.r[kDpfInTemp]) || fresh(snap.r[kEgt])))
+          store.set(kDpfRegen, regen.active() ? 1.0f : 0.0f, kSrcDerived, now, true);
         journal.log(snap, wall_now());
+        if (now >= next_sessions) {
+          next_sessions = now + 60000;
+          session_count = journal.recent_sessions(sessions, 12);
+        }
         if (report_saved <= 0)
           summary_text(snap, health, dtc_count, st.diag.fault_state == kFaultsDone, report_text, sizeof(report_text));
       }
@@ -325,7 +448,9 @@ int main(int argc, char** argv) {
       }
       st.units = cfg.units;
       st.night = night;
-      st.demo = cfg.mode == kModeDemo;
+      st.demo = cfg.mode == kModeDemo && !replay;
+      st.regen_count = regen_count;
+      st.session_count = session_count;
       st.cds_granted = cds.granted();
       st.cds_alive = cds.alive(now);
       st.cds_values = cds.names_with_values();
@@ -340,6 +465,7 @@ int main(int argc, char** argv) {
       screens.update(st);
       if (phone.update(st) == kCmdReadFaults) read_faults(cfg, health, &diag, dtcs, &dtc_count, &demo_faults_read);
       status_line(snap, health, cfg.mode == kModeDemo, status, sizeof(status));
+
     }
 
     bool changed = false;
@@ -351,6 +477,7 @@ int main(int argc, char** argv) {
         nbt::app::log_info("data source changed: applied at the next start");
       next.mode = cfg.mode;  // the sources stay as started
       next.scenario = cfg.scenario;
+      if (next.profile != cfg.profile) nbt::app::log_info("vehicle profile: %s", profile_get(next.profile).id);
       cfg = next;
       screens.set_advanced(cfg.advanced);
     }
@@ -382,6 +509,8 @@ int main(int argc, char** argv) {
   /* 5. A clean end: status 0 when asked to stop. */
   diag.stop();
   journal.close();
+  delete replay;
+  delete &regen;
   screens.release();
   own.release();
   window.close();

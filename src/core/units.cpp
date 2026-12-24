@@ -44,6 +44,7 @@ const char* units_label(int q, const Units& u) {
     case kQCurrent: return "A";
     case kQMassFlow: return "g/s";
     case kQMass: return "g";
+    case kQPpm: return "ppm";
     case kQTime: return "s";
     default: return "";
   }

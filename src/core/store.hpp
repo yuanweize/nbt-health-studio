@@ -27,6 +27,7 @@ enum Source {
   kSrcUdsBuiltIn,  // UDS 22: a manufacturer identifier documented upstream
   kSrcDefinition,  // UDS 22: a definition file the owner supplied
   kSrcDemo,        // the simulated drive: never mixed with the others
+  kSrcReplay,      // a recorded history file played back (desktop): never mixed either
   kSrcCount
 };
 
@@ -37,6 +38,7 @@ enum Quality {
   kQualEstimated,    // fresh, but calculated or approximated
   kQualStale,        // older than its refresh period allows: shown muted with its age
   kQualSimulated,    // the demo
+  kQualReplayed,     // a recorded value played back: real once, not live now
 };
 
 struct Reading {
@@ -52,7 +54,8 @@ struct Reading {
 /* Has a usable value: live, estimated or simulated. Stale values are shown
  * but never judged. */
 inline bool fresh(const Reading& r) {
-  return r.quality == kQualLive || r.quality == kQualEstimated || r.quality == kQualSimulated;
+  return r.quality == kQualLive || r.quality == kQualEstimated || r.quality == kQualSimulated ||
+         r.quality == kQualReplayed;
 }
 inline bool has_value(const Reading& r) { return fresh(r) || r.quality == kQualStale; }
 

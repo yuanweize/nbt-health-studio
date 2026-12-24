@@ -5,6 +5,30 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+Desktop-tested with simulated data; built, signed and verified for both head units; **not yet run in a car**. 0.1.0's packages stay in `dist/` as the rollback.
+
+### Fixed
+- **Vehicle facts:** 0.1.0 said the F11 530d (11/2013) has no SCR. The owner's ISTA+ control-unit tree lists an SCR unit; the claim is withdrawn and the car's profile says SCR fitted (evidence: workshop tool).
+- **Overview overstated health:** "All monitored systems OK" appeared with a single live value per system. Health now states coverage; only fully checked systems are green (ADR 0009).
+- Truncated names on Overview, Systems and tiles (short names, new layouts).
+
+### Added
+- Vehicle profiles with evidence and capability discovery (`profile` setting: auto, f1x-n57, f11-n57-scr); discovery never concludes "not fitted"; unknown unit addresses never asked (ADR 0008).
+- Coverage per system (key value slots) and statuses: Checked OK, Partly checked, Stale, No data, Not monitored, Not reported, Not fitted, Note, Attention, Critical; counts in the verdict, status line, QR summary, report and phone page.
+- Views **Battery & charging** (state of charge, health, charge state measured or estimated, current, temperature, alternator load, session low, voltage chart with bands) and **Diesel aftertreatment** (DPF load or share of the usual interval, regeneration state, last regenerations, AdBlue tank, range, temperature, pressure, NOx reduction).
+- SCR / AdBlue as a system; 12 values (AdBlue temperature, pressure, heater, range; NOx before/after SCR; battery temperature and sensor voltage; alternator load; DPF load; DPF regeneration; fuel temperature); AdBlue level from standard PIDs 85/9B where offered.
+- Regeneration tracking (DDE flag, DDE counter, temperature estimate), `regen.csv`, history in Trip & history, the report and the phone.
+- Session summaries (`history/sessions.csv`); Trip & history lists trips, sessions and regenerations.
+- Fault explanations: meaning with evidence (a small list of generic SAE codes; groups otherwise; BMW unit codes not decoded), status in words, the system concerned, where to check.
+- Desktop replay of a recorded session (`NBT_HS_REPLAY`), shown as REPLAY; `tools/hs_report.py` for an offline HTML report with charts.
+- Phone page tabs: Overview (coverage), Live (with trends), Diesel, Battery, Fault memory (explanations), Trip & history, Vehicle profile.
+- HMI: three tiers in the header; coverage banner; status icons by shape and colour; flow-lane schematic; tacho ticks and red zone; regeneration badge while driving; guidance marks on bars and dashed limits on charts; 5-minute trends.
+- Demo scenario `demo-std` (what the classic NBT can be expected to give the F11 without definition files); Advanced sets electrical and SCR.
+- `examples/definitions/scr-ibs-template.csv`; ADRs 0008, 0009; texts in seven languages (English, Chinese complete; five drafts unreviewed).
+- Tests: 424 core checks (was 260); launch tests for all twelve views, the F11 profile, replay and session summaries.
+
 ## [0.1.0] - 2026-12-24
 
 First development release. Desktop-tested with simulated data; built, signed and verified for both head units; **not yet run in a car**.

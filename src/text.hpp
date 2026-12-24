@@ -239,6 +239,160 @@ enum TextId {
   T_READ_ONLY,  // at most 60 bytes
   T_NOT_BMW,  // at most 60 bytes
   T_DEMO_BANNER,  // at most 60 bytes
+  T_VIEW_BATTERY,  // at most 40 bytes
+  T_VIEW_DIESEL,  // at most 40 bytes
+  T_TIER_ESSENTIAL,  // at most 40 bytes
+  T_TIER_ADVANCED,  // at most 40 bytes
+  T_TIER_EXPERT,  // at most 40 bytes
+  T_ADV_ENGINE,  // at most 40 bytes
+  T_ADV_DIESEL,  // at most 40 bytes
+  T_ADV_THERMAL,  // at most 40 bytes
+  T_ADV_ELECTRICAL,  // at most 40 bytes
+  T_ADV_SCR,  // at most 40 bytes
+  T_SIG_ADBLUE_TEMP,  // at most 40 bytes
+  T_SIG_ADBLUE_PRESSURE,  // at most 40 bytes
+  T_SIG_ADBLUE_HEATER,  // at most 40 bytes
+  T_SIG_ADBLUE_RANGE,  // at most 40 bytes
+  T_SIG_NOX_UP,  // at most 40 bytes
+  T_SIG_NOX_DOWN,  // at most 40 bytes
+  T_SIG_BATTERY_TEMP,  // at most 40 bytes
+  T_SIG_BATTERY_VOLTAGE,  // at most 40 bytes
+  T_SIG_ALTERNATOR_LOAD,  // at most 40 bytes
+  T_SIG_DPF_LOAD,  // at most 40 bytes
+  T_SIG_DPF_REGEN,  // at most 40 bytes
+  T_SIG_FUEL_TEMP,  // at most 40 bytes
+  T_SS_MAP,  // at most 40 bytes
+  T_SS_AVG_CONSUMPTION,  // at most 40 bytes
+  T_SS_MODULE_VOLTAGE,  // at most 40 bytes
+  T_SS_BATTERY_CHARGE,  // at most 40 bytes
+  T_SS_BATTERY_CURRENT,  // at most 40 bytes
+  T_SS_DPF_DP,  // at most 40 bytes
+  T_SS_DPF_SOOT,  // at most 40 bytes
+  T_SS_DPF_SINCE,  // at most 40 bytes
+  T_SS_DPF_AVG,  // at most 40 bytes
+  T_SS_TPMS,  // at most 40 bytes
+  T_SS_DIST_MIL,  // at most 40 bytes
+  T_SS_DIST_CLEAR,  // at most 40 bytes
+  T_SS_ADBLUE_TEMP,  // at most 40 bytes
+  T_SS_ADBLUE_PRESSURE,  // at most 40 bytes
+  T_SS_NOX_UP,  // at most 40 bytes
+  T_SS_NOX_DOWN,  // at most 40 bytes
+  T_SS_BATTERY_TEMP,  // at most 40 bytes
+  T_SS_BATTERY_VOLTAGE,  // at most 40 bytes
+  T_SS_ALTERNATOR_LOAD,  // at most 40 bytes
+  T_SS_DPF_REGEN,  // at most 40 bytes
+  T_SS_FUEL_TEMP,  // at most 40 bytes
+  T_SYS_SCR,  // at most 40 bytes
+  T_NODE_CLIMATE,  // at most 40 bytes
+  T_ST_NOT_FITTED,  // at most 40 bytes
+  T_ST_NOT_REPORTED,  // at most 40 bytes
+  T_ST_NOT_MONITORED,  // at most 40 bytes
+  T_ST_NO_DATA,  // at most 40 bytes
+  T_ST_STALE,  // at most 40 bytes
+  T_ST_PARTIAL,  // at most 40 bytes
+  T_ST_OK,  // at most 40 bytes
+  T_ST_NOTE,  // at most 40 bytes
+  T_ST_ATTENTION,  // at most 40 bytes
+  T_ST_CRITICAL,  // at most 40 bytes
+  T_PRES_FITTED,  // at most 40 bytes
+  T_PRES_ABSENT,  // at most 40 bytes
+  T_PRES_UNKNOWN,  // at most 40 bytes
+  T_EV_NONE,  // at most 40 bytes
+  T_EV_MODEL,  // at most 40 bytes
+  T_EV_OWNER,  // at most 40 bytes
+  T_EV_TOOL,  // at most 40 bytes
+  T_EV_DISCOVERED,  // at most 40 bytes
+  T_PROFILE_GENERIC,  // at most 40 bytes
+  T_PROFILE_F1X_N57,  // at most 40 bytes
+  T_PROFILE_F11_N57_SCR,  // at most 40 bytes
+  T_Q_REPLAY,  // at most 40 bytes
+  T_SRC_REPLAY,  // at most 40 bytes
+  T_REPLAY,  // at most 40 bytes
+  T_CHG_UNKNOWN,  // at most 40 bytes
+  T_CHG_CHARGING,  // at most 40 bytes
+  T_CHG_HOLDING,  // at most 40 bytes
+  T_CHG_DISCHARGING,  // at most 40 bytes
+  T_CHG_RESTING,  // at most 40 bytes
+  T_MEASURED,  // at most 40 bytes
+  T_ESTIMATED_V,  // at most 40 bytes
+  T_BAT_SOC,  // at most 40 bytes
+  T_BAT_SOH,  // at most 40 bytes
+  T_BAT_MIN_SESSION,  // at most 40 bytes
+  T_BAT_VOLT_TREND,  // at most 40 bytes
+  T_DPF_TITLE,  // at most 40 bytes
+  T_SCR_TITLE,  // at most 40 bytes
+  T_REGEN_TITLE,  // at most 40 bytes
+  T_REGEN_ACTIVE,  // at most 40 bytes
+  T_REGEN_ACTIVE_EST,  // at most 40 bytes
+  T_REGEN_IDLE,  // at most 40 bytes
+  T_REGEN_UNKNOWN,  // at most 40 bytes
+  T_REGEN_CONFIRMED,  // at most 40 bytes
+  T_REGEN_UNCONFIRMED,  // at most 40 bytes
+  T_REGEN_INTERRUPTED,  // at most 40 bytes
+  T_REGEN_EV_TEMP,  // at most 40 bytes
+  T_REGEN_EV_COUNTER,  // at most 40 bytes
+  T_REGEN_EV_ECU,  // at most 40 bytes
+  T_REGEN_FOR,  // at most 40 bytes
+  T_DPF_LOAD_ECU,  // at most 40 bytes
+  T_DPF_OF_INTERVAL,  // at most 40 bytes
+  T_DPF_NO_LOAD,  // at most 40 bytes
+  T_NOX_REDUCTION,  // at most 40 bytes
+  T_HIST_TRIP,  // at most 40 bytes
+  T_HIST_SESSION,  // at most 40 bytes
+  T_HIST_REGEN,  // at most 40 bytes
+  T_DLG_CLOSE,  // at most 40 bytes
+  T_SRC_PROFILE,  // at most 40 bytes
+  T_SRC_CONFIRMED,  // at most 40 bytes
+  T_PHONE_CHECKED,  // at most 40 bytes
+  T_AXIS_10MIN,  // at most 40 bytes
+  T_AXIS_5MIN,  // at most 40 bytes
+  T_AXIS_NOW,  // at most 40 bytes
+  T_COV_CAPTION,  // at most 60 bytes
+  T_COV_CHECKED,  // at most 60 bytes
+  T_COV_PARTIAL,  // at most 60 bytes
+  T_COV_UNCHECKED,  // at most 60 bytes
+  T_VERDICT_NONE,  // at most 60 bytes
+  T_VERDICT_NONE_ALL,  // at most 60 bytes
+  T_HINT_ADVANCED,  // at most 60 bytes
+  T_HINT_FAULTS,  // at most 60 bytes
+  T_TREND_RISING,  // at most 60 bytes
+  T_TREND_FALLING,  // at most 60 bytes
+  T_TREND_STEADY,  // at most 60 bytes
+  T_EXP_SCR,
+  T_RSN_BATTERY_LOW,
+  T_RSN_NOT_MONITORED,
+  T_RSN_PARTIAL,
+  T_VERDICT_ALL_CHECKED,
+  T_VERDICT_PARTIAL,
+  T_BAT_NO_IBS,
+  T_BAT_IBS_DEF,
+  T_BAT_NOTE,
+  T_SCR_NOT_MONITORED,
+  T_SCR_UNKNOWN,
+  T_FAULTS_NOT_ASKED,
+  T_FAULT_EV_GENERIC,
+  T_FAULT_EV_GROUP,
+  T_FAULT_EV_NOTEXT,
+  T_FAULT_ST_ACTIVE,
+  T_FAULT_ST_STORED,
+  T_FAULT_ST_PENDING,
+  T_FAULT_ST_HISTORY,
+  T_FAULT_ST_LAMP,
+  T_FAULT_CHECK,
+  T_OBD_P0087,
+  T_OBD_P0101,
+  T_OBD_P0299,
+  T_OBD_P0401,
+  T_OBD_P0420,
+  T_OBD_P0562,
+  T_OBD_P0563,
+  T_OBD_P2002,
+  T_OBD_P2463,
+  T_OBD_P20EE,
+  T_REPLAY_BANNER,
+  T_REGEN_NONE,
+  T_ST_NOT_READ,  // at most 40 bytes
+  T_SRC_CONFIRMED_N,  // at most 60 bytes
   kTextCount
 };
 

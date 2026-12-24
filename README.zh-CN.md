@@ -24,27 +24,34 @@
 
 Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制台：
 
-- **总览**：一个总体结论，加上十一个系统（发动机、冷却、润滑、进气与增压、供油、电气、排气与 DPF、传动、底盘、空调环境、整车）。每个系统只根据**新鲜**数据判断；没有数据就显示“无数据”，绝不显示为“正常”。
-- **基础**：适合日常驾驶的大字号核心数值：转速、冷却液、机油、供电电压、燃油。
-- **进阶**：八项数值，带 10 分钟迷你曲线和本次会话最低/最高值；提供发动机、柴油、热管理三组。
-- **系统**：进气、涡轮、发动机、燃油、冷却、润滑、排气、DPF、SCR、电气、变速箱、底盘、OBD 的交互式示意图。选中部件即可查看其数值及判断依据。这是示意图，不是您车辆的 CAD 图纸。
-- **趋势**：任意数值最近 10 分钟的曲线；没有新鲜数据的时段显示为断开。
-- **专家**（驻车）：每一项数值的单位、质量（实时 / 计算值 / 已过期 / 不可用 / 本车不支持）、时长、精确来源路径（如 `UDS 22 F405 · DME/DDE 12`、`iDrive 车辆数据 · engine.temperature`）、本次统计与参考值。
-- **故障存储**（驻车）：排放故障码（OBD 03/07）以及七个控制单元的故障存储（UDS 19 02），按 ISO 14229 解析状态字节，手机上可对每个故障码进行网络搜索。**从不清除。**
-- **行程与保养**：当前行程、最近行程，以及由您自行设定的机油保养提醒。
-- **分享报告**：纯文本摘要以**二维码**显示，任何手机相机都能离线读取；同时可在车机上保存 Markdown 报告。
-- **数据来源**：车辆授权和应答了什么：iDrive 车辆数据、诊断路径（网关或 MOST 通道）、发动机控制单元标识、请求速率。
-- **手机页面**：通过 NBT Manager 自带的 Companion 显示总览、所有数值及其质量、故障存储（带搜索）和行程。全程本地运行，无云端、无账号。
+- **总览**：总体结论会**说明检查覆盖范围**（如“已检查部分无异常 · 10/12”），并列出十二个系统（发动机、进气与增压、供油、冷却、润滑、排气与 DPF、SCR / AdBlue、电气、传动、底盘、空调环境、整车）。每个磁贴以颜色**和**形状区分“检查正常”“部分检查”“已过期”“无数据”“未监测”或异常，并带覆盖率条：关键数值缺失的系统绝不会显示为已全面检查。
+- **基础**：适合日常驾驶的大字号数值：带红区的转速表、挡位与车速、冷却液、机油、电压、燃油；颗粒过滤器再生时显示提示标签。
+- **进阶**：八项数值，带迷你曲线、本次最低/最高值和参考标记；发动机、柴油、热管理、电气、SCR 五组，按下切换。
+- **电池与充电**（驻车）：荷电状态与健康度、充电状态（由蓄电池传感器电流**实测**，或由电压**估算**）、电流、温度、发电机负荷、本次最低电压，以及带参考区间的 10 分钟电压曲线。
+- **柴油后处理**（驻车）：颗粒过滤器负载（DDE 自身数值，或占平均再生间隔的比例）、再生状态、最近几次再生及其依据（DDE 计数器、DDE 标志或温度估算），以及在有数据源时显示 SCR / AdBlue 液位、续航、温度、压力和 NOx 降低率。
+- **系统**：气流示意图（外部空气 → 进气 → 涡轮 → 发动机 → 排气 → DPF → SCR；燃油、冷却、蓄电池、机油、变速箱 → 底盘），每个部件显示状态，详情面板说明装备依据。这是示意图，不是您车辆的图纸。
+- **趋势**：任意数值最近 10 分钟的曲线；无新鲜数据时断开；参考限值以虚线显示；显示最近 5 分钟趋势。
+- **专家**（驻车）：每项数值的单位、质量（实时 / 计算值 / 已过期 / 不可用 / 本车不支持 / 回放）、时长、精确来源路径（如 `UDS 22 F405 · DME/DDE 12`）、本次统计与参考值。
+- **故障存储**（驻车）：排放故障码（OBD 03/07）及七个控制单元的故障存储（UDS 19 02），每条都有**解释**：含义及其依据、状态说明、涉及系统和建议核对方向，绝不直接给出“更换某零件”。**从不清除。**
+- **行程与历史**：当前行程、行程记录、会话记录与再生记录，以及机油保养提醒。
+- **分享报告**：纯文本摘要以离线**二维码**显示，并可在车机上保存 Markdown 报告；`tools/hs_report.py` 可把应用数据文件夹转换成带图表的离线 HTML 报告。
+- **数据来源**：车辆配置、各系统装备依据、车辆授权与应答情况、诊断路径和请求速率。
+- **车辆配置**：`auto` 不做任何假设；`f1x-n57`（F10/F11 N57）；`f11-n57-scr`（诊断仪控制单元列表中含 SCR 的 F11 530d xDrive）。实车读取只会增加证据，不会删去系统。
+- **手机页面**（NBT Manager Companion）：覆盖率、所有数值及其质量与趋势、柴油、电池、带解释与搜索的故障存储、行程与会话、车辆配置。全程本地。
 
 支持七种语言（English、简体中文、Deutsch、Français、Italiano、Español、日本語），沿用 NBT Manager 的 BMW、MINI、Supra 主题，支持公制/英制、bar/kPa/psi、昼/夜模式。
 
-| 基础（高速） | 进阶：DPF 再生时的柴油组 |
+| 总览：已装备 SCR 但未监测、电气部分检查 | 有异常时的总览 |
 | --- | --- |
-| ![](docs/screens/zh/essential-motorway.png) | ![](docs/screens/zh/advanced-diesel-regen.png) |
-| **系统** | **专家** |
-| ![](docs/screens/zh/systems.png) | ![](docs/screens/zh/expert.png) |
-| **故障存储** | **分享报告（离线二维码）** |
-| ![](docs/screens/zh/faults.png) | ![](docs/screens/zh/report-qr.png) |
+| ![](docs/screens/zh/overview-standard.png) | ![](docs/screens/zh/overview-warning.png) |
+| **电池与充电** | **柴油后处理** |
+| ![](docs/screens/zh/battery.png) | ![](docs/screens/zh/diesel.png) |
+| **再生中的基础视图** | **系统** |
+| ![](docs/screens/zh/essential-regen.png) | ![](docs/screens/zh/systems-standard.png) |
+| **进阶：柴油组** | **带参考线的趋势** |
+| ![](docs/screens/zh/advanced-diesel-regen.png) | ![](docs/screens/zh/trends.png) |
+| **故障解释** | **数据来源与车辆配置** |
+| ![](docs/screens/zh/faults-explain.png) | ![](docs/screens/zh/sources.png) |
 | **过期数据灰显并标注** | **行驶中锁定** |
 | ![](docs/screens/zh/essential-stale.png) | ![](docs/screens/zh/locked-while-moving.png) |
 
@@ -57,7 +64,8 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 | iDrive 车辆数据（CDS） | NBT Manager 能力 `car-data` | 转速、冷却液与机油温度、扭矩、车速、挡位、总里程、驻车制动、蓄电池电量、油量与续航、车外温度、胎压状态、发动机信息 | 共 13 项，不读取 VIN，不读取位置。格式来自 NBT EVO 固件；在经典 NBT 上**尚未验证**。 |
 | 发动机控制单元标准值 | NBT Manager 能力 `diag`，UDS `22 F4xx` 或 OBD 模式 01 | 负荷、增压（歧管压力 − 大气压）、目标增压、空气流量、共轨压力、燃油流量、排气温度、DPF 压力与温度、供电电压、故障灯与故障码数量等 | **能力发现**：只请求发动机控制单元支持位图中列出的项目。 |
 | 发动机控制单元厂商值 | 同上，`22` | DPF 距上次再生里程、再生平均间隔、DPF 入口温度、目标增压（DDE 7.x，含 N57）；8HP 变速箱油温 | 上游（nf-gauges）有记录；属于**实验性**：只尝试一次，控制单元拒绝后永久不再请求。 |
-| 定义文件 | NBT Manager 能力 `files`（从手机发送 CSV） | 其他任何数值，例如 IBS 蓄电池数据 | 与 nf-gauges 的 CSV 格式兼容，一份文件两个应用都能用。 |
+| 发动机控制单元，SCR 标准值 | 同上，PID `85` / `9B` | AdBlue 液位 | 仅当支持位图列出时读取（欧洲车型少见）；只解码液位字节。 |
+| 定义文件 | NBT Manager 能力 `files`（从手机发送 CSV） | 其他数值：AdBlue 温度/压力/加热/NOx、IBS 电流/健康度/温度、DPF 负载 | 与 nf-gauges 的 CSV 格式兼容。`examples/definitions/scr-ibs-template.csv` 提供带占位符的模板：标识符须由车主核实。 |
 | 故障存储 | `diag`，UDS `19 02 0D`、OBD `03`/`07` | DME/DDE 12、EGS 18、VTG 19、DSC 29、CAS/FEM 40、KOMBI 60、IHKA 78 | 仅驻车。显示代码与状态；宝马的故障文本不公开，因此不包含。 |
 
 完整数据目录（单位、阈值及其出处）：[docs/data-catalog.md](docs/data-catalog.md)。
@@ -68,13 +76,17 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 
 | 车机 | 安装包 | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT，iDrive 4，x86（`NBT_…`），例如配备 Navigation Professional 的 F10/F11 LCI | `healthstudio-0.1.0-x86.nbt` | ✅（CPU 帧路径） | ✅ | — | — |
-| NBT EVO，iDrive 6，ARMv7（`NBTevo_…`） | `healthstudio-0.1.0.nbt` | ✅ | ✅ | — | — |
+| NBT，iDrive 4，x86（`NBT_…`），例如配备 Navigation Professional 的 F10/F11 LCI | `healthstudio-0.2.0-x86.nbt` | ✅（CPU 帧路径） | ✅ | — | — |
+| NBT EVO，iDrive 6，ARMv7（`NBTevo_…`） | `healthstudio-0.2.0.nbt` | ✅ | ✅ | — | — |
 | EntryNav2 | 未打包 | — | — | — | — |
 
 | 功能 | D | B | C | 依赖 |
 | --- | --- | --- | --- | --- |
-| 总览、基础、进阶、系统、趋势、专家 | ✅ | ✅ | — | 下列数据 |
+| 总览、基础、进阶、电池、柴油、系统、趋势、专家 | ✅ | ✅ | — | 下列数据 |
+| 覆盖率感知的健康判断、车辆配置 | ✅ 单元测试、截图 | ✅ | — | |
+| 再生跟踪 | ✅ 单元测试（计数器、温度、中断） | ✅ | — | DDE 计数器 `44BF` 或 DPF 温度 |
+| SCR / AdBlue、IBS 数值 | 仅模拟 | ✅ | — | 已核实标识符的定义文件（液位也可经 PID 85/9B） |
+| 桌面回放、离线 HTML 报告 | ✅ 启动测试；工具已在模拟数据文件夹上运行 | — | — | |
 | 数据质量：实时 / 计算值 / 已过期 / 不可用 / 本车不支持 | ✅ 单元与启动测试 | ✅ | — | |
 | 行驶锁定（详细信息仅驻车；车速未知绝不视为驻车） | ✅ 单元测试、截图 | ✅ | — | 需要车速来源 |
 | iDrive 车辆数据 | 模拟 | ✅ | — | NBT Manager 授权 `car-data`；NBT 上的名称未验证 |
@@ -83,7 +95,7 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 | 读取故障存储（从不清除） | 模拟；解析器已单元测试 | ✅ | — | 同上 |
 | 手机页面（Companion） | 已构建；未连手机运行 | ✅ | — | NBT Manager 0.8.0 及以上，已配对手机 |
 | 二维码报告、历史记录、行程、机油提醒 | ✅ | ✅ | — | |
-| 分屏 / iDrive 状态栏 | — | — | — | SDK 在 NBT 上不提供；改用 NBT Manager 的**状态行**（`OK 92C 14.1V`） |
+| 分屏 / iDrive 状态栏 | — | — | — | SDK 在 NBT 上不提供；改用 NBT Manager 的**状态行**（`NO FINDING 10/12`，有异常时如 `CHECK 92C 12.0V`） |
 
 目前尚未在任何实车上运行。[docs/compatibility.md](docs/compatibility.md) 列出了各车机与车型已知或预期能提供的数据，[docs/car-validation.md](docs/car-validation.md) 给出首次安全实车测试的步骤。
 
@@ -93,21 +105,23 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 git clone <本仓库> nbt-health-studio && cd nbt-health-studio
 tools/dev.sh bootstrap        # 按固定提交拉取 NBTFoundry SDK 与 manager，安装 NBT 工具链
 tools/dev.sh image            # macOS/Windows：构建 Linux 桌面版所需的 Docker 镜像
-tools/dev.sh test             # 桌面构建、260 项单元检查、16 项启动/策略/安装包测试
+tools/dev.sh test             # 桌面构建、424 项单元检查、17 项启动/策略/安装包测试
 tools/dev.sh shots            # 由模拟行驶生成 docs/screens/*.png
 tools/dev.sh run demo-parked  # 在窗口中运行（Linux X11，或 macOS 上的 XQuartz）
 ```
 
 桌面按键：方向键 = 拨动，回车 = 按下，退格 = 返回（BACK），Tab = 选项（OPTION），Esc = 退出。
-模拟数据源（设置项 `source`，或环境变量 `NBT_SETTING_SOURCE`）：`demo`、`demo-parked`、`demo-warning`、`demo-nodata`，测试用的还有 `demo-stale`、`demo-cardata`。
+模拟数据源（设置项 `source`，或环境变量 `NBT_SETTING_SOURCE`）：`demo`、`demo-parked`、`demo-std`（经典 NBT 在没有定义文件时对这台 F11 预期能提供的数据）、`demo-warning`，测试用的还有 `demo-nodata`、`demo-stale`、`demo-cardata`。
+在桌面回放记录的会话：数据源 `demo` 加环境变量 `NBT_HS_REPLAY=path/to/session-0001.csv`（显示为“回放”）。由数据文件夹生成离线报告：`python3 tools/hs_report.py <文件夹> -o report.html`。
 
 ## 安装到车机
 
 需要车机上已安装并正常运行 NBT Manager（[NBTFoundry 安装指南](https://nbtfoundry.github.io/install.html)），且车机已编码允许应用。**请先驻车，切勿在行驶中安装。**
 
 1. 构建并签名（或使用发布版）：`tools/dev.sh modules && tools/dev.sh package ~/.nbt/您的密钥.pem`，安装包输出到 `dist/`：
-   - 经典 NBT（例如 F11 LCI）：`healthstudio-0.1.0-x86.nbt`
-   - NBT EVO：`healthstudio-0.1.0.nbt`
+   - 经典 NBT（例如 F11 LCI）：`healthstudio-0.2.0-x86.nbt`
+   - NBT EVO：`healthstudio-0.2.0.nbt`
+   - 上一版本（`healthstudio-0.1.0*.nbt`）保留在 `dist/` 中用于回退
 2. 在 NBTFoundry 社区目录为其签名之前，需先添加一次开发者公钥：将 `release/developer-public.pem`（或您自己的公钥）拷到手机，在 NBT Manager 应用中进入 Car › Manage › Developer keys › Pick a key file，并在车机上确认相同的指纹。
 3. 在车上打开 App Manager（NBT：MENU › Multimedia › App Manager），从 NBT Manager 手机应用发送 `.nbt`，并在车机屏幕上确认安装。
 4. NBT Manager 会先进行一次无界面的健康检查，然后才会列出该应用。之后从 App Manager 启动。
@@ -122,9 +136,10 @@ tools/dev.sh run demo-parked  # 在窗口中运行（Linux X11，或 macOS 上�
 
 | 设置 | 选项 |
 | --- | --- |
-| 数据源 | `auto`（iDrive 车辆数据 + 诊断）、`cardata`（完全不发送诊断请求）、`demo`、`demo-parked`、`demo-warning`、`demo-nodata` |
+| 数据源 | `auto`（iDrive 车辆数据 + 诊断）、`cardata`（完全不发送诊断请求）、`demo`、`demo-parked`、`demo-std`、`demo-warning` |
+| 车辆配置 | `auto`（不做假设）、`f1x-n57`、`f11-n57-scr` |
 | 单位；增压单位 | 公制/英制；bar/kPa/psi |
-| 启动视图；进阶组 | overview/essential/advanced；engine/diesel/thermal |
+| 启动视图；进阶组 | overview/essential/advanced；engine/diesel/thermal/electrical/scr |
 | 显示 | auto/day/night |
 | 诊断请求速率 | `gentle`（2 次/秒，行驶时 1 次/秒）或 `normal`（4 次/秒，行驶时 2 次/秒） |
 | 机油保养间隔；保留历史；厂商值；调试日志 | |

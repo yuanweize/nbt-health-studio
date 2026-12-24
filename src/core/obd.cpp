@@ -56,6 +56,12 @@ const PidInfo kWanted[] = {
     {0x21, 2, false, false},  // distance with MIL on
     {0x31, 2, false, false},  // distance since codes cleared
     {0x63, 2, false, false},  // engine reference torque
+    /* SCR (AdBlue) tank level, where an engine computer offers these newer
+     * standard values (rare on EU cars: the support bitmaps decide). Only
+     * the level byte is decoded: it is the one byte whose formula the public
+     * PID table gives (0x85 byte F, 0x9B byte D: 100/255 %). */
+    {0x85, 10, false, false}, // NOx reagent system
+    {0x9B, 4, false, false},  // diesel exhaust fluid sensor data
 };
 
 inline float u16(const uint8_t* d) { return static_cast<float>(d[0] << 8 | d[1]); }
@@ -102,6 +108,8 @@ int obd_signals(uint8_t pid, int out[4]) {
     case 0x1F: out[0] = kEngineRuntime; return 1;
     case 0x21: out[0] = kDistMil; return 1;
     case 0x31: out[0] = kDistSinceClear; return 1;
+    case 0x85:
+    case 0x9B: out[0] = kAdblueLevel; return 1;
     default: return 0;
   }
 }
@@ -199,6 +207,8 @@ int obd_decode(uint8_t pid, const uint8_t* d, size_t n, ObdContext* ctx, Store* 
     case 0x63:
       ctx->reference_torque = u16(d);
       return 0;
+    case 0x85: st->set(kAdblueLevel, d[5] * 100.0f / 255.0f, src, now); return 1;
+    case 0x9B: st->set(kAdblueLevel, d[3] * 100.0f / 255.0f, src, now); return 1;
     default: return 0;
   }
 }

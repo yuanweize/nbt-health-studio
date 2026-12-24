@@ -1,0 +1,27 @@
+make: Warning: File 'src/ui/phone.cpp' has modification time 0.072 s in the future
+OK: no .init_array/.ctors in our objects
+build/linux/healthstudio-unit-asan
+core: 408 checks, 0 failed
+ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1:suppressions=/work/tests/ubsan.supp \
+	NBT_HEALTHSTUDIO_APP=/work/build/linux/nbt-healthstudio-asan python3 -m unittest discover -s tests -v -k Launch
+test_reports_ready_without_a_window (test_healthstudio.CheckLaunchTest.test_reports_ready_without_a_window)
+As NBT Manager runs it after an install or an update: no display, ... ok
+test_a_long_back_hold_quits (test_healthstudio.UserLaunchTest.test_a_long_back_hold_quits) ... ok
+test_a_recorded_session_replays_on_the_desktop (test_healthstudio.UserLaunchTest.test_a_recorded_session_replays_on_the_desktop)
+NBT_HS_REPLAY: a history file as the data source, matched by key ... ok
+test_demo_runs_and_stops_when_asked (test_healthstudio.UserLaunchTest.test_demo_runs_and_stops_when_asked) ... OK: no .init_array/.ctors in SDK objects
+ok
+test_every_view_with_the_knob (test_healthstudio.UserLaunchTest.test_every_view_with_the_knob)
+Parked (demo-parked): the knob turns through all twelve views and a ... ok
+test_history_is_kept_locally (test_healthstudio.UserLaunchTest.test_history_is_kept_locally) ... ok
+test_no_data_and_stale_scenarios (test_healthstudio.UserLaunchTest.test_no_data_and_stale_scenarios) ... ok
+test_original_nbt_cpu_frames (test_healthstudio.UserLaunchTest.test_original_nbt_cpu_frames)
+The NBT (x86) has no shader compiler: the same screens through the ... ok
+test_without_car_data_or_diagnostics (test_healthstudio.UserLaunchTest.test_without_car_data_or_diagnostics)
+A manager that grants neither: the application says so and runs. ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 28.081s
+
+OK
+make: warning:  Clock skew detected.  Your build may be incomplete.

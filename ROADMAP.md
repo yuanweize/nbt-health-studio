@@ -3,20 +3,17 @@
 
 Ordered by value; each step keeps the read-only and parked-only rules.
 
-## 0.2: first car evidence (classic NBT, F11 530d)
-- Run [docs/car-validation.md](docs/car-validation.md) on the F11: health check, car data names that answer on `NBT_…`, the diagnostic route (MOST tunnel without ENET, gateway with ENET), the DDE index, CPU frame time.
-- Record results in `docs/compatibility.md` and as a car profile; tune polling to measured answer times.
+## Done in 0.2.0 (desktop)
+Vehicle profiles with evidence, coverage-aware health, battery and diesel aftertreatment views, regeneration tracking, session history and summaries, desktop replay and an offline HTML report, fault explanations. See CHANGELOG.
+
+## 0.3: first car evidence (classic NBT, F11 530d) — needs the car
+- Run [docs/car-validation.md](docs/car-validation.md) on the F11 (steps 1–20): health check, car data names that answer on `NBT_…`, the diagnostic route (MOST tunnel without ENET, gateway with ENET), the DDE index, PID 85/9B, CPU frame time on the new views.
+- Record results in `docs/compatibility.md`; tune polling to measured answer times; raise the `f11-n57-scr` profile's evidence to "read on this car" where the car answers.
 - Verify the CDS day/night state and enable it for `display=auto`.
 
-## 0.3: deeper diesel and battery data
-- IBS (intelligent battery sensor) state of charge and health from definition files contributed by owners, with provenance.
-- DPF soot load and regeneration request status where documented; AdBlue/SCR where fitted.
-- Trip regeneration log (start, end, temperatures) and a regeneration history view.
-
-## 0.4: history and reports
-- Session browser on the car (from `history/`), daily and per-trip summaries.
-- Replay of a history file on the desktop as a data source (for bug reports without a car).
-- Report on the phone page as a paged list.
+## 0.4: definition files from owners
+- SCR (AdBlue level, temperature, pressure, heater, NOx) and IBS (current, health, temperature) identifiers for the DDE 7.3x, contributed with provenance and verified on a car; ship them only as documented examples.
+- The SCR control unit's diagnostic address from a public, licence-compatible source; only then add it to the package policy (read and codes) and the profile.
 
 ## Later
 - Car profiles per model (expected systems), selectable or auto-detected from engine info and the DDE index.

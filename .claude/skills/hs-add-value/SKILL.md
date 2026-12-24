@@ -11,7 +11,8 @@ description: Add a vehicle value (signal) to NBT Health Studio end to end — ca
    - PID: `obd_signals()`, `obd_decode()`, and `kWanted` (fast? while driving?) in `src/core/obd.cpp`.
    - CDS: `CdsName`, `kNames` (keep ≤ 16 names and ≤ 255 bytes in total), `cds_decode()`; the same order in `release/package.args` `--bridge-cds`.
    - Identifier: `kBuiltIn` in `src/core/defs.cpp` with provenance comment; ECU must be in `--bridge-diag` with `read`.
-4. **Texts.** `sig_<key>` in all seven `text/*.txt` (≤ 40 bytes), `make text` in the Docker image; add the TextId to `kSigText` in `src/ui/screens.cpp` in catalog order.
+4. **Texts.** `sig_<key>` in all seven `text/*.txt` (≤ 40 bytes), `make text` in the Docker image; add the TextId to `kSigText` in `src/ui/screens.cpp` in catalog order. If the name is longer than about 14 characters add `ss_<key>` (short name) and a `kShort` entry.
+4a. **Coverage.** If it is a key value of its system, add it to that system's slots in `kKeys` (`src/core/health.cpp`); if only a definition file can give it, add it to `definition_only()`. Otherwise a system can look checked without it, or "no data" forever.
 5. **Topology.** If it belongs to a component, add it to that node's `sigs` in `kNodeDefs`.
-6. **Tests.** A decode case in `tests/unit/test_core.cpp`; `make unit`; `tools/dev.sh test`.
+6. **Tests.** A decode case in `tests/unit/test_core.cpp`; `make unit`; `tools/dev.sh test`; `tools/dev.sh shots` and look at the pictures (en, zh) for cut names.
 7. **Docs.** `python3 tools/gen_catalog.py`; a line in CHANGELOG; verification level in `docs/compatibility.md`.

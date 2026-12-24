@@ -26,6 +26,7 @@ enum System {
   kSysChassis,
   kSysClimate,
   kSysVehicle,
+  kSysScr,      // SCR / AdBlue (0.2.0; appended: system indices stay stable)
   kSysCount
 };
 
@@ -50,6 +51,7 @@ enum Quantity {
   kQMass,       // g
   kQTime,       // s
   kQCount,      // occurrences
+  kQPpm,        // parts per million (NOx)
 };
 
 /* The signals. The order is the catalog's order (data catalog, CSV columns,
@@ -110,6 +112,20 @@ enum Signal {
   kDistMil,
   kDistSinceClear,
   kDayNight,
+  // 0.2.0, appended (history files name their columns, so older files stay
+  // readable; the custom slots stay last).
+  kAdblueTemp,
+  kAdbluePressure,
+  kAdblueHeater,
+  kAdblueRange,
+  kNoxUp,
+  kNoxDown,
+  kBatteryTemp,
+  kBatteryVoltage,
+  kAlternatorLoad,
+  kDpfLoad,
+  kDpfRegen,
+  kFuelTemp,
   // Values from definition files without a built-in meaning.
   kCustom0,
   kCustom1,

@@ -57,7 +57,7 @@ Generated from the source by `tools/gen_catalog.py`; `make test` fails while it 
 | `dpf_soot` | Exhaust & DPF | g | definition file only |  |  | 10000 |
 | `dpf_since` | Exhaust & DPF | km | UDS 22 44BF @ 12 (experimental) |  |  | 10000 |
 | `dpf_avg` | Exhaust & DPF | km | UDS 22 44C7 @ 12 (experimental) |  |  | 30000 |
-| `adblue_level` | Exhaust & DPF | % | definition file only | < 15 | < 5 | 30000 |
+| `adblue_level` | SCR / AdBlue | % | OBD/UDS PID 9B | < 15 | < 5 | 30000 |
 | `speed` | Drivetrain | km/h | CDS `driving.speedActual`; OBD/UDS PID 0D |  |  | 500 |
 | `gear` | Drivetrain | state | CDS `driving.gear` |  |  | 1000 |
 | `gearbox_oil` | Drivetrain | °C | UDS 22 DA12 @ 18 (experimental) | > 125 | > 135 | 5000 |
@@ -70,6 +70,18 @@ Generated from the source by `tools/gen_catalog.py`; `make test` fails while it 
 | `dist_mil` | Vehicle | km | OBD/UDS PID 21 |  |  | 30000 |
 | `dist_clear` | Vehicle | km | OBD/UDS PID 31 |  |  | 30000 |
 | `day_night` | Vehicle | state | definition file only |  |  | 10000 |
+| `adblue_temp` | SCR / AdBlue | °C | definition file only |  |  | 10000 |
+| `adblue_pressure` | SCR / AdBlue | kPa (shown bar) | definition file only |  |  | 2000 |
+| `adblue_heater` | SCR / AdBlue | state | definition file only |  |  | 5000 |
+| `adblue_range` | SCR / AdBlue | km | definition file only |  |  | 30000 |
+| `nox_up` | SCR / AdBlue | ppm | definition file only |  |  | 2000 |
+| `nox_down` | SCR / AdBlue | ppm | definition file only |  |  | 2000 |
+| `battery_temp` | Electrical | °C | definition file only |  |  | 10000 |
+| `battery_voltage` | Electrical | V | definition file only |  |  | 2000 |
+| `alternator_load` | Electrical | % | definition file only |  |  | 2000 |
+| `dpf_load` | Exhaust & DPF | % | definition file only |  |  | 10000 |
+| `dpf_regen` | Exhaust & DPF | state | calculated (estimated): filter inlet or exhaust ≥ 500 °C for 60 s, engine running; definition file |  |  | 3000 |
+| `fuel_temp` | Fuel | °C | definition file only |  |  | 5000 |
 <!-- catalog:end -->
 
 ## Health rules beyond the thresholds
@@ -87,12 +99,55 @@ Generated from the source by `tools/gen_catalog.py`; `make test` fails while it 
 | Vehicle | fault memory entries from the last read | Note | the units' own memory |
 | Chassis | TPMS status non-zero (codes not decoded) | Note | iDrive's own status |
 | Fuel | level below 10 % / range below 50 km | Note | convenience |
+| SCR | AdBlue level below 15 % (5 %) | Note | convenience; the car's own messages decide |
+| Electrical | the supply voltage at the engine computer, else the battery sensor's own (definition file) | — | context rules above apply to either |
 
 Missing or stale values never make a system OK. A system whose every value the car declined is "Not reported".
+
+## Coverage: what "checked" means (0.2.0, [ADR 0009](adr/0009-coverage-aware-health.md))
+
+A system is **Checked OK** only when it has no finding and at least 60 % of its key value slots are fresh (a slot counts when either of its values is fresh; slots the car declined are left out). Otherwise: Partly checked, Stale, No data, Not monitored (fitted, nothing here can read it) or Not reported (presence unknown, nothing readable: not counted).
+
+| System | Key value slots (alternatives) |
+| --- | --- |
+| Engine | rpm · load or torque |
+| Cooling | coolant |
+| Lubrication | oil temperature |
+| Air & boost | boost or MAP · boost target · intake air · MAF |
+| Fuel | litres or level · rail pressure · fuel rate |
+| Electrical | supply or battery-sensor voltage · battery charge · battery current · battery health |
+| Exhaust & DPF | EGT or DPF inlet · DPF Δp or DPF load · since regeneration or soot mass |
+| Drivetrain | speed · gear · gearbox oil |
+| Chassis | TPMS status · parking brake |
+| Climate | outside air |
+| Vehicle | MIL or emission code count · odometer |
+| SCR / AdBlue | level or range · tank temperature · dosing pressure or heater · NOx after or before SCR |
+
+Values that only a definition file can give (battery current/health/temperature/voltage, alternator load, DPF load and soot, AdBlue temperature/pressure/heater/range, NOx, fuel temperature, average consumption, day/night) make a fitted system **Not monitored** until a definition file for them is loaded.
+
+## Interpretations (labelled on screen)
+
+| What | How | Shown as | Origin |
+| --- | --- | --- | --- |
+| Charge state | battery current > +2 A charging, < −2 A discharging (measured); without a current, engine running: ≥ 13.3 V charging, 12.2–13.3 V holding (BMW's energy management), < 12.2 V discharging; engine off: < 12.2 V discharging, else at rest | "Measured current" / "Estimated from voltage" | generic 12 V lead-acid/AGM bands; `src/core/analysis.cpp` |
+| Regeneration (estimated) | DPF inlet (else EGT) ≥ 500 °C for 60 s with the engine running; ends below 420 °C for 30 s | "Regenerating (estimated)", event "by temperature" | heuristic; `src/core/regen.cpp` |
+| Regeneration (completed) | the DDE's distance-since-regeneration counter going from > 30 km to < 5 km (within 10 min confirms a temperature event) | "completed · DDE counter" | the DDE identifier `44BF` (nf-gauges) |
+| Regeneration (DDE flag) | a definition file's `dpf_regen` from the DDE | "DDE flag" | owner-verified identifier |
+| DPF load | the DDE's own percentage (definition file), else distance since / average distance between regenerations | "Soot load (DDE)" / "Of the usual interval" | calculated |
+| NOx reduction | (1 − NOx after / NOx before) × 100, NOx before > 20 ppm | "NOx reduction" | calculated from two definition-file values |
+| Trend | least-squares slope over the last 5 min; steady below 1 % of the display range per minute | Trends view, phone arrows | `trend_slope` |
+
+## Fault codes explained
+
+Each entry opens an explanation (push on the code): the meaning with its evidence, the ISO 14229 status in words (active, stored, pending, history; warning lamp requested), the system it concerns, and a direction to check ("confirm with a workshop tool and the live values before replacing parts"). Meanings are given only for a small list of generic SAE J2012 codes common on diesels (P0087, P0101, P0299, P0401, P0420, P0562, P0563, P2002, P2463, P20EE), labelled "generic SAE meaning"; other OBD codes show their SAE group; BMW unit codes are not decoded (texts not public).
 
 ## Standard values: polling
 
 From `src/core/obd.cpp`: the **fast** set (engine speed, vehicle speed, load, MAP, boost control) each round; one slow value in turn (two when parked). While the car moves, only values marked `driving` there are asked (speed, rpm, load, MAP, coolant, oil, voltage, fuel level, monitor status). Requests are spaced at 2/s (gentle) or 4/s (normal) parked and half that moving.
+
+## Standard values for SCR (0.2.0)
+
+PID `85` (NOx reagent system, 10 bytes) and PID `9B` (diesel exhaust fluid sensor data, 4 bytes) are asked only when the support bitmap lists them. Only the tank-level byte is decoded (85: byte F, 9B: byte D, × 100/255 %): it is the one byte whose formula the public PID table gives (Wikipedia "OBD-II PIDs", checked 2026-12-24). The other bytes (consumption, NOx, concentration, tank temperature) are not decoded until a formula is verified.
 
 ## Manufacturer identifiers (experimental)
 
@@ -123,7 +178,7 @@ ibs_current,IBS current,A,12,XXXX,3,s16,1,100,0,,,fast
 
 ## Not available (and why)
 
-- **BMW CBS service data, IBS state of health, AdBlue level, DPF soot mass**: not in the standard values and not documented for these units; possible through definition files once an owner verifies them.
+- **BMW CBS service data, IBS current/health/temperature, AdBlue temperature/pressure/heater, NOx sensors, DPF soot mass**: not in the standard values and not documented publicly for these units; possible through definition files once an owner verifies them (`examples/definitions/scr-ibs-template.csv`). The definition file must name a unit the package may read (12 or 18): values the SCR control unit holds itself cannot be read until its address is public and the package policy lists it.
 - **BMW fault texts**: not public. Codes and their ISO 14229 status are shown, with a web search.
 - **VIN, position**: never asked (privacy).
 - **Split-screen panel**: the SDK offers none on the NBT; NBT Manager's status line carries a 24-character summary.

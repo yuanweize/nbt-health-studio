@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "ui/phone.hpp"
 
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -13,7 +14,7 @@ using namespace healthstudio;
 
 namespace {
 
-enum Tab { kTabOverview, kTabLive, kTabFaults, kTabTrip, kTabs };
+enum Tab { kTabOverview, kTabLive, kTabDiesel, kTabBattery, kTabFaults, kTabTrip, kTabVehicle, kTabs };
 
 /* The companion takes 1-120 bytes without tabs or control characters. */
 void clean(char* s) {
@@ -21,12 +22,40 @@ void clean(char* s) {
     if (static_cast<unsigned char>(*s) < 0x20) *s = ' ';
 }
 
+/* An arrow for a value's trend over the last five minutes, or "". */
+const char* arrow(const UiState& s, int sig) {
+  const SignalDef& d = signal_def(sig);
+  if (d.quantity == kQState || d.quantity == kQNone) return "";
+  float hist[kHistoryPoints];
+  const int n = s.store->history(sig, hist, 120);
+  float slope = 0;
+  if (!trend_slope(hist, n, kHistoryStepMs, &slope)) return "";
+  const int dir = trend_direction(slope, d.hi - d.lo);
+  return dir > 0 ? " \xe2\x86\x91" : dir < 0 ? " \xe2\x86\x93" : "";
+}
+
+void value_line(const UiState& s, int sig, char* out, size_t cap) {
+  const Reading& r = s.snap->r[sig];
+  char v[24];
+  signal_value_text(sig, r, s.defs, s.units, v, sizeof(v));
+  if (has_value(r))
+    snprintf(out, cap, "%s: %s %s%s (%s)", signal_name(sig, s.defs), v,
+             signal_def(sig).quantity == kQState ? "" : signal_unit(sig, s.defs, s.units), arrow(s, sig),
+             quality_text(r.quality));
+  else
+    snprintf(out, cap, "%s: %s", signal_name(sig, s.defs), quality_text(r.quality));
+  clean(out);
+}
+
+unsigned percent(float v) { return v < 0 ? 0u : v > 100 ? 100u : static_cast<unsigned>(v + 0.5f); }
+
 }  // namespace
 
 Command PhonePage::update(const UiState& s) {
   if (!companion_.available()) return kCmdNone;
   Command cmd = kCmdNone;
-  const char* tabs[kTabs] = {tr(T_VIEW_OVERVIEW), tr(T_Q_LIVE), tr(T_VIEW_FAULTS), tr(T_VIEW_TRIP)};
+  const char* tabs[kTabs] = {tr(T_VIEW_OVERVIEW), tr(T_Q_LIVE),    tr(T_VIEW_DIESEL), tr(T_VIEW_BATTERY),
+                             tr(T_VIEW_FAULTS),   tr(T_VIEW_TRIP), tr(T_SRC_PROFILE)};
   for (nbt::app::Companion::Event e; companion_.next(&e);) {
     unsigned first = 0;
     if (nbt::app::Companion::window(e, &first)) {
@@ -45,26 +74,30 @@ Command PhonePage::update(const UiState& s) {
 
   companion_.begin();
   char line[128];
-  snprintf(line, sizeof(line), "%s%s", tr(T_APP_NAME), s.demo ? " · DEMO" : "");
+  snprintf(line, sizeof(line), "%s%s", tr(T_APP_NAME), s.demo ? " · DEMO" : s.replay ? " · REPLAY" : "");
   companion_.title(line);
   companion_.choice("tab", tr(T_VIEW_OVERVIEW), tabs[tab_], tabs, kTabs);
   if (s.demo) companion_.text(tr(T_DEMO_BANNER));
+  if (s.replay) companion_.text(tr(T_REPLAY_BANNER));
   const HealthReport& h = *s.health;
+  const Snapshot& sn = *s.snap;
   switch (tab_) {
     case kTabOverview: {
-      snprintf(line, sizeof(line), "%s", verdict_text(h.overall));
+      overall_text(h, line, sizeof(line));
+      clean(line);
       companion_.text(line);
-      char a[12], b[12];
-      snprintf(a, sizeof(a), "%d", s.snap->live);
-      snprintf(b, sizeof(b), "%d", s.snap->stale);
-      nbt::ui::textf(line, sizeof(line), tr(T_COUNTS), a, b);
-      companion_.text(line);
+      if (h.considered) companion_.progress(tr(T_PHONE_CHECKED), percent(h.checked * 100.0f / h.considered));
       for (int k = 0; k < kSysCount; ++k) {
         const SystemHealth& sh = h.sys[k];
-        char reason[120];
+        if (sh.status == kStNotFitted) continue;
+        char reason[120], n[16] = "";
+        if (sh.key_total) snprintf(n, sizeof(n), " %d/%d", sh.key_live, sh.key_total);
         reason_text(sh, s.defs, reason, sizeof(reason));
-        snprintf(line, sizeof(line), "%s: %s. %s", system_text(k), level_text(sh.level),
-                 sh.level >= kLvlInfo ? reason : "");
+        const bool say = sh.level >= kLvlInfo || sh.status == kStNotMonitored || sh.status == kStPartial;
+        char big[320];
+        snprintf(big, sizeof(big), "%s: %s%s%s%s", system_text(k), status_text(sh.status), n, say ? ". " : "",
+                 say ? reason : "");
+        nbt::ui::utf8_copy(line, 120, big);  // a widget takes 120 bytes: cut at a character
         clean(line);
         companion_.text(line);
       }
@@ -75,16 +108,9 @@ Command PhonePage::update(const UiState& s) {
       nbt::app::Companion::Row rows[kSignalCount];
       unsigned total = 0;
       for (int i = 0; i < kSignalCount; ++i) {
-        const Reading& r = s.snap->r[i];
+        const Reading& r = sn.r[i];
         if (signal_is_custom(i) && !r.time_ms) continue;
-        char v[24];
-        signal_value_text(i, r, s.defs, s.units, v, sizeof(v));
-        if (has_value(r))
-          snprintf(texts[total], sizeof(texts[0]), "%s: %s %s (%s)", signal_name(i, s.defs), v,
-                   signal_unit(i, s.defs, s.units), quality_text(r.quality));
-        else
-          snprintf(texts[total], sizeof(texts[0]), "%s: %s", signal_name(i, s.defs), quality_text(r.quality));
-        clean(texts[total]);
+        value_line(s, i, texts[total], sizeof(texts[0]));
         rows[total].key = signal_def(i).key;
         rows[total].text = texts[total];
         ++total;
@@ -93,22 +119,86 @@ Command PhonePage::update(const UiState& s) {
       companion_.list("values", tr(T_Q_LIVE), total, first_, rows + first_, total - first_);
       break;
     }
+    case kTabDiesel: {
+      const Reading& load = sn.r[kDpfLoad];
+      const Reading& since = sn.r[kDpfSinceRegen];
+      const Reading& avg = sn.r[kDpfAvgRegen];
+      if (fresh(load)) companion_.progress(tr(T_DPF_LOAD_ECU), percent(load.value));
+      else if (fresh(since) && fresh(avg) && avg.value > 50)
+        companion_.progress(tr(T_DPF_OF_INTERVAL), percent(since.value * 100.0f / avg.value));
+      const bool active = s.regen && s.regen->active();
+      companion_.text(tr(active ? (s.regen->estimated() ? T_REGEN_ACTIVE_EST : T_REGEN_ACTIVE) : T_REGEN_IDLE));
+      static const int kDpf[] = {kDpfSinceRegen, kDpfAvgRegen, kDpfInTemp, kDpfOutTemp, kDpfDeltaP, kEgt};
+      for (size_t i = 0; i < sizeof(kDpf) / sizeof(kDpf[0]); ++i) {
+        value_line(s, kDpf[i], line, sizeof(line));
+        companion_.text(line);
+      }
+      for (int i = 0; i < s.regen_count && i < 4; ++i) {
+        char when[32];
+        format_wall(s.regens[i].wall_start, when, sizeof(when));
+        snprintf(line, sizeof(line), "%s: %s, %u min, %s", when, regen_outcome_text(s.regens[i].outcome),
+                 static_cast<unsigned>(s.regens[i].duration_s / 60u), regen_evidence_text(s.regens[i].evidence));
+        clean(line);
+        companion_.text(line);
+      }
+      const SystemHealth& scr = h.sys[kSysScr];
+      snprintf(line, sizeof(line), "%s: %s (%s, %s)", tr(T_SYS_SCR), status_text(scr.status), presence_text(scr.presence),
+               evidence_text(scr.evidence));
+      clean(line);
+      companion_.text(line);
+      if (fresh(sn.r[kAdblueLevel])) companion_.progress(tr(T_SIG_ADBLUE_LEVEL), percent(sn.r[kAdblueLevel].value));
+      static const int kScr[] = {kAdblueRange, kAdblueTemp, kAdbluePressure, kAdblueHeater, kNoxUp, kNoxDown};
+      for (size_t i = 0; i < sizeof(kScr) / sizeof(kScr[0]); ++i) {
+        if (!has_value(sn.r[kScr[i]])) continue;
+        value_line(s, kScr[i], line, sizeof(line));
+        companion_.text(line);
+      }
+      break;
+    }
+    case kTabBattery: {
+      if (fresh(sn.r[kBatteryCharge])) companion_.progress(tr(T_BAT_SOC), percent(sn.r[kBatteryCharge].value));
+      if (fresh(sn.r[kBatterySoh])) companion_.progress(tr(T_BAT_SOH), percent(sn.r[kBatterySoh].value));
+      snprintf(line, sizeof(line), "%s%s%s", charge_text(s.charge.state), s.charge.state ? " · " : "",
+               s.charge.state ? tr(s.charge.measured ? T_MEASURED : T_ESTIMATED_V) : "");
+      clean(line);
+      companion_.text(line);
+      static const int kBat[] = {kModuleVoltage, kBatteryVoltage, kBatteryCurrent, kBatteryTemp, kAlternatorLoad};
+      for (size_t i = 0; i < sizeof(kBat) / sizeof(kBat[0]); ++i) {
+        value_line(s, kBat[i], line, sizeof(line));
+        companion_.text(line);
+      }
+      companion_.text(tr(T_BAT_NOTE));
+      break;
+    }
     case kTabFaults: {
       if (s.diag.fault_state == kFaultsReading) companion_.progress(tr(T_FAULTS_READING), s.diag.fault_progress);
-      if (s.health->drive == kDriveParked) companion_.button("read", tr(T_FAULTS_READ));
+      if (h.drive == kDriveParked) companion_.button("read", tr(T_FAULTS_READ));
       else companion_.text(tr(T_FAULTS_LOCKED));
       if (s.diag.fault_state == kFaultsDone && !s.dtc_count) companion_.text(tr(T_FAULTS_NONE));
       if (s.diag.fault_state == kFaultsNotRead) companion_.text(tr(T_FAULTS_NOT_READ));
-      for (int i = 0; i < s.dtc_count && i < 12; ++i) {
+      for (int i = 0; i < s.dtc_count && i < 8; ++i) {
         const Dtc& d = s.dtcs[i];
         char code[8];
         if (d.kind == kDtcUnit) dtc_unit_text(d.code, code);
         else dtc_obd_text(static_cast<uint16_t>(d.code), code);
         const char* unit = ecu_name(d.ecu);
-        snprintf(line, sizeof(line), "%s %02X: %s%s", unit ? unit : "ECU", d.ecu, code,
-                 d.kind == kDtcUnit ? "" : d.kind == kDtcObdStored ? " (stored)" : " (pending)");
+        const int sev = dtc_severity(d);
+        const TextId state = d.kind == kDtcObdStored    ? T_FAULT_STORED
+                             : d.kind == kDtcObdPending ? T_FAULT_PENDING
+                             : sev == 3                 ? T_FAULT_ACTIVE
+                             : sev == 2                 ? T_FAULT_STORED
+                             : sev == 1                 ? T_FAULT_PENDING
+                                                        : T_FAULT_HISTORY;
+        snprintf(line, sizeof(line), "%s %02X: %s · %s · %s", unit ? unit : "ECU", d.ecu, code, tr(state),
+                 system_text(dtc_system(d)));
+        clean(line);
         companion_.text(line);
-        if (i < 6) {
+        char why[400];
+        fault_explain(d, why, sizeof(why));
+        nbt::ui::utf8_copy(line, 118, why);  // a widget takes 120 bytes: cut at a character
+        clean(line);
+        companion_.text(line);
+        if (i < 4) {
           /* A search the phone opens itself: the code and the unit, nothing
            * about the car or its owner. */
           char q[64], label[64];
@@ -120,7 +210,7 @@ Command PhonePage::update(const UiState& s) {
       companion_.text(tr(T_FAULTS_NEVER_CLEAR));
       break;
     }
-    default: {
+    case kTabTrip: {
       const Trip& t = *s.trip;
       if (t.active) {
         char a[16];
@@ -131,17 +221,52 @@ Command PhonePage::update(const UiState& s) {
         snprintf(line, sizeof(line), "%s", tr(T_TRIP_NONE));
       }
       companion_.text(line);
-      const float odo = has_value(s.snap->r[kOdometer]) ? s.snap->r[kOdometer].value : -1;
+      const float odo = has_value(sn.r[kOdometer]) ? sn.r[kOdometer].value : -1;
       const int used = service_used_percent(s.service, odo, s.oil_interval_km);
       if (used >= 0) companion_.progress(tr(T_SERVICE_OIL), static_cast<unsigned>(used > 100 ? 100 : used));
       else companion_.text(tr(T_SERVICE_UNSET));
-      for (int i = 0; i < s.trip_count && i < 8; ++i) {
+      for (int i = 0; i < s.trip_count && i < 6; ++i) {
         char when[32], a[16];
         format_wall(s.trips[i].wall_start, when, sizeof(when));
         format_value(a, sizeof(a), units_convert(kQDistance, s.trips[i].distance_km, s.units), 1);
-        snprintf(line, sizeof(line), "%s: %s %s, %u min", when, a, units_label(kQDistance, s.units),
+        snprintf(line, sizeof(line), "%s %s: %s %s, %u min", tr(T_HIST_TRIP), when, a, units_label(kQDistance, s.units),
                  static_cast<unsigned>(s.trips[i].duration_s / 60u));
+        clean(line);
         companion_.text(line);
+      }
+      for (int i = 0; i < s.session_count && i < 6; ++i) {
+        const SessionSummary& m = s.sessions[i];
+        char when[32];
+        format_wall(m.wall_start, when, sizeof(when));
+        snprintf(line, sizeof(line), "%s %d %s: %lld min, %.0f / %.0f, %.2f V", tr(T_HIST_SESSION), m.session, when,
+                 static_cast<long long>((m.wall_end - m.wall_start) / 60), static_cast<double>(m.max_coolant),
+                 static_cast<double>(m.max_oil), static_cast<double>(m.min_voltage < 999 ? m.min_voltage : 0));
+        clean(line);
+        companion_.text(line);
+      }
+      break;
+    }
+    default: {
+      if (s.caps) {
+        snprintf(line, sizeof(line), "%s: %s", tr(T_SRC_PROFILE), profile_text(s.caps->profile));
+        clean(line);
+        companion_.text(line);
+        for (int k = 0; k < kSysCount; ++k) {
+          snprintf(line, sizeof(line), "%s: %s (%s)", system_text(k), presence_text(s.caps->presence[k]),
+                   evidence_text(s.caps->evidence[k]));
+          clean(line);
+          companion_.text(line);
+        }
+        const Profile& pr = profile_get(s.caps->profile);
+        for (int u = 0; u < s.caps->unit_count && u < 10; ++u) {
+          char addr[8];
+          if (pr.units[u].address) snprintf(addr, sizeof(addr), "%02X", pr.units[u].address);
+          else snprintf(addr, sizeof(addr), "?");
+          snprintf(line, sizeof(line), "%s %s: %s (%s)", pr.units[u].name, addr, presence_text(s.caps->unit_presence[u]),
+                   evidence_text(s.caps->unit_evidence[u]));
+          clean(line);
+          companion_.text(line);
+        }
       }
       break;
     }

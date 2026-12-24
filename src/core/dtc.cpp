@@ -3,6 +3,8 @@
 
 #include <stdio.h>
 
+#include "core/signals.hpp"
+
 namespace hs {
 
 void dtc_obd_text(uint16_t code, char* out) {
@@ -64,6 +66,62 @@ int dtc_parse_uds(const uint8_t* rec, size_t n, uint8_t ecu, Dtc* out, int cap) 
     d.status = rec[i + 3];
   }
   return found;
+}
+
+KnownObd dtc_obd_known(uint16_t code) {
+  switch (code) {
+    case 0x0087: return kObdRailPressureLow;
+    case 0x0101: return kObdMafRange;
+    case 0x0299: return kObdUnderboost;
+    case 0x0401: return kObdEgrFlowLow;
+    case 0x0420: return kObdCatalystEff;
+    case 0x0562: return kObdVoltageLow;
+    case 0x0563: return kObdVoltageHigh;
+    case 0x2002: return kObdDpfEff;
+    case 0x2463: return kObdDpfSoot;
+    case 0x20EE: return kObdScrEff;
+    default: return kObdUnknown;
+  }
+}
+
+int dtc_system(const Dtc& d) {
+  if (d.kind != kDtcUnit) {
+    switch (dtc_obd_known(static_cast<uint16_t>(d.code))) {
+      case kObdRailPressureLow: return kSysFuel;
+      case kObdMafRange:
+      case kObdUnderboost:
+      case kObdEgrFlowLow: return kSysAirBoost;
+      case kObdCatalystEff:
+      case kObdDpfEff:
+      case kObdDpfSoot: return kSysExhaust;
+      case kObdVoltageLow:
+      case kObdVoltageHigh: return kSysElectrical;
+      case kObdScrEff: return kSysScr;
+      default: break;
+    }
+    const ObdCodeClass c = dtc_obd_class(static_cast<uint16_t>(d.code));
+    if (c.area != 0) return c.area == 1 ? kSysChassis : kSysVehicle;
+    switch (c.subsystem) {
+      case 1:
+      case 2: return kSysFuel;
+      case 4: return kSysExhaust;
+      case 5:
+      case 6: return kSysEngine;
+      case 7:
+      case 8:
+      case 9: return kSysDrivetrain;
+      default: return kSysEngine;
+    }
+  }
+  switch (d.ecu) {
+    case 0x12:
+    case 0x13: return kSysEngine;
+    case 0x18:
+    case 0x19: return kSysDrivetrain;
+    case 0x29: return kSysChassis;
+    case 0x78: return kSysClimate;
+    default: return kSysVehicle;
+  }
 }
 
 const char* ecu_name(uint8_t ecu) {

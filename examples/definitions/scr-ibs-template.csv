@@ -1,0 +1,20 @@
+# SCR (AdBlue) and battery-sensor values for Health Studio 0.2.0: a TEMPLATE.
+# Synthetic: every XXXX is an identifier you must take from your own unit's
+# documentation (its SGBD) and verify on your car; until then the line is
+# reported as an error and nothing is asked. Only `22` reads are sent, and
+# only to units the package may read (12 engine computer, 18 gearbox).
+# Positions, types and scalings below are placeholders too: check them.
+id,label,unit,ecu,did,pos,type,mul,div,add,min,max,rate
+adblue_level,,,12,XXXX,1,u8,100,255,0,0,100,slow
+adblue_range,,,12,XXXX,1,u16,1,1,0,0,30000,slow
+adblue_temp,,,12,XXXX,1,u8,1,1,-40,-40,90,slow
+adblue_pressure,,,12,XXXX,1,u16,1,10,0,0,1200,slow
+adblue_heater,,,12,XXXX,1,u8,1,1,0,0,1,slow
+nox_up,,,12,XXXX,1,u16,1,1,0,0,3000,fast
+nox_down,,,12,XXXX,1,u16,1,1,0,0,3000,fast
+dpf_load,,,12,XXXX,1,u16,1,10,0,0,200,slow
+dpf_regen,,,12,XXXX,1,u8,1,1,0,0,1,slow
+battery_current,,,12,XXXX,1,s16,1,100,0,-300,300,fast
+battery_soh,,,12,XXXX,1,u8,1,1,0,0,100,slow
+battery_temp,,,12,XXXX,1,u8,1,1,-40,-40,90,slow
+battery_voltage,,,12,XXXX,1,u16,1,1000,0,8,16,fast

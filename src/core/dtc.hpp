@@ -65,6 +65,27 @@ int dtc_parse_obd(const uint8_t* reply, size_t size, uint8_t kind, uint8_t ecu, 
  * code. Appends; returns the codes found. */
 int dtc_parse_uds(const uint8_t* records, size_t size, uint8_t ecu, Dtc* out, int cap);
 
+/* A few generic emission codes whose SAE J2012 meaning is stable and
+ * common on diesels; the car's own description can be more specific. */
+enum KnownObd {
+  kObdUnknown,
+  kObdRailPressureLow,   // P0087
+  kObdMafRange,          // P0101
+  kObdUnderboost,        // P0299
+  kObdEgrFlowLow,        // P0401
+  kObdCatalystEff,       // P0420
+  kObdVoltageLow,        // P0562
+  kObdVoltageHigh,       // P0563
+  kObdDpfEff,            // P2002
+  kObdDpfSoot,           // P2463
+  kObdScrEff,            // P20EE
+  kObdKnownCount
+};
+KnownObd dtc_obd_known(uint16_t code);
+/* The System (signals.hpp) a code most likely concerns, or -1: from a known
+ * code, else the SAE subsystem digit, else the unit. */
+int dtc_system(const Dtc& d);
+
 /* A control unit's usual name at `ecu` on BMW F-series cars ("DME/DDE"),
  * or NULL. Addresses differ between generations: only shown as a hint. */
 const char* ecu_name(uint8_t ecu);

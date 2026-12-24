@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "core/journal.hpp"
 
+#include <math.h>
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,10 +18,16 @@ namespace {
 const char* const kLevelWord[] = {"UNKNOWN", "NOT REPORTED", "OK", "NOTE", "WARNING", "CRITICAL"};
 const char* const kSystemWord[kSysCount] = {"Engine",      "Cooling",   "Lubrication", "Air/boost",
                                             "Fuel",        "Electrical", "Exhaust/DPF", "Drivetrain",
-                                            "Chassis",     "Climate",   "Vehicle"};
-const char* const kQualityWord[] = {"unavailable", "not supported", "live", "estimated", "stale", "simulated"};
+                                            "Chassis",     "Climate",   "Vehicle",     "SCR/AdBlue"};
+const char* const kStatusWord[kStCount] = {"not fitted",     "not reported", "fitted, not monitored", "no data",
+                                          "stale",          "partly checked", "OK",                  "note",
+                                          "attention",      "critical"};
+const char* const kEvidenceWord[kEvCount] = {"none", "model line", "owner", "workshop tool", "read by Health Studio"};
+const char* const kRegenEvidenceWord[] = {"temperature (estimated)", "DDE counter", "DDE flag"};
+const char* const kRegenOutcomeWord[] = {"ongoing", "completed", "unconfirmed", "interrupted"};
+const char* const kQualityWord[] = {"unavailable", "not supported", "live", "estimated", "stale", "simulated", "replayed"};
 const char* const kSourceWord[kSrcCount] = {"-",       "derived", "iDrive CDS", "OBD 01",
-                                            "UDS F4xx", "UDS DDE", "definition", "demo"};
+                                            "UDS F4xx", "UDS DDE", "definition", "demo", "replay"};
 
 /* Appends printf-style to buf at *len (bounded). */
 void add(char* buf, size_t cap, size_t* len, const char* fmt, ...) {
@@ -49,7 +56,13 @@ void format_wall(int64_t wall, char* out, size_t cap) {
            tm.tm_min);
 }
 
-Journal::Journal() : history_(false), file_(NULL), bytes_(0), session_(0), next_ms_(0) { dir_[0] = 0; }
+const char* status_word(int status) { return kStatusWord[status >= 0 && status < kStCount ? status : 3]; }
+const char* evidence_word(int ev) { return kEvidenceWord[ev >= 0 && ev < kEvCount ? ev : 0]; }
+
+Journal::Journal() : history_(false), file_(NULL), bytes_(0), session_(0), next_ms_(0) {
+  dir_[0] = 0;
+  session_summary_init(&summary_, 0);
+}
 
 Journal::~Journal() { close(); }
 
@@ -67,8 +80,32 @@ void Journal::open(const char* dir, bool history) {
 }
 
 void Journal::close() {
+  finish_session();
   if (file_) fclose(file_);
   file_ = NULL;
+}
+
+void Journal::finish_session() {
+  if (!enabled() || !summary_.rows) return;
+  char p[256];
+  path(p, sizeof(p), "history/sessions.csv");
+  struct stat st;
+  const bool fresh_file = stat(p, &st) != 0;
+  FILE* f = fopen(p, "a");
+  if (f) {
+    if (fresh_file)
+      fprintf(f, "session,utc_start,utc_end,rows,odo_start,odo_end,max_coolant,max_oil,max_egt,max_speed,max_dpf_in,"
+                 "min_voltage,min_soc,regen_hot\n");
+    const SessionSummary& m = summary_;
+    fprintf(f, "%d,%lld,%lld,%u,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f,%.2f,%.0f,%d\n", m.session,
+            static_cast<long long>(m.wall_start), static_cast<long long>(m.wall_end), static_cast<unsigned>(m.rows),
+            static_cast<double>(m.odo_start), static_cast<double>(m.odo_end), static_cast<double>(m.max_coolant),
+            static_cast<double>(m.max_oil), static_cast<double>(m.max_egt), static_cast<double>(m.max_speed),
+            static_cast<double>(m.max_dpf_in), static_cast<double>(m.min_voltage), static_cast<double>(m.min_soc),
+            m.regen_hot ? 1 : 0);
+    fclose(f);
+  }
+  session_summary_init(&summary_, 0);
 }
 
 bool Journal::start_session() {
@@ -108,6 +145,12 @@ void Journal::log(const Snapshot& s, int64_t wall_now) {
   if (!file_ || bytes_ > kSessionBytes) {
     close();
     if (!start_session()) return;
+    session_summary_init(&summary_, session_);
+  }
+  {
+    float v[kSignalCount];
+    for (int i = 0; i < kSignalCount; ++i) v[i] = fresh(s.r[i]) ? s.r[i].value : NAN;
+    session_summary_add(&summary_, wall_now, v);
   }
   char line[2048];
   size_t len = 0;
@@ -176,6 +219,87 @@ int Journal::recent_trips(TripRow* out, int cap) const {
   return n;
 }
 
+void Journal::add_regen(const RegenEvent& e) {
+  if (!enabled()) return;
+  char p[256];
+  path(p, sizeof(p), "regen.csv");
+  struct stat st;
+  const bool fresh_file = stat(p, &st) != 0;
+  FILE* f = fopen(p, "a");
+  if (!f) return;
+  if (fresh_file) fprintf(f, "utc_start,duration_s,distance_km,max_temp,since_before_km,evidence,outcome\n");
+  fprintf(f, "%lld,%u,%.1f,%.0f,%.0f,%d,%d\n", static_cast<long long>(e.wall_start), static_cast<unsigned>(e.duration_s),
+          static_cast<double>(e.distance_km), static_cast<double>(e.max_temp), static_cast<double>(e.since_before_km),
+          e.evidence, e.outcome);
+  fclose(f);
+}
+
+int Journal::recent_regens(RegenEvent* out, int cap) const {
+  if (!enabled() || cap <= 0) return 0;
+  char p[256];
+  path(p, sizeof(p), "regen.csv");
+  FILE* f = fopen(p, "r");
+  if (!f) return 0;
+  RegenEvent ring[16];
+  if (cap > 16) cap = 16;
+  int count = 0;
+  char line[256];
+  while (fgets(line, sizeof(line), f)) {
+    RegenEvent e;
+    memset(&e, 0, sizeof(e));
+    long long w = 0;
+    unsigned dur = 0;
+    int ev = 0, oc = 0;
+    if (sscanf(line, "%lld,%u,%f,%f,%f,%d,%d", &w, &dur, &e.distance_km, &e.max_temp, &e.since_before_km, &ev, &oc) != 7)
+      continue;
+    e.wall_start = w;
+    e.duration_s = dur;
+    e.evidence = static_cast<uint8_t>(ev);
+    e.outcome = static_cast<uint8_t>(oc);
+    ring[count % cap] = e;
+    ++count;
+  }
+  fclose(f);
+  const int n = count < cap ? count : cap;
+  for (int i = 0; i < n; ++i) out[i] = ring[(count - 1 - i) % cap];
+  return n;
+}
+
+int Journal::recent_sessions(SessionSummary* out, int cap) const {
+  if (!enabled() || cap <= 0) return 0;
+  int n = 0;
+  if (summary_.rows) out[n++] = summary_;
+  char p[256];
+  path(p, sizeof(p), "history/sessions.csv");
+  FILE* f = fopen(p, "r");
+  if (!f) return n;
+  SessionSummary ring[20];
+  const int room = cap - n < 20 ? cap - n : 20;
+  int count = 0;
+  char line[320];
+  while (room > 0 && fgets(line, sizeof(line), f)) {
+    SessionSummary m;
+    session_summary_init(&m, 0);
+    long long a = 0, b = 0;
+    unsigned rows = 0;
+    int hot = 0;
+    if (sscanf(line, "%d,%lld,%lld,%u,%f,%f,%f,%f,%f,%f,%f,%f,%f,%d", &m.session, &a, &b, &rows, &m.odo_start, &m.odo_end,
+               &m.max_coolant, &m.max_oil, &m.max_egt, &m.max_speed, &m.max_dpf_in, &m.min_voltage, &m.min_soc,
+               &hot) != 14)
+      continue;
+    m.wall_start = a;
+    m.wall_end = b;
+    m.rows = rows;
+    m.regen_hot = hot != 0;
+    ring[count % room] = m;
+    ++count;
+  }
+  fclose(f);
+  const int k = count < room ? count : room;
+  for (int i = 0; i < k; ++i) out[n++] = ring[(count - 1 - i) % room];
+  return n;
+}
+
 bool Journal::load_service(Service* s) const {
   s->oil_done_km = -1;
   s->oil_done_wall = 0;
@@ -211,11 +335,15 @@ size_t summary_text(const Snapshot& s, const HealthReport& h, int dtc_count, boo
                     size_t cap) {
   size_t len = 0;
   out[0] = 0;
-  add(out, cap, &len, "Health Studio: %s\n", kLevelWord[h.overall]);
+  /* The coverage first: "no findings" is only as good as what was checked. */
+  add(out, cap, &len, "Health Studio: %s\nchecked %d of %d systems, %d partly, %d not checked\n",
+      h.findings ? kLevelWord[h.overall] : "no findings", h.checked, h.considered, h.partial, h.unchecked);
   for (int k = 0; k < kSysCount; ++k) {
-    if (h.sys[k].level >= kLvlInfo) add(out, cap, &len, "%s %s\n", kSystemWord[k], kLevelWord[h.sys[k].level]);
+    const SystemHealth& sh = h.sys[k];
+    if (sh.level >= kLvlInfo || sh.status == kStNotMonitored)
+      add(out, cap, &len, "%s %s\n", kSystemWord[k], kStatusWord[sh.status < kStCount ? sh.status : 3]);
   }
-  static const int kKey[] = {kCoolant, kOilTemp, kModuleVoltage, kBatteryCharge, kDpfSinceRegen};
+  static const int kKey[] = {kCoolant, kOilTemp, kModuleVoltage, kBatteryCharge, kDpfSinceRegen, kAdblueLevel};
   for (size_t i = 0; i < sizeof(kKey) / sizeof(kKey[0]); ++i) {
     const Reading& r = s.r[kKey[i]];
     if (fresh(r)) add(out, cap, &len, "%s=%.*f\n", signal_def(kKey[i]).key, signal_def(kKey[i]).decimals,
@@ -227,7 +355,8 @@ size_t summary_text(const Snapshot& s, const HealthReport& h, int dtc_count, boo
 }
 
 bool Journal::write_report(const Snapshot& s, const HealthReport& h, const Dtc* dtcs, int dtc_count,
-                           bool dtc_read, const Trip& trip, char* text, size_t cap, int64_t wall_now) {
+                           bool dtc_read, const Trip& trip, char* text, size_t cap, int64_t wall_now,
+                           const ReportContext* ctx) {
   summary_text(s, h, dtc_count, dtc_read, text, cap);
   if (!enabled()) return false;
   char p[256], tmp[256];
@@ -238,11 +367,44 @@ bool Journal::write_report(const Snapshot& s, const HealthReport& h, const Dtc* 
   char when[32];
   format_wall(wall_now, when, sizeof(when));
   fprintf(f, "# Health Studio report\n\nCreated %s UTC on the head unit. Read only; not a diagnosis.\n\n", when);
-  fprintf(f, "Overall: **%s**. Values: %d live, %d stale, %d unavailable, %d not supported.\n\n",
-          kLevelWord[h.overall], s.live, s.stale, s.unavailable, s.unsupported);
-  fprintf(f, "## Systems\n\n| System | Status | Live values |\n| --- | --- | --- |\n");
-  for (int k = 0; k < kSysCount; ++k)
-    fprintf(f, "| %s | %s | %d of %d |\n", kSystemWord[k], kLevelWord[h.sys[k].level], h.sys[k].live, h.sys[k].total);
+  fprintf(f, "Overall: **%s**. Checked %d of %d systems; %d partly checked, %d not checked. "
+             "Values: %d live, %d stale, %d unavailable, %d not supported.\n\n",
+          h.findings ? kLevelWord[h.overall] : "no findings", h.checked, h.considered, h.partial, h.unchecked, s.live,
+          s.stale, s.unavailable, s.unsupported);
+  fprintf(f, "\"No findings\" covers only what was checked: a system marked partly checked, no data, stale or "
+             "not monitored has not been checked in full.\n\n");
+  if (ctx && ctx->caps) {
+    const Profile& pr = profile_get(ctx->caps->profile);
+    fprintf(f, "## Vehicle profile\n\n`%s` (%s, %s, %s, %s). %s\n\n", pr.id, pr.chassis, pr.engine, pr.fuel,
+            pr.head_unit, pr.evidence_note);
+    if (ctx->caps->unit_count) {
+      fprintf(f, "| Control unit | Address | Fitted | Evidence |\n| --- | --- | --- | --- |\n");
+      for (int u = 0; u < ctx->caps->unit_count; ++u) {
+        const ProfileUnit& pu = pr.units[u];
+        char addr[8];
+        if (pu.address) snprintf(addr, sizeof(addr), "%02X", pu.address);
+        else snprintf(addr, sizeof(addr), "unknown");
+        const uint8_t pres = ctx->caps->unit_presence[u];
+        fprintf(f, "| %s | %s | %s | %s |\n", pu.name, addr,
+                pres == kPresFitted ? "yes" : pres == kPresAbsent ? "no" : "unknown",
+                kEvidenceWord[ctx->caps->unit_evidence[u] < kEvCount ? ctx->caps->unit_evidence[u] : 0]);
+      }
+      fprintf(f, "\n");
+    }
+  }
+  fprintf(f, "## Systems\n\n| System | Status | Key values live | Fitted (evidence) |\n| --- | --- | --- | --- |\n");
+  for (int k = 0; k < kSysCount; ++k) {
+    const SystemHealth& sh = h.sys[k];
+    fprintf(f, "| %s | %s | %d of %d | %s (%s) |\n", kSystemWord[k], kStatusWord[sh.status < kStCount ? sh.status : 3],
+            sh.key_live, sh.key_total,
+            sh.presence == kPresFitted ? "yes" : sh.presence == kPresAbsent ? "no" : "unknown",
+            kEvidenceWord[sh.evidence < kEvCount ? sh.evidence : 0]);
+  }
+  if (ctx && ctx->charge && ctx->charge->state) {
+    static const char* const kCharge[] = {"unknown", "charging", "holding (energy management)", "discharging", "resting"};
+    fprintf(f, "\nBattery: %s, %s.\n", kCharge[ctx->charge->state < 5 ? ctx->charge->state : 0],
+            ctx->charge->measured ? "from the battery sensor's current" : "estimated from the voltage");
+  }
   fprintf(f, "\n## Values\n\n| Value | Reading | Source | Quality | Session min / mean / max |\n| --- | --- | --- | --- | --- |\n");
   for (int i = 0; i < kSignalCount; ++i) {
     const Reading& r = s.r[i];
@@ -272,6 +434,31 @@ bool Journal::write_report(const Snapshot& s, const HealthReport& h, const Dtc* 
       fprintf(f, "| %02X %s | %s | %s | %02X |\n", dtcs[i].ecu, unit ? unit : "", code,
               dtcs[i].kind == kDtcObdStored ? "OBD stored" : dtcs[i].kind == kDtcObdPending ? "OBD pending" : "unit",
               dtcs[i].status);
+    }
+  }
+  if (ctx && ctx->regen_count > 0) {
+    fprintf(f, "\n## Particulate filter regenerations\n\n| Start (UTC) | Duration | Distance | Max. temperature | "
+               "Counter before | Evidence | Outcome |\n| --- | --- | --- | --- | --- | --- | --- |\n");
+    for (int i = 0; i < ctx->regen_count; ++i) {
+      const RegenEvent& e = ctx->regens[i];
+      char w[32];
+      format_wall(e.wall_start, w, sizeof(w));
+      fprintf(f, "| %s | %u min | %.1f km | %.0f °C | %.0f km | %s | %s |\n", w, static_cast<unsigned>(e.duration_s / 60u),
+              static_cast<double>(e.distance_km), static_cast<double>(e.max_temp), static_cast<double>(e.since_before_km),
+              kRegenEvidenceWord[e.evidence < 3 ? e.evidence : 0], kRegenOutcomeWord[e.outcome < 4 ? e.outcome : 0]);
+    }
+  }
+  if (ctx && ctx->session_count > 0) {
+    fprintf(f, "\n## Sessions\n\n| # | Start (UTC) | Minutes | Distance | Max. coolant | Max. oil | Min. voltage | Hot filter |\n"
+               "| --- | --- | --- | --- | --- | --- | --- | --- |\n");
+    for (int i = 0; i < ctx->session_count; ++i) {
+      const SessionSummary& m = ctx->sessions[i];
+      char w[32];
+      format_wall(m.wall_start, w, sizeof(w));
+      fprintf(f, "| %d | %s | %lld | %.0f km | %.0f | %.0f | %.2f | %s |\n", m.session, w,
+              static_cast<long long>((m.wall_end - m.wall_start) / 60), static_cast<double>(m.odo_end >= 0 && m.odo_start >= 0 ? m.odo_end - m.odo_start : 0),
+              static_cast<double>(m.max_coolant), static_cast<double>(m.max_oil),
+              static_cast<double>(m.min_voltage < 999 ? m.min_voltage : 0), m.regen_hot ? "yes" : "no");
     }
   }
   if (trip.active) {

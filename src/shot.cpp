@@ -10,7 +10,10 @@
 #include <string.h>
 
 #include "core/demo.hpp"
+#include "core/analysis.hpp"
 #include "core/health.hpp"
+#include "core/profile.hpp"
+#include "core/regen.hpp"
 #include "core/journal.hpp"
 #include "core/store.hpp"
 #include "core/trip.hpp"
@@ -38,24 +41,39 @@ struct Scene {
   bool faults_read;
   int focus_moves;  // knob turns in the view's selection (0: browse)
   int advanced;
+  int profile;      // ProfileId
+  int explain;      // fault memory: open entry n's explanation (0: none)
 };
 
+/* Simulated data throughout; "standard" scenes are what the classic NBT can
+ * be expected to give the F11 without definition files (no SCR or battery
+ * sensor values), with the owner's F11 profile. */
+const int G = kProfileGeneric, F = kProfileF11N57Scr;
 const Scene kScenes[] = {
-    {"overview", kDemoParked, 900000, kViewOverview, false, 0, 0},
-    {"essential-motorway", kDemoFull, kDemoMotorwayMs, kViewEssential, false, 0, 0},
-    {"advanced-engine", kDemoFull, kDemoMotorwayMs, kViewAdvanced, false, 0, kAdvEngine},
-    {"advanced-diesel-regen", kDemoFull, kDemoRegenMs, kViewAdvanced, false, 0, kAdvDiesel},
-    {"systems", kDemoParked, 900000, kViewSystems, false, 2, 0},
-    {"trends", kDemoParked, 900000, kViewTrends, false, 0, 0},
-    {"expert", kDemoParked, 900000, kViewExpert, false, 3, 0},
-    {"trip-service", kDemoParked, 900000, kViewTrip, false, 0, 0},
-    {"faults", kDemoWarning, 25000, kViewFaults, true, 0, 0},
-    {"report-qr", kDemoParked, 900000, kViewReport, false, 0, 0},
-    {"sources", kDemoParked, 900000, kViewSources, false, 0, 0},
-    {"overview-warning", kDemoWarning, 25000, kViewOverview, true, 0, 0},
-    {"overview-nodata", kDemoNoData, 20000, kViewOverview, false, 0, 0},
-    {"essential-stale", kDemoStale, 60000, kViewEssential, false, 0, 0},
-    {"locked-while-moving", kDemoFull, kDemoMotorwayMs, kViewExpert, false, 0, 0},
+    {"overview", kDemoParked, 900000, kViewOverview, false, 0, 0, F, 0},
+    {"overview-standard", kDemoStandard, kDemoLoopMs + 20000, kViewOverview, false, 0, 0, F, 0},
+    {"overview-warning", kDemoWarning, 25000, kViewOverview, true, 0, 0, F, 0},
+    {"overview-nodata", kDemoNoData, 20000, kViewOverview, false, 0, 0, G, 0},
+    {"essential-motorway", kDemoFull, kDemoMotorwayMs, kViewEssential, false, 0, 0, F, 0},
+    {"essential-regen", kDemoFull, kDemoRegenMs, kViewEssential, false, 0, 0, F, 0},
+    {"essential-stale", kDemoStale, 60000, kViewEssential, false, 0, 0, F, 0},
+    {"advanced-engine", kDemoFull, kDemoMotorwayMs, kViewAdvanced, false, 0, kAdvEngine, F, 0},
+    {"advanced-diesel-regen", kDemoFull, kDemoRegenMs, kViewAdvanced, false, 0, kAdvDiesel, F, 0},
+    {"advanced-electrical", kDemoFull, kDemoMotorwayMs, kViewAdvanced, false, 0, kAdvElectrical, F, 0},
+    {"battery", kDemoParked, 900000, kViewBattery, false, 0, 0, F, 0},
+    {"battery-standard", kDemoStandard, kDemoLoopMs + 20000, kViewBattery, false, 0, 0, F, 0},
+    {"diesel", kDemoParked, 900000, kViewDiesel, false, 0, 0, F, 0},
+    {"diesel-standard", kDemoStandard, kDemoLoopMs + 20000, kViewDiesel, false, 0, 0, F, 0},
+    {"systems", kDemoParked, 900000, kViewSystems, false, 4, 0, F, 0},
+    {"systems-standard", kDemoStandard, kDemoLoopMs + 20000, kViewSystems, false, 8, 0, F, 0},
+    {"trends", kDemoParked, 900000, kViewTrends, false, 0, 0, F, 0},
+    {"expert", kDemoParked, 900000, kViewExpert, false, 3, 0, F, 0},
+    {"trip-history", kDemoParked, 900000, kViewTrip, false, 0, 0, F, 0},
+    {"faults", kDemoWarning, 25000, kViewFaults, true, 0, 0, F, 0},
+    {"faults-explain", kDemoWarning, 25000, kViewFaults, true, 0, 0, F, 2},
+    {"report-qr", kDemoParked, 900000, kViewReport, false, 0, 0, F, 0},
+    {"sources", kDemoParked, 900000, kViewSources, false, 0, 0, F, 0},
+    {"locked-while-moving", kDemoFull, kDemoMotorwayMs, kViewExpert, false, 0, 0, F, 0},
 };
 
 bool write_ppm(const nbt::ui::Frame& f, const char* path) {
@@ -114,23 +132,64 @@ int main(int argc, char** argv) {
     HealthReport health;
     Snapshot* snap = new Snapshot;
     TripMeter trip;
+    RegenTracker regen;
+    Discovery disc;
+    discovery_init(&disc);
+    Capabilities caps;
+    uint8_t defined[kSignalCount];
+    memset(defined, demo_has_definitions(sc.scenario) ? 1 : 0, sizeof(defined));
     const uint64_t base = 1000;
     for (uint64_t t = 0; t <= sc.t_ms; t += 500) {
       demo_step(store, t, base + t, sc.scenario);
       store->tick(base + t);
       if (t % 1000 == 0) {
         store->snapshot(base + t, snap);
-        HealthInput in = {snap, -1};
+        capabilities_make(sc.profile, disc, *snap, &caps);
+        HealthInput in = {snap, -1, &caps, defined};
         health_evaluate(in, &memory, &health);
         trip.update(*snap, 1798113600 + static_cast<int64_t>(t / 1000), NULL);
+        regen.update(*snap, 1798113600 + static_cast<int64_t>(t / 1000), NULL);
+        if (fresh(snap->r[kDpfInTemp])) store->set(kDpfRegen, regen.active() ? 1.0f : 0.0f, kSrcDerived, base + t, true);
       }
     }
     const uint64_t now = base + sc.t_ms;
     store->snapshot(now, snap);
     Dtc dtcs[16];
     const int dtc_count = sc.faults_read ? demo_faults(sc.scenario, dtcs, 16) : 0;
-    HealthInput in = {snap, sc.faults_read ? dtc_count : -1};
+    capabilities_make(sc.profile, disc, *snap, &caps);
+    HealthInput in = {snap, sc.faults_read ? dtc_count : -1, &caps, defined};
     health_evaluate(in, &memory, &health);
+    /* Sample history (simulated): three regenerations and two sessions. */
+    RegenEvent regens[3];
+    memset(regens, 0, sizeof(regens));
+    const int64_t day = 86400;
+    const int64_t t0 = 1798113600;
+    const float rd[3][4] = {{560, 11.2f, 642, 468}, {720, 13.9f, 655, 512}, {240, 3.1f, 590, 455}};
+    for (int i = 0; i < 3; ++i) {
+      regens[i].wall_start = t0 - (i * 5 + 1) * day;
+      regens[i].duration_s = static_cast<uint32_t>(rd[i][0]);
+      regens[i].distance_km = rd[i][1];
+      regens[i].max_temp = rd[i][2];
+      regens[i].since_before_km = rd[i][3];
+      regens[i].evidence = i == 2 ? kRegenEvTemperature : kRegenEvCounter;
+      regens[i].outcome = i == 2 ? kRegenInterrupted : kRegenConfirmed;
+    }
+    SessionSummary sessions[2];
+    session_summary_init(&sessions[0], 41);
+    sessions[0].wall_start = t0 - day;
+    sessions[0].wall_end = t0 - day + 2460;
+    sessions[0].rows = 492;
+    sessions[0].max_coolant = 91;
+    sessions[0].max_oil = 104;
+    sessions[0].min_voltage = 13.78f;
+    session_summary_init(&sessions[1], 40);
+    sessions[1].wall_start = t0 - 2 * day;
+    sessions[1].wall_end = t0 - 2 * day + 5340;
+    sessions[1].rows = 1068;
+    sessions[1].max_coolant = 94;
+    sessions[1].max_oil = 109;
+    sessions[1].min_voltage = 12.61f;
+    sessions[1].regen_hot = true;
     TripRow trips[3] = {{1798027200, 2460, 31.4f, false, 2.3f, 91, 104, 13.8f, false},
                         {1797940800, 5340, 92.7f, false, 5.6f, 94, 109, 13.7f, true},
                         {1797933600, 720, 4.1f, true, -1, 64, 41, 13.9f, false}};
@@ -156,9 +215,16 @@ int main(int argc, char** argv) {
     st.service.oil_done_wall = 1755000000;
     st.oil_interval_km = 15000;
     st.report_text = report;
-    st.version = "0.1.0";
+    st.version = "0.2.0";
     st.platform = "desktop";
     st.history_on = true;
+    st.caps = &caps;
+    st.charge = charge_view(*snap, health.engine_known, health.engine_running);
+    st.regen = &regen;
+    st.regens = regens;
+    st.regen_count = sc.scenario == kDemoStandard ? 0 : 3;
+    st.sessions = sessions;
+    st.session_count = 2;
     screens->set_advanced(sc.advanced);
     screens->update(st);  // takes the drive state first
     screens->set_view(sc.view);
@@ -169,6 +235,14 @@ int main(int argc, char** argv) {
       for (int i = 0; i < sc.focus_moves; ++i) screens->on_nav(e, st);
     }
     screens->update(st);
+    if (sc.explain) {
+      nbt::ui::Action a;
+      memset(&a, 0, sizeof(a));
+      a.kind = nbt::ui::Action::kChoose;
+      a.index = static_cast<size_t>(sc.explain);
+      screens->on_action(a, st);
+      screens->update(st);
+    }
     if (screens->is_page_view()) {
       renderer->invalidate();
       renderer->render(screens->page(), frame, NULL);

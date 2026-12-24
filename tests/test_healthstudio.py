@@ -164,13 +164,14 @@ class UserLaunchTest(unittest.TestCase):
         self.assertLessEqual(len(rebuilds), 1, rebuilds)
 
     def test_every_view_with_the_knob(self):
-        """Parked (demo-parked): the knob turns through all ten views and a
-        push opens each view's selection; nothing crashes."""
-        app = self.start(source="demo-parked")
+        """Parked (demo-parked): the knob turns through all twelve views and a
+        push opens each view's selection (on Advanced: the next set); nothing
+        crashes. With the F11 profile, so the capability paths run too."""
+        app = self.start(source="demo-parked", profile="f11-n57-scr")
         time.sleep(3.0)  # parked for 2 s: every view unlocked
         self.send()
         rotation = 0
-        for _ in range(12):
+        for _ in range(14):
             rotation += 1
             self.send(rotation=rotation)
             time.sleep(0.15)
@@ -194,7 +195,7 @@ class UserLaunchTest(unittest.TestCase):
         self.assertEqual(app.stop(), 0, app.seen[-20:])
 
     def test_no_data_and_stale_scenarios(self):
-        for source in ("demo-nodata", "demo-stale", "demo-warning", "demo-cardata"):
+        for source in ("demo-nodata", "demo-stale", "demo-warning", "demo-cardata", "demo-std"):
             with self.subTest(source=source):
                 app = self.start(source=source)
                 time.sleep(0.8)
@@ -219,6 +220,22 @@ class UserLaunchTest(unittest.TestCase):
         self.assertTrue(lines[1].startswith("utc,rpm,"), lines[:2])
         self.assertGreaterEqual(len(lines), 3)
         self.assertNotIn("vin", lines[1].lower())
+        # 0.2.0: the session's summary is written when it ends.
+        summary = (self.tmp / "history" / "sessions.csv").read_text().splitlines()
+        self.assertTrue(summary[0].startswith("session,utc_start,"), summary[:1])
+        self.assertEqual(len(summary), 2, summary)
+
+    def test_a_recorded_session_replays_on_the_desktop(self):
+        """NBT_HS_REPLAY: a history file as the data source, matched by key
+        (an unknown column is skipped), marked as a replay."""
+        rec = self.tmp / "recorded.csv"
+        rec.write_text("# Health Studio history\nutc,speed,rpm,coolant,module_voltage,no_such_value\n"
+                       + "".join(f"{1798113600 + 5 * i},0,{800 + i},{80 + i % 5},14.1,1\n" for i in range(30)))
+        app = self.start(extra_env={"NBT_HS_REPLAY": str(rec)}, source="demo")
+        self.assertTrue(any(re.search(r"replay: .*recorded.csv, 30 rows, 4 values", l) for l in app.seen), app.seen[-20:])
+        time.sleep(1.0)
+        self.assertIsNone(app.proc.poll(), app.seen[-20:])
+        self.assertEqual(app.stop(), 0, app.seen[-20:])
 
     def test_a_long_back_hold_quits(self):
         app = self.start(source="demo")

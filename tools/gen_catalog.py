@@ -12,10 +12,11 @@ START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
 UNIT = {"kQNone": "", "kQState": "state", "kQRpm": "1/min", "kQPercent": "%", "kQTemp": "°C", "kQPressure": "kPa",
         "kQPressureHi": "kPa (shown bar)", "kQSpeed": "km/h", "kQDistance": "km", "kQVolume": "L", "kQFuelRate": "L/h",
         "kQConsumption": "L/100 km", "kQTorque": "Nm", "kQVoltage": "V", "kQCurrent": "A", "kQMassFlow": "g/s",
-        "kQMass": "g", "kQTime": "s", "kQCount": "count"}
+        "kQMass": "g", "kQTime": "s", "kQCount": "count", "kQPpm": "ppm"}
 SYS = {"kSysEngine": "Engine", "kSysCooling": "Cooling", "kSysLubrication": "Lubrication", "kSysAirBoost": "Air & boost",
        "kSysFuel": "Fuel", "kSysElectrical": "Electrical", "kSysExhaust": "Exhaust & DPF", "kSysDrivetrain": "Drivetrain",
-       "kSysChassis": "Chassis", "kSysClimate": "Climate", "kSysVehicle": "Vehicle"}
+       "kSysChassis": "Chassis", "kSysClimate": "Climate", "kSysVehicle": "Vehicle",
+       "kSysScr": "SCR / AdBlue"}
 
 
 def main():
@@ -54,6 +55,8 @@ def main():
             src.append("calculated: MAP − baro")
         if name == "kTorque":
             src.append("calculated: PID 62 × PID 63")
+        if name == "kDpfRegen":
+            src.append("calculated (estimated): filter inlet or exhaust ≥ 500 °C for 60 s, engine running; definition file")
         if not src:
             src.append("definition file only")
         warn = " / ".join(x for x in (("< " + lim(wlo)) if lim(wlo) else "", ("> " + lim(whi)) if lim(whi) else "") if x)
