@@ -7,6 +7,7 @@
  *   history/sessions.csv      one summary row per finished session
  *   trips.csv                 one row per finished trip
  *   regen.csv                 one row per particulate filter regeneration seen
+ *                             the last kSummaryRows valid rows of each CSV
  *   service.txt               the odometer at the last oil service marked
  *   report.md                 the last report the owner asked for
  * Files are small and written in whole lines; a full disk only stops the
@@ -30,6 +31,7 @@
 namespace hs {
 
 static const int kSessions = 20;
+static const int kSummaryRows = 256;
 static const long kSessionBytes = 1024L * 1024L;
 static const uint32_t kLogEveryMs = 5000;
 

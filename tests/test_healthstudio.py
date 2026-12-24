@@ -307,6 +307,34 @@ class UserLaunchTest(unittest.TestCase):
         self.assertTrue(summary[0].startswith("session,utc_start,"), summary[:1])
         self.assertEqual(len(summary), 2, summary)
 
+    def test_retains_bounded_legacy_csvs_at_launch(self):
+        """Migration is exercised by the actual launched desktop application."""
+        history = self.tmp / "history"
+        history.mkdir()
+        fixtures = (
+            (self.tmp / "trips.csv",
+             "utc_start,duration_s,distance_km,estimated,fuel_l,max_coolant,max_oil,min_voltage,regen",
+             lambda i: f"0,60,{i}.0,0,-1.00,-999,-999,0.00,0", 2),
+            (self.tmp / "regen.csv",
+             "utc_start,duration_s,distance_km,max_temp,since_before_km,evidence,outcome",
+             lambda i: f"0,60,{i}.0,-999,-1,0,3", 2),
+            (history / "sessions.csv",
+             "session,utc_start,utc_end,rows,odo_start,odo_end,max_coolant,max_oil,max_egt,max_speed,max_dpf_in,min_voltage,min_soc,regen_hot",
+             lambda i: f"{i},0,0,1,-1,-1,-999,-999,-999,-999,-999,999.00,999,0", 0),
+        )
+        for path, header, row, _ in fixtures:
+            path.write_text(header + "\n" + "".join(row(i) + "\n" for i in range(1, 1201))
+                            + "Z" * 8193 + row(9999) + "\n" + row(9999))
+        # No live samples means no new session can be created by this fixture.
+        app = self.start(source="demo-nodata")
+        self.assertEqual(app.stop(), 0, app.seen[-20:])
+        for path, header, _, index in fixtures:
+            lines = path.read_text().splitlines()
+            self.assertEqual(lines[0], header)
+            self.assertEqual(len(lines), 257)
+            self.assertEqual([int(float(line.split(",")[index])) for line in lines[1:]], list(range(945, 1201)))
+            self.assertFalse(Path(str(path) + ".new").exists())
+
     def test_a_recorded_session_replays_on_the_desktop(self):
         """NBT_HS_REPLAY: a history file as the data source, matched by key
         (an unknown column is skipped), marked as a replay."""

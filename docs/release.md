@@ -10,7 +10,7 @@
 6. No private data: `git grep -nI -E "VIN|BEGIN (RSA |)PRIVATE KEY"` shows nothing unexpected.
 
 ## Versioning
-SemVer. `APP_VERSION` (Makefile) and `APP_SEQ` (`tools/dev.sh`, strictly increasing: 0.1.0 = 1, 0.2.0 = 2, 0.3.0 = 3, 0.4.0 = 4). While nothing has run in a car, every release is a GitHub **pre-release**.
+SemVer. `APP_VERSION` (Makefile) and `APP_SEQ` (`tools/dev.sh`, strictly increasing: 0.1.0 = 1, 0.2.0 = 2, 0.3.0 = 3, 0.4.0 = 4, planned 0.4.1 = 5). While nothing has run in a car, every release is a GitHub **pre-release**.
 
 ## Signing
 - Development: your own RSA-3072 key, outside the repository (e.g. `~/.nbt/healthstudio-dev-key.pem`, mode 600). Its public half is `release/developer-public.pem`; owners add it once in NBT Manager (Developer keys).

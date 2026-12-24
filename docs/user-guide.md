@@ -16,6 +16,8 @@ filled green = *Checked OK* (its key values are live and within guidance); hollo
 
 **Fault explanations.** In Fault memory, push on a code: the meaning (generic SAE text for a few common codes; BMW unit codes are not decoded), what the status means, the system concerned, and where to check. Confirm with a workshop tool before replacing anything.
 
+**History storage (next version, unreleased).** The application keeps the newest 256 complete trip summaries, regeneration events and finished-session summaries in each local CSV. Older records age out in append order; raw sessions retain their existing separate limits. Upgrade compacts normal older summary files; a severely damaged file is preserved if it cannot be safely compacted. No cloud or new car requests.
+
 **Maintenance reminders.** After an oil change, parked: Trip & history › Mark oil service done › Mark. The interval is a setting (10 000–30 000 km); it uses the odometer from iDrive. After a brake-fluid change: Trip & history › Mark brake fluid changed › Mark; Health Studio shows the month and when generic two-year guidance says it is due (it needs the head unit's clock). Both are your own marks: the car's own service display (Condition Based Service) decides, and Health Studio cannot read it.
 
 **Fault memory.** Parked: Fault memory › Read fault memory now. Health Studio reads, never clears. On the phone page each code has a web search.
@@ -35,6 +37,8 @@ filled green = *Checked OK* (its key values are live and within guidance); hollo
 **电池与充电、柴油后处理**（驻车）。充电状态会注明是“实测电流”（来自定义文件的蓄电池传感器电流）还是“由电压估算”。宝马能量管理会在行驶中有意让电压保持在约 12.5–13 V（“保持”）。再生记录会注明依据：“DDE 计数”（发动机控制单元计数器归零：已完成）、“DDE 标志”或“温度推算”（由颗粒过滤器温度估算）。
 
 **故障解释。**在故障存储中对某个故障码按下：显示含义（少数常见代码为 SAE 通用含义；宝马控制单元代码不解码）、状态含义、涉及系统和建议核对方向。更换任何零件前请先用诊断仪确认。
+
+**历史存储（下一版本，尚未发布）。** 本地 CSV 分别保留最新 256 条完整行程摘要、再生事件及已结束会话摘要。旧记录按写入顺序淘汰，原始会话文件继续使用现有独立上限。升级会自动整理正常的旧摘要文件；若严重损坏而无法安全整理，则保留原文件。不增加云端服务或车辆请求。
 
 **保养提醒。**换完机油后，在驻车状态下：行程与历史 › 标记已完成机油保养 › 标记。保养间隔在设置中选择（10000–30000 公里），使用 iDrive 的总里程。更换制动液后：行程与历史 › 标记制动液已更换 › 标记；Health Studio 显示更换月份，以及按通用 2 年周期的到期时间（需要车机时钟已设置）。两者都是车主自己的标记：以车辆自身的保养显示（CBS）为准，Health Studio 无法读取它。
 

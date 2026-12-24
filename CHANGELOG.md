@@ -5,6 +5,9 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Fixed
+- Bound local trip, regeneration and finished-session summary CSVs to the latest 256 valid, complete rows each. Upgrade compacts legacy files in place with atomic replacement, preserves chronological append order even without a valid clock, and reads only recent rows for the UI. A severely damaged file beyond the 1 MiB scan budget is preserved rather than silently discarded.
+
 ## [0.4.0] - 2026-12-24
 
 ### Added

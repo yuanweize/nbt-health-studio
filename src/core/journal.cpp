@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "core/journal.hpp"
 
+#include <errno.h>
+#include <fcntl.h>
+#include <limits.h>
 #include <math.h>
 #include <stdarg.h>
 #include <stdlib.h>
@@ -37,6 +40,265 @@ void add(char* buf, size_t cap, size_t* len, const char* fmt, ...) {
   const int n = vsnprintf(buf + *len, cap - *len, fmt, ap);
   va_end(ap);
   if (n > 0) *len += static_cast<size_t>(n) < cap - *len ? static_cast<size_t>(n) : cap - *len - 1;
+}
+
+
+/* Summary CSVs are append-order logs: keep only the latest valid records.
+ * Reverse reading avoids scanning old records on every UI refresh. Even for
+ * a damaged legacy file the I/O and memory per call have hard bounds. */
+const size_t kCsvLine = 320;
+const size_t kCsvReadLimit = 1024u * 1024u;
+const char kTripHeader[] = "utc_start,duration_s,distance_km,estimated,fuel_l,max_coolant,max_oil,min_voltage,regen";
+const char kRegenHeader[] = "utc_start,duration_s,distance_km,max_temp,since_before_km,evidence,outcome";
+const char kSessionHeader[] = "session,utc_start,utc_end,rows,odo_start,odo_end,max_coolant,max_oil,max_egt,max_speed,"
+                              "max_dpf_in,min_voltage,min_soc,regen_hot";
+
+/* A record is complete only if the writer's terminating LF is present.
+ * Parse each numeric field with range/overflow checks (rather than scanf on
+ * arbitrary legacy input). The negative sentinel values remain valid. */
+class CsvFields {
+ public:
+  explicit CsvFields(const char* line) : p_(line) {}
+  bool integer(int64_t* out) {
+    if (!p_ || !*p_ || (*p_ != '-' && (*p_ < '0' || *p_ > '9'))) return false;
+    char* end = NULL;
+    errno = 0;
+    const long long n = strtoll(p_, &end, 10);
+    if (errno || !take(end)) return false;
+    *out = static_cast<int64_t>(n);
+    return true;
+  }
+  bool number(int* out, int lo, int hi) {
+    int64_t n;
+    if (!integer(&n) || n < lo || n > hi) return false;
+    *out = static_cast<int>(n);
+    return true;
+  }
+  bool u32(uint32_t* out) {
+    int64_t n;
+    if (!integer(&n) || n < 0 || static_cast<uint64_t>(n) > 0xffffffffu) return false;
+    *out = static_cast<uint32_t>(n);
+    return true;
+  }
+  bool floating(float* out) {
+    if (!p_ || !*p_ || (*p_ != '-' && *p_ != '.' && (*p_ < '0' || *p_ > '9'))) return false;
+    char* end = NULL;
+    errno = 0;
+    const float value = strtof(p_, &end);
+    if (errno || !isfinite(value) || !take(end)) return false;
+    *out = value;
+    return true;
+  }
+  bool done() const { return p_ == NULL; }
+ private:
+  bool take(char* end) {
+    if (end == p_ || (*end && *end != ',')) return false;
+    p_ = *end == ',' ? end + 1 : NULL;
+    return true;
+  }
+  const char* p_;
+};
+
+bool parse_csv(const char* line, TripRow* r) {
+  CsvFields f(line);
+  int estimated, regen;
+  if (!f.integer(&r->wall_start) || !f.u32(&r->duration_s) || !f.floating(&r->distance_km) ||
+      !f.number(&estimated, 0, 1) || !f.floating(&r->fuel_l) || !f.floating(&r->max_coolant) ||
+      !f.floating(&r->max_oil) || !f.floating(&r->min_voltage) || !f.number(&regen, 0, 1) || !f.done())
+    return false;
+  r->estimated = estimated != 0;
+  r->regen = regen != 0;
+  return true;
+}
+
+bool parse_csv(const char* line, RegenEvent* e) {
+  CsvFields f(line);
+  int evidence, outcome;
+  if (!f.integer(&e->wall_start) || !f.u32(&e->duration_s) || !f.floating(&e->distance_km) ||
+      !f.floating(&e->max_temp) || !f.floating(&e->since_before_km) ||
+      !f.number(&evidence, kRegenEvTemperature, kRegenEvEcu) ||
+      !f.number(&outcome, kRegenOngoing, kRegenInterrupted) || !f.done())
+    return false;
+  e->evidence = static_cast<uint8_t>(evidence);
+  e->outcome = static_cast<uint8_t>(outcome);
+  return true;
+}
+
+bool parse_csv(const char* line, SessionSummary* m) {
+  CsvFields f(line);
+  int hot;
+  session_summary_init(m, 0);
+  if (!f.number(&m->session, 1, INT_MAX) || !f.integer(&m->wall_start) || !f.integer(&m->wall_end) ||
+      !f.u32(&m->rows) || !m->rows || !f.floating(&m->odo_start) || !f.floating(&m->odo_end) ||
+      !f.floating(&m->max_coolant) || !f.floating(&m->max_oil) || !f.floating(&m->max_egt) ||
+      !f.floating(&m->max_speed) || !f.floating(&m->max_dpf_in) || !f.floating(&m->min_voltage) ||
+      !f.floating(&m->min_soc) || !f.number(&hot, 0, 1) || !f.done())
+    return false;
+  m->regen_hot = hot != 0;
+  return true;
+}
+
+struct CsvPosition {
+  long start;
+  size_t len;
+};
+
+class CsvTail {
+ public:
+  explicit CsvTail(FILE* f) : f_(f), pos_(0), block_start_(0), loaded_(0), scanned_(0), bad_(false), dirty_(false) {
+    if (fseek(f_, 0, SEEK_END) != 0 || (pos_ = ftell(f_)) < 0) {
+      bad_ = true;
+      return;
+    }
+    if (pos_ && byte() != '\n') {
+      // Ignore a final partial write, never interpret its suffix as a row.
+      dirty_ = true;
+      int ch;
+      do { ch = byte(); } while (ch >= 0 && ch != '\n');
+    }
+  }
+  bool next(char* line, CsvPosition* at) {
+    if (bad_ || !pos_) return false;
+    size_t n = 0;
+    bool invalid = false;
+    int ch;
+    while ((ch = byte()) >= 0 && ch != '\n') {
+      if (ch == 0 || n >= kCsvLine - 1) invalid = true;
+      else line[n++] = static_cast<char>(ch);
+    }
+    if (bad_ || (ch < 0 && pos_)) return false;  // read/budget cut mid-line
+    if (invalid) {
+      dirty_ = true;
+      n = 0;
+    }
+    for (size_t i = 0; i < n / 2; ++i) {
+      const char c = line[i]; line[i] = line[n - 1 - i]; line[n - 1 - i] = c;
+    }
+    if (n && line[n - 1] == '\r') --n;
+    line[n] = 0;
+    at->start = pos_ + (ch == '\n' ? 1 : 0);
+    at->len = n;
+    return true;
+  }
+  bool complete() const { return !bad_ && pos_ == 0; }
+  bool error() const { return bad_; }
+  bool dirty() const { return dirty_; }
+ private:
+  int byte() {
+    if (bad_ || pos_ <= 0 || scanned_ >= kCsvReadLimit) return -1;
+    const long at = pos_ - 1;
+    if (!loaded_ || at < block_start_ || at - block_start_ >= static_cast<long>(loaded_)) {
+      const size_t len = pos_ < static_cast<long>(sizeof(block_)) ? static_cast<size_t>(pos_) : sizeof(block_);
+      block_start_ = pos_ - static_cast<long>(len);
+      if (fseek(f_, block_start_, SEEK_SET) != 0 || fread(block_, 1, len, f_) != len) {
+        bad_ = true;
+        return -1;
+      }
+      loaded_ = len;
+    }
+    --pos_;
+    ++scanned_;
+    return block_[at - block_start_];
+  }
+  FILE* f_;
+  long pos_, block_start_;
+  size_t loaded_, scanned_;
+  bool bad_, dirty_;
+  unsigned char block_[4096];
+};
+
+template <typename Row>
+int recent_csv(const char* path, Row* out, int cap) {
+  if (cap <= 0) return 0;
+  FILE* f = fopen(path, "rb");
+  if (!f) return 0;
+  CsvTail tail(f);
+  char line[kCsvLine];
+  CsvPosition pos;
+  int n = 0;
+  while (n < cap && tail.next(line, &pos))
+    if (parse_csv(line, &out[n])) ++n;
+  fclose(f);
+  return n;
+}
+
+/* Compact old files on open, before any UI refresh. Each new append is
+ * an atomic replacement with the same header and chronological ordering.
+ * A failed I/O or a severely corrupt file beyond the scan budget leaves
+ * the original untouched, rather than silently discarding unknown records.
+ * Newest valid rows are found by file order, not by an unreliable clock. */
+template <typename Row>
+bool retain_csv(const char* path, const char* header, const char* append = NULL) {
+  Row parsed;
+  if (append && !parse_csv(append, &parsed)) return false;
+  FILE* in = fopen(path, "rb");
+  if (!in && errno != ENOENT) return false;
+  if (!in && !append) return true;
+  CsvPosition positions[kSummaryRows + 1];
+  int n = 0;
+  bool rewrite = append != NULL;
+  if (in) {
+    CsvTail tail(in);
+    char line[kCsvLine];
+    CsvPosition at;
+    bool found_header = false;
+    while (n <= kSummaryRows && tail.next(line, &at)) {
+      if (parse_csv(line, &parsed)) positions[n++] = at;
+      else if (!at.start && !strcmp(line, header)) found_header = true;
+      else rewrite = true;
+    }
+    // With sufficient valid rows we do not need to examine older bytes.
+    // Otherwise an unfinished scan cannot safely prune the legacy file.
+    if (tail.error() || (n <= kSummaryRows && !tail.complete())) {
+      fclose(in);
+      return false;
+    }
+    rewrite = rewrite || n > kSummaryRows || tail.dirty() || !found_header;
+    if (!rewrite) {
+      fclose(in);
+      return true;
+    }
+  }
+  char tmp[256];
+  const int len = snprintf(tmp, sizeof(tmp), "%s.new", path);
+  if (len < 0 || static_cast<size_t>(len) >= sizeof(tmp)) {
+    if (in) fclose(in);
+    return false;
+  }
+  // There is one Journal writer in the application. Reuse a single
+  // temporary name so repeated power loss cannot leave unlimited copies.
+  if (unlink(tmp) != 0 && errno != ENOENT) {
+    if (in) fclose(in);
+    return false;
+  }
+  const int fd = ::open(tmp, O_WRONLY | O_CREAT | O_EXCL, 0600);
+  if (fd < 0) {
+    if (in) fclose(in);
+    return false;
+  }
+  FILE* out = fdopen(fd, "wb");
+  if (!out) {
+    close(fd);
+    if (in) fclose(in);
+    unlink(tmp);
+    return false;
+  }
+  bool ok = fprintf(out, "%s\n", header) >= 0;
+  const int keep = kSummaryRows - (append ? 1 : 0);
+  if (n > keep) n = keep;
+  for (int i = n - 1; ok && i >= 0; --i) {
+    char line[kCsvLine];
+    const CsvPosition& pos = positions[i];
+    ok = fseek(in, pos.start, SEEK_SET) == 0 && fread(line, 1, pos.len, in) == pos.len &&
+         fwrite(line, 1, pos.len, out) == pos.len && fputc('\n', out) != EOF;
+  }
+  if (append && ok) ok = fprintf(out, "%s\n", append) >= 0;
+  if (in && fclose(in) != 0) ok = false;
+  if (fflush(out) != 0 || fsync(fd) != 0) ok = false;
+  if (fclose(out) != 0) ok = false;
+  if (ok && rename(tmp, path) == 0) return true;
+  unlink(tmp);
+  return false;
 }
 
 }  // namespace
@@ -77,6 +339,12 @@ void Journal::open(const char* dir, bool history) {
   char p[256];
   path(p, sizeof(p), "history");
   mkdir(p, 0700);
+  path(p, sizeof(p), "trips.csv");
+  retain_csv<TripRow>(p, kTripHeader);
+  path(p, sizeof(p), "regen.csv");
+  retain_csv<RegenEvent>(p, kRegenHeader);
+  path(p, sizeof(p), "history/sessions.csv");
+  retain_csv<SessionSummary>(p, kSessionHeader);
 }
 
 void Journal::close() {
@@ -87,24 +355,16 @@ void Journal::close() {
 
 void Journal::finish_session() {
   if (!enabled() || !summary_.rows) return;
-  char p[256];
+  char p[256], line[kCsvLine];
   path(p, sizeof(p), "history/sessions.csv");
-  struct stat st;
-  const bool fresh_file = stat(p, &st) != 0;
-  FILE* f = fopen(p, "a");
-  if (f) {
-    if (fresh_file)
-      fprintf(f, "session,utc_start,utc_end,rows,odo_start,odo_end,max_coolant,max_oil,max_egt,max_speed,max_dpf_in,"
-                 "min_voltage,min_soc,regen_hot\n");
-    const SessionSummary& m = summary_;
-    fprintf(f, "%d,%lld,%lld,%u,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f,%.2f,%.0f,%d\n", m.session,
-            static_cast<long long>(m.wall_start), static_cast<long long>(m.wall_end), static_cast<unsigned>(m.rows),
-            static_cast<double>(m.odo_start), static_cast<double>(m.odo_end), static_cast<double>(m.max_coolant),
-            static_cast<double>(m.max_oil), static_cast<double>(m.max_egt), static_cast<double>(m.max_speed),
-            static_cast<double>(m.max_dpf_in), static_cast<double>(m.min_voltage), static_cast<double>(m.min_soc),
-            m.regen_hot ? 1 : 0);
-    fclose(f);
-  }
+  const SessionSummary& m = summary_;
+  const int n = snprintf(line, sizeof(line), "%d,%lld,%lld,%u,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f,%.2f,%.0f,%d",
+                         m.session, static_cast<long long>(m.wall_start), static_cast<long long>(m.wall_end),
+                         static_cast<unsigned>(m.rows), static_cast<double>(m.odo_start), static_cast<double>(m.odo_end),
+                         static_cast<double>(m.max_coolant), static_cast<double>(m.max_oil), static_cast<double>(m.max_egt),
+                         static_cast<double>(m.max_speed), static_cast<double>(m.max_dpf_in), static_cast<double>(m.min_voltage),
+                         static_cast<double>(m.min_soc), m.regen_hot ? 1 : 0);
+  if (n > 0 && static_cast<size_t>(n) < sizeof(line)) retain_csv<SessionSummary>(p, kSessionHeader, line);
   session_summary_init(&summary_, 0);
 }
 
@@ -172,132 +432,50 @@ void Journal::log(const Snapshot& s, int64_t wall_now) {
 
 void Journal::add_trip(const Trip& t) {
   if (!enabled()) return;
-  char p[256];
+  char p[256], line[kCsvLine];
   path(p, sizeof(p), "trips.csv");
-  struct stat st;
-  const bool fresh_file = stat(p, &st) != 0;
-  FILE* f = fopen(p, "a");
-  if (!f) return;
-  if (fresh_file) fprintf(f, "utc_start,duration_s,distance_km,estimated,fuel_l,max_coolant,max_oil,min_voltage,regen\n");
   const uint32_t dur = static_cast<uint32_t>((t.last_ms - t.start_ms) / 1000u);
-  fprintf(f, "%lld,%u,%.1f,%d,%.2f,%.0f,%.0f,%.2f,%d\n", static_cast<long long>(t.wall_start), static_cast<unsigned>(dur),
-          t.distance_km, t.distance_estimated ? 1 : 0, t.fuel_l, static_cast<double>(t.max_coolant),
-          static_cast<double>(t.max_oil), static_cast<double>(t.min_voltage < 999 ? t.min_voltage : 0),
-          t.regen_seen ? 1 : 0);
-  fclose(f);
+  const int n = snprintf(line, sizeof(line), "%lld,%u,%.1f,%d,%.2f,%.0f,%.0f,%.2f,%d",
+                         static_cast<long long>(t.wall_start), static_cast<unsigned>(dur), t.distance_km,
+                         t.distance_estimated ? 1 : 0, t.fuel_l, static_cast<double>(t.max_coolant),
+                         static_cast<double>(t.max_oil), static_cast<double>(t.min_voltage < 999 ? t.min_voltage : 0),
+                         t.regen_seen ? 1 : 0);
+  if (n > 0 && static_cast<size_t>(n) < sizeof(line)) retain_csv<TripRow>(p, kTripHeader, line);
 }
 
 int Journal::recent_trips(TripRow* out, int cap) const {
-  if (!enabled() || cap <= 0) return 0;
+  if (!enabled() || !out || cap <= 0) return 0;
   char p[256];
   path(p, sizeof(p), "trips.csv");
-  FILE* f = fopen(p, "r");
-  if (!f) return 0;
-  /* Keeps the last `cap` rows in a ring, then reverses. */
-  TripRow ring[16];
-  if (cap > 16) cap = 16;
-  int count = 0;
-  char line[256];
-  while (fgets(line, sizeof(line), f)) {
-    TripRow r;
-    long long w = 0;
-    unsigned dur = 0;
-    int est = 0, regen = 0;
-    if (sscanf(line, "%lld,%u,%f,%d,%f,%f,%f,%f,%d", &w, &dur, &r.distance_km, &est, &r.fuel_l,
-               &r.max_coolant, &r.max_oil, &r.min_voltage, &regen) != 9)
-      continue;
-    r.wall_start = w;
-    r.duration_s = dur;
-    r.estimated = est != 0;
-    r.regen = regen != 0;
-    ring[count % cap] = r;
-    ++count;
-  }
-  fclose(f);
-  const int n = count < cap ? count : cap;
-  for (int i = 0; i < n; ++i) out[i] = ring[(count - 1 - i) % cap];
-  return n;
+  return recent_csv(p, out, cap > 16 ? 16 : cap);
 }
 
 void Journal::add_regen(const RegenEvent& e) {
   if (!enabled()) return;
-  char p[256];
+  char p[256], line[kCsvLine];
   path(p, sizeof(p), "regen.csv");
-  struct stat st;
-  const bool fresh_file = stat(p, &st) != 0;
-  FILE* f = fopen(p, "a");
-  if (!f) return;
-  if (fresh_file) fprintf(f, "utc_start,duration_s,distance_km,max_temp,since_before_km,evidence,outcome\n");
-  fprintf(f, "%lld,%u,%.1f,%.0f,%.0f,%d,%d\n", static_cast<long long>(e.wall_start), static_cast<unsigned>(e.duration_s),
-          static_cast<double>(e.distance_km), static_cast<double>(e.max_temp), static_cast<double>(e.since_before_km),
-          e.evidence, e.outcome);
-  fclose(f);
+  const int n = snprintf(line, sizeof(line), "%lld,%u,%.1f,%.0f,%.0f,%d,%d",
+                         static_cast<long long>(e.wall_start), static_cast<unsigned>(e.duration_s),
+                         static_cast<double>(e.distance_km), static_cast<double>(e.max_temp),
+                         static_cast<double>(e.since_before_km), e.evidence, e.outcome);
+  if (n > 0 && static_cast<size_t>(n) < sizeof(line)) retain_csv<RegenEvent>(p, kRegenHeader, line);
 }
 
 int Journal::recent_regens(RegenEvent* out, int cap) const {
-  if (!enabled() || cap <= 0) return 0;
+  if (!enabled() || !out || cap <= 0) return 0;
   char p[256];
   path(p, sizeof(p), "regen.csv");
-  FILE* f = fopen(p, "r");
-  if (!f) return 0;
-  RegenEvent ring[16];
-  if (cap > 16) cap = 16;
-  int count = 0;
-  char line[256];
-  while (fgets(line, sizeof(line), f)) {
-    RegenEvent e;
-    memset(&e, 0, sizeof(e));
-    long long w = 0;
-    unsigned dur = 0;
-    int ev = 0, oc = 0;
-    if (sscanf(line, "%lld,%u,%f,%f,%f,%d,%d", &w, &dur, &e.distance_km, &e.max_temp, &e.since_before_km, &ev, &oc) != 7)
-      continue;
-    e.wall_start = w;
-    e.duration_s = dur;
-    e.evidence = static_cast<uint8_t>(ev);
-    e.outcome = static_cast<uint8_t>(oc);
-    ring[count % cap] = e;
-    ++count;
-  }
-  fclose(f);
-  const int n = count < cap ? count : cap;
-  for (int i = 0; i < n; ++i) out[i] = ring[(count - 1 - i) % cap];
-  return n;
+  return recent_csv(p, out, cap > 16 ? 16 : cap);
 }
 
 int Journal::recent_sessions(SessionSummary* out, int cap) const {
-  if (!enabled() || cap <= 0) return 0;
-  int n = 0;
-  if (summary_.rows) out[n++] = summary_;
+  if (!enabled() || !out || cap <= 0) return 0;
+  const int n = summary_.rows ? 1 : 0;
+  if (n) out[0] = summary_;
   char p[256];
   path(p, sizeof(p), "history/sessions.csv");
-  FILE* f = fopen(p, "r");
-  if (!f) return n;
-  SessionSummary ring[20];
-  const int room = cap - n < 20 ? cap - n : 20;
-  int count = 0;
-  char line[320];
-  while (room > 0 && fgets(line, sizeof(line), f)) {
-    SessionSummary m;
-    session_summary_init(&m, 0);
-    long long a = 0, b = 0;
-    unsigned rows = 0;
-    int hot = 0;
-    if (sscanf(line, "%d,%lld,%lld,%u,%f,%f,%f,%f,%f,%f,%f,%f,%f,%d", &m.session, &a, &b, &rows, &m.odo_start, &m.odo_end,
-               &m.max_coolant, &m.max_oil, &m.max_egt, &m.max_speed, &m.max_dpf_in, &m.min_voltage, &m.min_soc,
-               &hot) != 14)
-      continue;
-    m.wall_start = a;
-    m.wall_end = b;
-    m.rows = rows;
-    m.regen_hot = hot != 0;
-    ring[count % room] = m;
-    ++count;
-  }
-  fclose(f);
-  const int k = count < room ? count : room;
-  for (int i = 0; i < k; ++i) out[n++] = ring[(count - 1 - i) % room];
-  return n;
+  const int room = cap > kSessions ? kSessions - n : cap - n;
+  return n + recent_csv(p, out + n, room);
 }
 
 int Journal::load_developer_mode() const {

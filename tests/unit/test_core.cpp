@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
 #include "core/analysis.hpp"
@@ -418,6 +419,159 @@ static void test_journal() {
   if (system(cmd) != 0) fprintf(stderr, "cleanup failed\n");
 }
 
+
+static int csv_lines(const char* path, char* first, size_t cap) {
+  FILE* f = fopen(path, "rb");
+  if (!f) return -1;
+  int count = 0, c;
+  if (!fgets(first, cap, f)) { fclose(f); return 0; }
+  ++count;
+  while ((c = fgetc(f)) != EOF) if (c == '\n') ++count;
+  fclose(f);
+  return count;
+}
+
+static void test_journal_retention() {
+  char dir[] = "/tmp/hs-retention-XXXXXX";
+  CHECK(mkdtemp(dir) != NULL);
+  char paths[3][256], history[256];
+  snprintf(history, sizeof(history), "%s/history", dir);
+  CHECK(mkdir(history, 0700) == 0);
+  snprintf(paths[0], sizeof(paths[0]), "%s/trips.csv", dir);
+  snprintf(paths[1], sizeof(paths[1]), "%s/regen.csv", dir);
+  snprintf(paths[2], sizeof(paths[2]), "%s/history/sessions.csv", dir);
+  const char* headers[] = {
+    "utc_start,duration_s,distance_km,estimated,fuel_l,max_coolant,max_oil,min_voltage,regen\n",
+    "utc_start,duration_s,distance_km,max_temp,since_before_km,evidence,outcome\n",
+    "session,utc_start,utc_end,rows,odo_start,odo_end,max_coolant,max_oil,max_egt,max_speed,max_dpf_in,min_voltage,min_soc,regen_hot\n"
+  };
+  const char* bad_tail[] = {
+    "99999,60,1.0,0,-1.00,-999,-999,0.00,0",
+    "99999,60,1.0,-999,-1,0,3",
+    "99999,0,0,1,-1,-1,-999,-999,-999,-999,-999,999.00,999,0"
+  };
+  // Legacy files grow over the cap, with duplicate/unknown clocks, CRLF,
+  // malformed enum/boolean/overflow/trailing fields and a final torn write.
+  for (int k = 0; k < 3; ++k) {
+    FILE* f = fopen(paths[k], "wb");
+    CHECK(f != NULL);
+    if (!f) return;
+    fputs(headers[k], f);
+    for (int i = 1; i <= 700; ++i) {
+      if (k == 0) fprintf(f, "%d,60,%.1f,0,-1.00,-999,-999,0.00,0%s", i % 2, static_cast<double>(i), i % 2 ? "\n" : "\r\n");
+      if (k == 1) fprintf(f, "%d,60,%.1f,-999,-1,0,3%s", i % 2, static_cast<double>(i), i % 2 ? "\n" : "\r\n");
+      if (k == 2) fprintf(f, "%d,0,0,1,-1,-1,-999,-999,-999,-999,-999,999.00,999,0%s", i, i % 2 ? "\n" : "\r\n");
+    }
+    // A long bad line ends in a complete-looking record. Never parse suffixes.
+    for (int i = 0; i < 8193; ++i) fputc('Z', f);
+    fprintf(f, "%s\n", bad_tail[k]);
+    fprintf(f, "%s,extra\n", bad_tail[k]);
+    fprintf(f, "9999999999999999999999999,%s\n", bad_tail[k]);
+    if (k == 0) fputs("99999,60,1.0,9,-1.00,-999,-999,0.00,0\n", f);
+    if (k == 1) fputs("99999,60,1.0,-999,-1,256,3\n", f);
+    if (k == 2) fputs("99999,0,0,0,-1,-1,-999,-999,-999,-999,-999,999.00,999,0\n", f);
+    fputs(bad_tail[k], f);  // no terminating LF: not a completed record
+    CHECK(fclose(f) == 0);
+  }
+  Journal j;
+  j.open(dir, true);
+  char header[320];
+  for (int k = 0; k < 3; ++k) {
+    CHECK(csv_lines(paths[k], header, sizeof(header)) == kSummaryRows + 1);
+    CHECK(strcmp(header, headers[k]) == 0);
+  }
+  TripRow trips[16];
+  RegenEvent regens[16];
+  SessionSummary sessions[20];
+  CHECK(j.recent_trips(trips, 16) == 16 && trips[0].distance_km == 700 && trips[15].distance_km == 685);
+  CHECK(j.recent_regens(regens, 16) == 16 && regens[0].distance_km == 700 && regens[15].distance_km == 685);
+  CHECK(j.recent_sessions(sessions, 20) == 20 && sessions[0].session == 700 && sessions[19].session == 681);
+  // Add after migration. Keep the same physical cap, newest first in memory,
+  // chronological in storage (verify the oldest surviving row too).
+  Trip t = {};
+  t.last_ms = 60000; t.distance_km = 701; t.min_voltage = 13;
+  j.add_trip(t);
+  RegenEvent e = {};
+  e.distance_km = 701; e.max_temp = -999; e.since_before_km = -1;
+  e.outcome = kRegenInterrupted;
+  j.add_regen(e);
+  char index[256];
+  snprintf(index, sizeof(index), "%s/history/index", dir);
+  FILE* f = fopen(index, "w");
+  CHECK(f != NULL);
+  if (!f) return;
+  fputs("700\n", f);
+  fclose(f);
+  Store st;
+  Snapshot s;
+  demo_step(&st, 5000, 5000, kDemoFull);
+  st.snapshot(5000, &s);
+  j.log(s, 1766580000);
+  CHECK(j.recent_sessions(sessions, 1) == 1 && sessions[0].session == 701);
+  CHECK(j.recent_sessions(sessions, 20) == 20 && sessions[0].session == 701 && sessions[1].session == 700);
+  j.close();
+  CHECK(j.recent_sessions(sessions, 20) == 20 && sessions[0].session == 701);
+  for (int k = 0; k < 3; ++k) {
+    CHECK(csv_lines(paths[k], header, sizeof(header)) == kSummaryRows + 1);
+    f = fopen(paths[k], "r");
+    CHECK(f != NULL);
+    if (!f) return;
+    char oldest[320];
+    CHECK(fgets(header, sizeof(header), f) && fgets(oldest, sizeof(oldest), f));
+    // 700 - 256 + 2 = 446; all three summary logs retain records 446..701.
+    if (k < 2) CHECK(strstr(oldest, ",446.0,") != NULL);
+    else CHECK(strncmp(oldest, "446,", 4) == 0);
+    fclose(f);
+  }
+  CHECK(j.recent_trips(trips, 16) == 16 && trips[0].distance_km == 701);
+  CHECK(j.recent_regens(regens, 16) == 16 && regens[0].distance_km == 701);
+  // Opening again is idempotent and a healthy bounded read finds current data.
+  Journal reopened;
+  reopened.open(dir, false);
+  CHECK(reopened.recent_trips(trips, 16) == 16 && trips[0].distance_km == 701);
+  CHECK(reopened.recent_regens(regens, 16) == 16 && regens[0].distance_km == 701);
+  CHECK(reopened.recent_sessions(sessions, 20) == 20 && sessions[0].session == 701);
+  reopened.close();
+  // Refuse to overwrite an existing non-file temporary path. A failed
+  // replacement leaves the original summary and its newest record intact.
+  char blocked[300];
+  snprintf(blocked, sizeof(blocked), "%s.new", paths[1]);
+  CHECK(mkdir(blocked, 0700) == 0);
+  e.distance_km = 702;
+  j.add_regen(e);
+  CHECK(j.recent_regens(regens, 16) == 16 && regens[0].distance_km == 701);
+  CHECK(csv_lines(paths[1], header, sizeof(header)) == kSummaryRows + 1);
+  CHECK(rmdir(blocked) == 0);
+  j.add_regen(e);
+  CHECK(j.recent_regens(regens, 16) == 16 && regens[0].distance_km == 702);
+  CHECK(csv_lines(paths[1], header, sizeof(header)) == kSummaryRows + 1);
+  // A pathological damaged legacy file beyond the 1 MiB scan budget is not
+  // replaced: we cannot know what earlier valid rows it may contain.
+  f = fopen(paths[0], "wb");
+  CHECK(f != NULL);
+  if (!f) return;
+  fputs(headers[0], f);
+  fputs("0,60,1.0,0,-1.00,-999,-999,0.00,0\n", f);
+  for (int i = 0; i < 257; ++i) {
+    char bad[4096]; memset(bad, 'Z', sizeof(bad));
+    fwrite(bad, 1, sizeof(bad), f);
+  }
+  fputs("\n0,60,888.0,0,-1.00,-999,-999,0.00,0\n", f);
+  const long legacy_size = ftell(f);
+  CHECK(fclose(f) == 0);
+  Journal damaged;
+  damaged.open(dir, false);
+  CHECK(damaged.recent_trips(trips, 16) == 1 && trips[0].distance_km == 888);
+  damaged.add_trip(t);
+  struct stat stbuf;
+  CHECK(stat(paths[0], &stbuf) == 0 && stbuf.st_size == legacy_size);
+  CHECK(damaged.recent_trips(trips, 16) == 1 && trips[0].distance_km == 888);
+  damaged.close();
+  char cmd[320];
+  snprintf(cmd, sizeof(cmd), "rm -rf '%s'", dir);
+  CHECK(system(cmd) == 0);
+}
+
 static void test_example_files() {
   /* The examples shipped in examples/definitions parse as documented. */
   const char* files[2] = {"examples/definitions/upstream-documented.csv", "examples/definitions/template.csv"};
@@ -800,6 +954,7 @@ int main() {
   test_units();
   test_trip_and_demo();
   test_journal();
+  test_journal_retention();
   test_example_files();
   test_profiles_and_coverage();
   test_regen();
