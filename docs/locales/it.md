@@ -27,8 +27,8 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 ![NBT Health Studio](../screens/en/overview.png)
 
 | **Panoramica e copertura** | **Anomalie rilevate** |
-| ![Panoramica e copertura](../screens/en/overview-standard.png) | ![Anomalie rilevate](../screens/en/overview-warning.png) |
 | --- | --- |
+| ![Panoramica e copertura](../screens/en/overview-standard.png) | ![Anomalie rilevate](../screens/en/overview-warning.png) |
 | **Batteria e ricarica** | **Post-trattamento diesel** |
 | ![Batteria e ricarica](../screens/en/battery.png) | ![Post-trattamento diesel](../screens/en/diesel.png) |
 | **Rigenerazione DPF** | **Sistemi** |
