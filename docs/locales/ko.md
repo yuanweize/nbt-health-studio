@@ -27,8 +27,8 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 ![NBT Health Studio](../screens/en/overview.png)
 
 | **종합 상태 및 확인 범위** | **이상 소견이 있는 상태** |
-| ![종합 상태 및 확인 범위](../screens/en/overview-standard.png) | ![이상 소견이 있는 상태](../screens/en/overview-warning.png) |
 | --- | --- |
+| ![종합 상태 및 확인 범위](../screens/en/overview-standard.png) | ![이상 소견이 있는 상태](../screens/en/overview-warning.png) |
 | **배터리 및 충전** | **디젤 후처리** |
 | ![배터리 및 충전](../screens/en/battery.png) | ![디젤 후처리](../screens/en/diesel.png) |
 | **DPF 재생 중** | **시스템** |
