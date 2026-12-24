@@ -15,8 +15,7 @@
 <p align="center">
   <a href="https://github.com/yuanweize/nbt-health-studio/releases"><b>Download (pre-release)</b></a> ·
   <a href="https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-en.mp4">Demo video</a> ·
-  <a href="docs/user-guide.md">User guide</a> ·
-  <a href="https://github.com/yuanweize/nbt-health-studio/actions/workflows/ci.yml"><img src="https://github.com/yuanweize/nbt-health-studio/actions/workflows/ci.yml/badge.svg" alt="CI" align="top"></a>
+  <a href="docs/user-guide.md">User guide</a>
 </p>
 
 > **Warning: installing software on a head unit can brick it.** Read the [risk and liability disclaimer](DISCLAIMER.md).
@@ -104,7 +103,7 @@ Verification levels: **D** = desktop with simulated data · **B** = built for th
 | QR report, history, trips, oil and brake-fluid reminders | ✅ | ✅ | — | brake fluid: the head unit's clock |
 | Split screen / iDrive status bar | — | — | — | Not offered by the SDK on NBT. NBT Manager's **status line** is used instead (`NO FINDING 10/12`, or `CHECK 92C 12.0V` with a finding). |
 
-Nothing has run in a car yet. [docs/compatibility.md](docs/compatibility.md) lists what each unit and model is known or expected to give, and [docs/car-validation.md](docs/car-validation.md) gives the steps for a first, safe test.
+Verification is local and recorded per release in [docs/evidence/](docs/evidence/); the CI workflow is in place but has not run on this repository yet. Nothing has run in a car yet. [docs/compatibility.md](docs/compatibility.md) lists what each unit and model is known or expected to give, and [docs/car-validation.md](docs/car-validation.md) gives the steps for a first, safe test.
 
 ## Quick start (desktop, no car)
 

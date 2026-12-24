@@ -15,8 +15,7 @@
 <p align="center">
   <a href="https://github.com/yuanweize/nbt-health-studio/releases"><b>下载（预发布版）</b></a> ·
   <a href="https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-zh.mp4">演示视频</a> ·
-  <a href="docs/user-guide.md">使用指南（英文）</a> ·
-  <a href="https://github.com/yuanweize/nbt-health-studio/actions/workflows/ci.yml"><img src="https://github.com/yuanweize/nbt-health-studio/actions/workflows/ci.yml/badge.svg" alt="CI" align="top"></a>
+  <a href="docs/user-guide.md">使用指南（英文）</a>
 </p>
 
 > **警告：在车机上安装软件可能导致车机损坏（变砖）。** 请先阅读[风险与责任声明](DISCLAIMER.md)。
@@ -104,7 +103,7 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 | 二维码报告、历史记录、行程、机油与制动液提醒 | ✅ | ✅ | — | 制动液：需车机时钟已设置 |
 | 分屏 / iDrive 状态栏 | — | — | — | SDK 在 NBT 上不提供；改用 NBT Manager 的**状态行**（`NO FINDING 10/12`，有异常时如 `CHECK 92C 12.0V`） |
 
-目前尚未在任何实车上运行。[docs/compatibility.md](docs/compatibility.md) 列出了各车机与车型已知或预期能提供的数据，[docs/car-validation.md](docs/car-validation.md) 给出首次安全实车测试的步骤。
+验证在本地完成，每个版本的记录见 [docs/evidence/](docs/evidence/)；CI 工作流已配置，但尚未在本仓库运行过。目前尚未在任何实车上运行。[docs/compatibility.md](docs/compatibility.md) 列出了各车机与车型已知或预期能提供的数据，[docs/car-validation.md](docs/car-validation.md) 给出首次安全实车测试的步骤。
 
 ## 快速开始（桌面，无需车辆）
 
