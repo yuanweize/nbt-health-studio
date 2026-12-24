@@ -73,7 +73,7 @@ Command PhonePage::update(const UiState& s) {
       prompt_later_ = true;
     } else if (!strcmp(e.id, "system") && s.developer_mode == kDevOn) {
       for (int k = 0; k < kSysCount; ++k) {
-        char key[8]; snprintf(key, sizeof(key), "sys%d", k);
+        char key[16]; snprintf(key, sizeof(key), "sys%d", k);
         if (!strcmp(e.value, key)) system_ = k, first_ = 0, selected_ = -1;
       }
     } else if (!strcmp(e.id, "catalog") && s.developer_mode == kDevOn) {
@@ -291,7 +291,7 @@ Command PhonePage::update(const UiState& s) {
         if (s.developer_mode != kDevOff) companion_.button("dev-off", tr(T_DEV_KEEP_OFF));
       }
       if (s.developer_mode != kDevOn) break;
-      char keys[kSysCount][8];
+      char keys[kSysCount][16];
       nbt::app::Companion::Row groups[kSysCount];
       for (int k = 0; k < kSysCount; ++k) {
         snprintf(keys[k], sizeof(keys[k]), "sys%d", k);
