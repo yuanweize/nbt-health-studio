@@ -93,6 +93,8 @@ Health Studio turns the iDrive screen into a calm, readable vehicle health conso
 
 Seven languages (English, 简体中文, Deutsch, Français, Italiano, Español, 日本語), NBT Manager's BMW, MINI and Supra themes, metric and imperial units, bar/kPa/psi, day and night.
 
+Complete Czech, European Portuguese, Korean and Polish app-text drafts are [ready for future SDK integration](localization/pending-sdk/README.md); they are not active UI languages yet.
+
 ## Where the data comes from
 
 | Source | Through | What | Notes |

@@ -93,6 +93,8 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 
 支持七种语言（English、简体中文、Deutsch、Français、Italiano、Español、日本語），沿用 NBT Manager 的 BMW、MINI、Supra 主题，支持公制/英制、bar/kPa/psi、昼/夜模式。
 
+捷克语、欧洲葡萄牙语、韩语及波兰语的完整应用翻译草稿已[准备好等待 SDK 接入](localization/pending-sdk/README.md)，目前尚不是可用的界面语言。
+
 ## 数据从哪里来
 
 | 来源 | 途径 | 内容 | 说明 |
