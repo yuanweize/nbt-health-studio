@@ -1,0 +1,28 @@
+make[1]: Nothing to be done for 'libs-asan'.
+g++ -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer build/linux/obj/asan/src/core/analysis.o build/linux/obj/asan/src/core/cds.o build/linux/obj/asan/src/core/defs.o build/linux/obj/asan/src/core/demo.o build/linux/obj/asan/src/core/dtc.o build/linux/obj/asan/src/core/health.o build/linux/obj/asan/src/core/history.o build/linux/obj/asan/src/core/journal.o build/linux/obj/asan/src/core/obd.o build/linux/obj/asan/src/core/profile.o build/linux/obj/asan/src/core/regen.o build/linux/obj/asan/src/core/signals.o build/linux/obj/asan/src/core/store.o build/linux/obj/asan/src/core/trip.o build/linux/obj/asan/src/core/units.o build/linux/obj/asan/src/car/cds_reader.o build/linux/obj/asan/src/car/diag_worker.o build/linux/obj/asan/src/ui/look.o build/linux/obj/asan/src/ui/screens.o build/linux/obj/asan/src/ui/phone.o build/linux/obj/asan/src/text.o build/linux/obj/asan/src/main.o build/linux/obj/host/src/fonts/healthstudio_fonts.o build/linux/obj/host/src/fonts/healthstudio_fonts_jp_14.o build/linux/obj/host/src/fonts/healthstudio_fonts_jp_18.o build/linux/obj/host/src/fonts/healthstudio_fonts_jp_24.o build/linux/obj/host/src/fonts/healthstudio_fonts_jp_28.o build/linux/obj/host/src/fonts/healthstudio_fonts_jp_36.o build/linux/obj/host/src/fonts/healthstudio_fonts_jp_48.o build/linux/obj/host/src/fonts/healthstudio_fonts_numbers_56.o build/linux/obj/host/src/fonts/healthstudio_fonts_numbers_96.o build/linux/obj/host/src/fonts/healthstudio_fonts_sc_14.o build/linux/obj/host/src/fonts/healthstudio_fonts_sc_18.o build/linux/obj/host/src/fonts/healthstudio_fonts_sc_24.o build/linux/obj/host/src/fonts/healthstudio_fonts_sc_28.o build/linux/obj/host/src/fonts/healthstudio_fonts_sc_36.o build/linux/obj/host/src/fonts/healthstudio_fonts_sc_48.o build/linux/obj/host/gen/version.o /work/build/linux/sdk/lib/libnbt-ui-asan.a /work/build/linux/sdk/lib/libnbt-ui-text-asan.a /work/build/linux/sdk/lib/libnbt-ui-fonts-asan.a /work/build/linux/sdk/lib/libnbt-lvgl-asan.a /work/build/linux/sdk/lib/libnbt-audio-mixer-asan.a /work/build/linux/sdk/lib/libnbt-gles2-asan.a /work/build/linux/sdk/lib/libnbt-sdk-asan.a  -lX11 -lEGL -lGLESv2 -lm -ldl -lpthread -lm -lpthread -o build/linux/nbt-healthstudio-asan
+make[1]: Nothing to be done for 'libs-host'.
+OK: no .init_array/.ctors in our objects
+build/linux/healthstudio-unit-asan
+core: 429 checks, 0 failed
+ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1:suppressions=/work/tests/ubsan.supp \
+	NBT_HEALTHSTUDIO_APP=/work/build/linux/nbt-healthstudio-asan python3 -m unittest discover -s tests -v -k Launch
+test_reports_ready_without_a_window (test_healthstudio.CheckLaunchTest.test_reports_ready_without_a_window)
+As NBT Manager runs it after an install or an update: no display, ... ok
+test_a_long_back_hold_quits (test_healthstudio.UserLaunchTest.test_a_long_back_hold_quits) ... ok
+test_a_recorded_session_replays_on_the_desktop (test_healthstudio.UserLaunchTest.test_a_recorded_session_replays_on_the_desktop)
+NBT_HS_REPLAY: a history file as the data source, matched by key ... ok
+test_demo_runs_and_stops_when_asked (test_healthstudio.UserLaunchTest.test_demo_runs_and_stops_when_asked) ... OK: no .init_array/.ctors in SDK objects
+ok
+test_every_view_with_the_knob (test_healthstudio.UserLaunchTest.test_every_view_with_the_knob)
+Parked (demo-parked): the knob turns through all twelve views and a ... ok
+test_history_is_kept_locally (test_healthstudio.UserLaunchTest.test_history_is_kept_locally) ... ok
+test_no_data_and_stale_scenarios (test_healthstudio.UserLaunchTest.test_no_data_and_stale_scenarios) ... ok
+test_original_nbt_cpu_frames (test_healthstudio.UserLaunchTest.test_original_nbt_cpu_frames)
+The NBT (x86) has no shader compiler: the same screens through the ... ok
+test_without_car_data_or_diagnostics (test_healthstudio.UserLaunchTest.test_without_car_data_or_diagnostics)
+A manager that grants neither: the application says so and runs. ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 28.071s
+
+OK

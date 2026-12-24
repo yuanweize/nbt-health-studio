@@ -64,3 +64,7 @@ Dated, append-only record of findings, decisions and their evidence. Newest last
 **Release workflow.** `.github/workflows/release.yml` ran on every `v*` tag and calls NBT Manager's signing workflow, which needs `APPS_SIGNING_KEY`; this repository has none, so a tag push would fail or race the manual release. It is now started by hand; 0.3.0 is built, signed with the developer key and verified locally.
 
 **Evidence (0.3.0).** `docs/evidence/test-desktop-0.3.0.log` (429 core checks; 17 tests OK), `test-asan-0.3.0.log` (9 launches under ASan/UBSan; no static constructors), `check-module-0.3.0.txt`, `nbt-verify-0.3.0.txt`. Not done: V (above), C (owner: car not ready; no driving test, no flashing).
+
+**Release (0.3.0).** Built from tag `v0.3.0` (`24af7d2`, clean tree); evidence re-run on that tree; pictures regenerated there are byte-identical to the committed ones; videos re-recorded from it. Packages signed with the developer key (`~/.nbt`, outside the repository); the public half matches `release/developer-public.pem`. Privacy sweep over the whole history (`git log -p --all`): no VIN pattern, private key, token, home path, coordinates or workshop-tool file; the only e-mail addresses are third-party notices and the commit identity.
+
+**Found while releasing.** The committed 0.2.0 desktop log (`test-desktop-0.2.0.log`) shows 408 core checks while the 0.2.0 notes say 424; `make unit` on `ccc0c8d` gives 424, so the notes are right and the log was captured before the last checks were added. 0.3.0's logs are taken from the tagged tree to avoid that.
