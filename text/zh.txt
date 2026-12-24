@@ -352,7 +352,7 @@ regen_unknown = 再生状态未知
 regen_confirmed = 已完成
 regen_unconfirmed = 未确认
 regen_interrupted = 被中断
-regen_ev_temp = 按温度判断
+regen_ev_temp = 温度推算
 regen_ev_counter = DDE 计数
 regen_ev_ecu = DDE 标志
 regen_for = 已 {1} 分钟
@@ -421,3 +421,13 @@ regen_none = 尚未记录再生。Health Studio 检测到后会显示在这里�
 st_not_read = 未读取
 #@ max 60
 src_confirmed_n = {2} 个系统中 {1} 个
+#@ max 60
+service_brake = 制动液
+service_brake_state = 更换于 {1} · {2} 到期
+service_brake_overdue = 更换于 {1} · 已于 {2} 到期
+service_brake_unset = 未设置，更换后请标记
+service_brake_mark = 标记制动液已更换
+service_no_clock = 车机时钟未设置
+#@ max 120
+service_brake_confirm = 今天已更换制动液？提醒按通用的 2 年周期，以车辆自身的保养显示为准。
+service_owner_note = 车主自设提醒，并非 BMW 保养数据（此处无法读取）。

@@ -1,7 +1,9 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 # Compatibility
 
-Status as of 0.2.0 (2026-12-24). **Nothing has been verified in a car.** Levels: **D** desktop (simulated) · **B** built + `check_module.py` + `nbt-verify` · **V** QNX VM · **C** car.
+Status as of 0.3.0 (2026-12-24). **Nothing has been verified in a car.** Levels: **D** desktop (simulated) · **B** built + `check_module.py` + `nbt-verify` · **V** QNX VM or the NBTFoundry simulator · **C** car.
+
+**V is not done.** The SDK's QNX VM and the [NBTFoundry simulator](https://github.com/NBTFoundry/simulator) (MPL-2.0, published 2026-12-24) both need a licensed QNX SDP 6.5 SP1; the simulator also needs an x86-64 Linux desktop (KVM for NBT) and the owner's own firmware (`/opt`, `/etc` of an NBT EVO) or BMW flash data (PSdZData) for NBT's iDrive. The development machine is an arm64 Mac without an SDP, so neither has run. The simulator is the next gate before the car: `nbt-sim up --target nbt --headless -d`, `nbt-sim install dist/healthstudio-0.3.0-x86.nbt`, `nbt-sim open healthstudio`, `nbt-sim screenshot`.
 
 ## Head units
 

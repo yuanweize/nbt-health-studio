@@ -82,6 +82,7 @@ struct UiState {
   int trip_count;
   Service service;
   float oil_interval_km;
+  int64_t wall;  // the head unit's clock now (service dates)
   const char* report_text;  // the QR code's
   int report_saved;         // 0 not yet, 1 saved, -1 failed
   const char* version;
@@ -96,7 +97,7 @@ struct UiState {
   int session_count;
 };
 
-enum Command { kCmdNone, kCmdQuit, kCmdReadFaults, kCmdMarkService, kCmdSaveReport, kCmdNextAdvanced };
+enum Command { kCmdNone, kCmdQuit, kCmdReadFaults, kCmdMarkService, kCmdMarkBrake, kCmdSaveReport, kCmdNextAdvanced };
 
 class Screens {
  public:
@@ -245,7 +246,7 @@ class Screens {
   char lines_[nbt::ui::kPageLines][128];
   char dlg_text_[400];
   char dlg_title_[64];
-  int dialog_kind_;  // 0 service, 1 fault explanation
+  int dialog_kind_;  // 0 oil service, 1 fault explanation, 2 brake fluid
   char status_text_[48], hint_text_[96];
   size_t page_focus_[kViewCount];
 };

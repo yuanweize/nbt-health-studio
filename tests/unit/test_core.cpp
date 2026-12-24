@@ -337,10 +337,16 @@ static void test_trip_and_demo() {
     done = tm.update(s, 1766580000, &ended) || done;
   }
   CHECK(done && !tm.current().active);
-  Service sv = {186000, 0};
+  Service sv = {186000, 0, 0};
   CHECK(service_used_percent(sv, 193500, 15000) == 50);
   sv.oil_done_km = -1;
   CHECK(service_used_percent(sv, 193500, 15000) == -1);
+  /* Brake fluid: months since the mark; unknown without a mark or a clock. */
+  CHECK(service_brake_months(sv, 1766580000) == -1);
+  sv.brake_done_wall = 1766580000 - 13LL * 2629746 - 100;
+  CHECK(service_brake_months(sv, 1766580000) == 13);
+  CHECK(service_brake_months(sv, 1000) == -1);
+  CHECK(service_brake_months(sv, sv.brake_done_wall - 10) == -1);
   /* Scenarios. */
   Store none;
   demo_step(&none, 1000, 1000, kDemoNoData);
@@ -368,8 +374,10 @@ static void test_journal() {
     j.log(s, 1766580000 + static_cast<int64_t>(t / 1000));
   }
   CHECK(j.session() == 1 && j.history_bytes() > 500);
-  Service sv = {186000, 1766580000}, back = {0, 0};
-  CHECK(j.save_service(sv) && j.load_service(&back) && back.oil_done_km == 186000);
+  Service sv = {186000, 1766580000, 0}, back = {0, 0, 0};
+  CHECK(j.save_service(sv) && j.load_service(&back) && back.oil_done_km == 186000 && back.brake_done_wall == 0);
+  sv.brake_done_wall = 1760000000;
+  CHECK(j.save_service(sv) && j.load_service(&back) && back.brake_done_wall == 1760000000 && back.oil_done_wall == 1766580000);
   Trip trip;
   memset(&trip, 0, sizeof(trip));
   trip.start_ms = 0;

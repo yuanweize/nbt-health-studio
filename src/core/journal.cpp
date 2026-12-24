@@ -303,6 +303,7 @@ int Journal::recent_sessions(SessionSummary* out, int cap) const {
 bool Journal::load_service(Service* s) const {
   s->oil_done_km = -1;
   s->oil_done_wall = 0;
+  s->brake_done_wall = 0;
   if (!enabled()) return false;
   char p[256];
   path(p, sizeof(p), "service.txt");
@@ -311,6 +312,9 @@ bool Journal::load_service(Service* s) const {
   float km = -1;
   long long w = 0;
   const bool ok = fscanf(f, "oil %f %lld", &km, &w) == 2;
+  long long b = 0;
+  /* Added in 0.3.0; older files have the oil line only. */
+  if (ok && fscanf(f, " brake %lld", &b) == 1 && wall_valid(b)) s->brake_done_wall = b;
   fclose(f);
   if (ok && km >= 0) {
     s->oil_done_km = km;
@@ -326,7 +330,8 @@ bool Journal::save_service(const Service& s) {
   path(tmp, sizeof(tmp), "service.txt.new");
   FILE* f = fopen(tmp, "w");
   if (!f) return false;
-  fprintf(f, "oil %.0f %lld\n", static_cast<double>(s.oil_done_km), static_cast<long long>(s.oil_done_wall));
+  fprintf(f, "oil %.0f %lld\nbrake %lld\n", static_cast<double>(s.oil_done_km), static_cast<long long>(s.oil_done_wall),
+          static_cast<long long>(s.brake_done_wall));
   const bool ok = fclose(f) == 0;
   return ok && rename(tmp, p) == 0;
 }

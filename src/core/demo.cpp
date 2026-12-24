@@ -68,7 +68,8 @@ void demo_step(Store* st, uint64_t t_ms, uint64_t now, int scenario) {
   const float map = baro + boost;
   float voltage = 14.15f + 0.12f * noise(loop, 9);
   if (scenario == kDemoWarning) voltage = 12.05f + 0.08f * noise(loop, 10);
-  if (motorway && fmodf(t, 30.0f) < 6 && scenario != kDemoWarning) voltage = 12.7f;  // regenerative charging phase
+  /* Intelligent alternator control: long low-voltage phases while pulling, charging on overrun. */
+  if (motorway && fmodf(t, 150.0f) < 50 && scenario != kDemoWarning) voltage = 12.72f + 0.04f * noise(loop, 11);
   const float egt = regen ? 610 + 25 * noise(loop, 11) : 180 + load * 4.4f + 10 * noise(loop, 12);
   const float dpf_in = regen ? 590 + 20 * noise(loop, 13) : egt * 0.82f;
   const float fuel_rate = parked ? 0.9f : 1.2f + load * 0.16f;

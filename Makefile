@@ -24,7 +24,7 @@ BUILD_DIR ?= build
 OBJ_DIR := $(BUILD_DIR)/obj
 GEN_DIR := $(BUILD_DIR)/gen
 
-APP_VERSION ?= 0.2.0
+APP_VERSION ?= 0.3.0
 APP_SEQ ?= 1
 APP_KEY ?=
 # Upstream checkouts at the commits release/sdk.ref and release/manager.ref

@@ -13,14 +13,15 @@
 #   tools/dev.sh modules       NBT EVO (ARMv7) and NBT (x86) modules with the NBT toolchain
 #   tools/dev.sh package KEY   both signed packages into dist/ (KEY: your RSA-3072 PEM key)
 #   tools/dev.sh verify        nbt-verify both packages against release/developer-public.pem
+#   tools/dev.sh demo          demo videos of the real desktop app (simulated data), en and zh, into dist/
 #
 # Nothing here talks to a car. Private keys stay outside the repository.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 IMAGE=nbt-health-studio-dev
-VERSION="${APP_VERSION:-0.2.0}"
-SEQ="${APP_SEQ:-2}"
+VERSION="${APP_VERSION:-0.3.0}"
+SEQ="${APP_SEQ:-3}"
 
 gmake() {
   if command -v gmake >/dev/null 2>&1; then command gmake "$@";
@@ -97,5 +98,18 @@ case "${1:-help}" in
       \$v dist/healthstudio-$VERSION.nbt release/developer-public.pem healthstudio nbt_6.5_armv7
       \$v --platform qnx6.5-x86 dist/healthstudio-$VERSION-x86.nbt release/developer-public.pem healthstudio nbt_6.5_armv7"
     ;;
-  *) sed -n '3,19p' "$0" ;;
+  demo)
+    # The app under Xvfb, driven through the controller socket; pictures by xwd
+    # in the image, encoded by the host's ffmpeg (or the image's, on Linux).
+    in_linux "set -e; make -j8 host BUILD_DIR=build/linux >/dev/null
+      for lang in en zh; do NBT_HEALTHSTUDIO_APP=build/linux/nbt-healthstudio-host python3 tools/record_demo.py --lang \$lang --frames build/demo/\$lang; done"
+    mkdir -p dist
+    for lang in en zh; do
+      out="dist/healthstudio-$VERSION-demo-$lang.mp4"
+      (cd "build/demo/$lang" && ffmpeg -loglevel error -y -f concat -safe 0 -i frames.txt -vf "fps=25,format=yuv420p" \
+        -c:v libx264 -crf 23 -preset slow -movflags +faststart "$ROOT/$out")
+      echo "$out: $(du -h "$out" | cut -f1)"
+    done
+    ;;
+  *) sed -n '3,20p' "$0" ;;
 esac

@@ -68,7 +68,7 @@ Vehicle health, live data, trends and fault memory. Read only.
 --text
 Never clears codes or actuates. Details only when parked.
 --text
-Not a BMW product. Source and licences: see the project README.
+Not a BMW product. github.com/yuanweize/nbt-health-studio
 --icon
 release/icon.png
 --name

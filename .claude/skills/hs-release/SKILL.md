@@ -13,3 +13,4 @@ description: Cut a NBT Health Studio release — gates, evidence, both signed pa
 6. Write `docs/release-notes/<v>.md` with a levels table (D/B/V/C) — only what was done — and the checksums. Update CHANGELOG.
 7. Privacy sweep: `git grep -nI -E "BEGIN (RSA |)PRIVATE KEY|VIN[: =]"` must show nothing but documentation of the rule.
 8. Commit, tag `v<v>` only when the owner asks; never push without the owner's decision.
+9. Publishing (owner's decision): follow the SOP in `docs/release.md` (tag the build commit, evidence commit after, `tools/dev.sh demo`, `gh release create --prerelease` with both packages, SHA256SUMS, developer-public.pem and the demo videos; re-download and check the digests). Every release stays a pre-release until a car report exists (`docs/car-validation.md`).

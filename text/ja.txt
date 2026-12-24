@@ -352,7 +352,7 @@ regen_unknown = 再生状態不明
 regen_confirmed = 完了
 regen_unconfirmed = 未確認
 regen_interrupted = 中断
-regen_ev_temp = 温度による
+regen_ev_temp = 温度推定
 regen_ev_counter = DDEカウンター
 regen_ev_ecu = DDEフラグ
 regen_for = {1}分経過
@@ -421,3 +421,13 @@ regen_none = 再生の記録はまだありません。検出するとここに�
 st_not_read = 未取得
 #@ max 60
 src_confirmed_n = {2}中{1}システム
+#@ max 60
+service_brake = ブレーキ液
+service_brake_state = 交換 {1} · 期限 {2}
+service_brake_overdue = 交換 {1} · {2} に期限切れ
+service_brake_unset = 未設定。交換後に記録してください
+service_brake_mark = ブレーキ液交換を記録
+service_no_clock = ヘッドユニットの時計が未設定です
+#@ max 120
+service_brake_confirm = 今日ブレーキ液を交換しましたか？通知は一般的な2年周期。車両の表示が優先です。
+service_owner_note = 所有者の通知であり、BMW のサービスデータではありません（ここでは読めません）。

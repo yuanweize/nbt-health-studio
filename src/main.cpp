@@ -287,6 +287,12 @@ int main(int argc, char** argv) {
   int dtc_count = 0;
   bool demo_faults_read = false;
   const uint64_t t0 = nbt::app::monotonic_ms();
+  /* Desktop only: start the simulated drive this many seconds in
+   * (NBT_HS_DEMO_AT), for demonstrations; the head unit always starts at 0. */
+  uint64_t demo_at_ms = 0;
+#if !defined(__QNX__) && !defined(__QNXNTO__)
+  if (const char* at = getenv("NBT_HS_DEMO_AT")) demo_at_ms = static_cast<uint64_t>(strtoul(at, NULL, 10)) * 1000u;
+#endif
   store.snapshot(t0, &snap);
   capabilities_make(cfg.profile, discovery, snap, &caps);
   HealthInput hin = {&snap, -1, &caps, defined};
@@ -352,6 +358,12 @@ int main(int argc, char** argv) {
                                journal.save_service(service) ? "saved" : "not saved");
           }
           break;
+        case kCmdMarkBrake:
+          if (health.drive == kDriveParked && wall_valid(wall_now())) {
+            service.brake_done_wall = wall_now();
+            nbt::app::log_info("brake fluid change marked: %s", journal.save_service(service) ? "saved" : "not saved");
+          }
+          break;
         case kCmdSaveReport: {
           const ReportContext ctx = {&caps, regens, regen_count, sessions, session_count, &st.charge};
           report_saved = journal.write_report(snap, health, dtcs, dtc_count, st.diag.fault_state == kFaultsDone,
@@ -384,7 +396,7 @@ int main(int argc, char** argv) {
       }
       if (have_row) replay_apply(row, &store, now);
     } else if (cfg.mode == kModeDemo) {
-      demo_step(&store, now - t0, now, cfg.scenario);
+      demo_step(&store, now - t0 + demo_at_ms, now, cfg.scenario);
     } else {
       cds.poll(&store, now);
     }
@@ -460,6 +472,7 @@ int main(int argc, char** argv) {
       st.history_on = journal.enabled() && cfg.history;
       st.trip_count = trip_count;
       st.service = service;
+      st.wall = wall_now();
       st.oil_interval_km = cfg.oil_interval;
       st.report_saved = report_saved;
       screens.update(st);

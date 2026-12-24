@@ -41,14 +41,25 @@ class TripMeter {
   float last_dpf_since_;
 };
 
-/* The oil service reminder: the odometer at the last service the owner
- * marked, and the interval chosen in the settings. */
+/* Maintenance reminders the owner keeps: the odometer at the last oil
+ * service (interval from the settings) and the date of the last brake fluid
+ * change. They are the owner's marks, not BMW's Condition Based Service,
+ * which the head unit does not give to applications. */
 struct Service {
-  float oil_done_km;     // < 0: never marked
-  int64_t oil_done_wall; // when it was marked
+  float oil_done_km;       // < 0: never marked
+  int64_t oil_done_wall;   // when it was marked
+  int64_t brake_done_wall; // 0: never marked
 };
 /* Percent of the interval used (0-100+), or -1 when unknown. */
 int service_used_percent(const Service& s, float odometer_km, float interval_km);
+/* Brake fluid: generic guidance is a change every 24 months; the car's own
+ * service display and the service booklet decide. */
+const int kBrakeFluidMonths = 24;
+/* Whether a wall clock reading can be trusted for a date (after 2020). */
+inline bool wall_valid(int64_t wall) { return wall >= 1577836800; }
+/* Whole months since the brake fluid was marked changed, or -1 when unknown
+ * (never marked, or the clock is not set). */
+int service_brake_months(const Service& s, int64_t now_wall);
 
 }  // namespace hs
 

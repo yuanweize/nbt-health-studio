@@ -489,7 +489,11 @@ lv_obj_t* Screens::make_line(lv_obj_t* parent, lv_point_precise_t* pts, int n, i
 void Screens::build_frame() {
   const Look& l = look_;
   title_ = text(screen_, l.item, l.fg, u(14), u(5), u(280));
-  tier_ = text(screen_, l.line, l.faint, u(212), u(8), u(84));
+  /* The tier as an outlined pill after the title. */
+  tier_ = text(screen_, l.line, l.muted, u(212), u(7), u(84), LV_TEXT_ALIGN_CENTER);
+  lv_obj_set_style_border_width(tier_, u(1) > 1 ? u(1) / 2 + 1 : 1, 0);
+  lv_obj_set_style_border_color(tier_, lv_color_hex(l.faint), 0);
+  lv_obj_set_style_radius(tier_, u(8), 0);
   /* The views' marks, tier by tier with a gap between tiers. */
   int32_t x = 300;
   for (int v = 0; v < kViewCount; ++v) {
@@ -535,11 +539,11 @@ void Screens::build_overview() {
     const int32_t w = 153, h = 44, x = 8 + col * (w + 4), y = 52 + row * (h + 3);
     ov_card_[k] = rect(p, u(x), u(y), u(w), u(h), l.panel, u(5));
     ov_stripe_[k] = rect(ov_card_[k], 0, 0, u(3), u(h), l.unknown, 0);
-    ov_name_[k] = text(ov_card_[k], l.item, l.fg, u(10), u(3), u(w - 30), LV_TEXT_ALIGN_LEFT, system_text(k));
-    ov_icon_[k] = rect(ov_card_[k], u(w - 18), u(8), u(10), u(10), l.unknown, u(5));
-    ov_state_[k] = text(ov_card_[k], l.line, l.muted, u(10), u(23), u(w - 16));
-    ov_cov_track_[k] = rect(ov_card_[k], u(10), u(h - 5), u(w - 20), u(2), l.track, u(1));
-    ov_cov_fill_[k] = rect(ov_card_[k], u(10), u(h - 5), 0, u(2), l.ok, u(1));
+    ov_name_[k] = text(ov_card_[k], l.item, l.fg, u(10), u(2), u(w - 28), LV_TEXT_ALIGN_LEFT, system_text(k));
+    ov_icon_[k] = rect(ov_card_[k], u(w - 15), u(7), u(9), u(9), l.unknown, u(5));
+    ov_state_[k] = text(ov_card_[k], l.line, l.muted, u(10), u(21), u(w - 16));
+    ov_cov_track_[k] = rect(ov_card_[k], u(10), u(h - 4), u(w - 20), u(2), l.track, u(1));
+    ov_cov_fill_[k] = rect(ov_card_[k], u(10), u(h - 4), 0, u(2), l.ok, u(1));
   }
 }
 
@@ -611,7 +615,7 @@ void Screens::make_chart(Chart* c, lv_obj_t* parent, int32_t x, int32_t y, int32
 void Screens::build_essential() {
   const Look& l = look_;
   lv_obj_t* p = layer_[kViewEssential] = make_layer(screen_);
-  const int32_t cx = 112, cy = 96, d = 172;
+  const int32_t cx = 112, cy = 86, d = 164;
   /* The tacho: ticks every 500 rpm outside the arc, a red zone from 4500. */
   for (int i = 0; i < 11; ++i) {
     const float a = (135.0f + i * 27.0f) * 3.14159265f / 180.0f;
@@ -623,13 +627,15 @@ void Screens::build_essential() {
     es_ticks_[i] = make_line(p, es_tick_pts_[i], 2, u(1) + (i % 2 ? 0 : 1), i >= 9 ? l.crit : l.muted);
   }
   es_red_ = make_arc(p, cx, cy, d, 4, 135 + 243, 27, mix(l.crit, l.bg, 90), false);
-  es_arc_ = make_arc(p, cx, cy, d - 14, 10, 135, 270, l.track, true);
-  es_rpm_ = text(p, l.huge, l.fg, u(cx - 84), u(cy - 34), u(168), LV_TEXT_ALIGN_CENTER, "-");
-  es_rpm_unit_ = text(p, l.line, l.muted, u(cx - 80), u(cy + 16), u(160), LV_TEXT_ALIGN_CENTER, "rpm");
-  es_rpm_q_ = text(p, l.line, l.muted, u(cx - 80), u(cy - 54), u(160), LV_TEXT_ALIGN_CENTER);
-  es_sub_ = text(p, l.item, l.fg, u(cx - 100), u(cy + 50), u(200), LV_TEXT_ALIGN_CENTER);
-  es_badge_ = rect(p, u(cx - 92), u(cy + 74), u(184), u(18), l.panel_hi, u(9));
-  es_badge_text_ = text(es_badge_, l.line, l.fg, 0, u(1), u(184), LV_TEXT_ALIGN_CENTER);
+  es_arc_ = make_arc(p, cx, cy, d - 14, 8, 135, 270, l.track, true);
+  es_rpm_ = text(p, l.huge, l.fg, u(cx - 64), u(cy - 32), u(128), LV_TEXT_ALIGN_CENTER, "-");
+  lv_obj_set_style_text_letter_space(es_rpm_, -u(2), 0);  // four digits clear of the ring
+  es_rpm_unit_ = text(p, l.line, l.muted, u(cx - 60), u(cy + 18), u(120), LV_TEXT_ALIGN_CENTER, "rpm");
+  es_rpm_q_ = text(p, l.line, l.muted, u(cx - 60), u(cy - 50), u(120), LV_TEXT_ALIGN_CENTER);
+  /* Gear and speed under the arc, clear of its ends and ticks. */
+  es_sub_ = text(p, l.item, l.fg, u(cx - 108), u(cy + 67), u(216), LV_TEXT_ALIGN_CENTER);
+  es_badge_ = rect(p, u(cx - 96), u(cy + 89), u(192), u(17), l.panel_hi, u(8));
+  es_badge_text_ = text(es_badge_, l.line, l.fg, 0, u(1), u(192), LV_TEXT_ALIGN_CENTER);
   set_visible(es_badge_, false);
   const int32_t x0 = 236, y0 = 4, tw = 196, th = 91;
   for (int i = 0; i < 4; ++i)
@@ -658,12 +664,12 @@ void Screens::build_battery() {
   /* Middle: charge state and the electrical values. */
   lv_obj_t* mid = rect(p, u(202), u(4), u(212), u(186), l.panel, u(6));
   bt_state_ = text(mid, l.item, l.fg, u(10), u(4), u(194));
-  bt_state_q_ = text(mid, l.line, l.muted, u(10), u(26), u(194));
+  bt_state_q_ = text(mid, l.line, l.muted, u(10), u(25), u(194));
   for (int i = 0; i < 5; ++i) {
-    bt_row_name_[i] = text(mid, l.line, l.muted, u(10), u(46 + i * 17), u(112));
-    bt_row_value_[i] = text(mid, l.line, l.fg, u(118), u(46 + i * 17), u(86), LV_TEXT_ALIGN_RIGHT);
+    bt_row_name_[i] = text(mid, l.line, l.muted, u(10), u(42 + i * 15), u(112));
+    bt_row_value_[i] = text(mid, l.line, l.fg, u(118), u(42 + i * 15), u(86), LV_TEXT_ALIGN_RIGHT);
   }
-  bt_note_ = para(mid, l.line, l.faint, u(10), u(134), u(194), 3);
+  bt_note_ = para(mid, l.line, l.faint, u(10), u(119), u(194), 4);
   /* Right: the voltage over 10 minutes, with the bands it is judged by. */
   lv_obj_t* right = rect(p, u(420), u(4), u(212), u(186), l.panel, u(6));
   bt_chart_title_ = text(right, l.line, l.fg, u(10), u(4), u(194), LV_TEXT_ALIGN_LEFT, tr(T_BAT_VOLT_TREND));
@@ -677,14 +683,15 @@ void Screens::build_diesel() {
   /* Particulate filter. */
   lv_obj_t* dpf = rect(p, u(8), u(4), u(206), u(186), l.panel, u(6));
   text(dpf, l.line, l.muted, u(10), u(4), u(186), LV_TEXT_ALIGN_LEFT, tr(T_DPF_TITLE));
-  ds_dpf_arc_bg_ = make_arc(dpf, 103, 80, 112, 10, 180, 180, l.track, false);
-  ds_dpf_arc_ = make_arc(dpf, 103, 80, 112, 10, 180, 0, l.data, false);
-  ds_dpf_value_ = text(dpf, l.big, l.fg, u(43), u(46), u(120), LV_TEXT_ALIGN_CENTER, "-");
-  ds_dpf_cap_ = text(dpf, l.line, l.muted, u(13), u(80), u(180), LV_TEXT_ALIGN_CENTER);
-  ds_regen_ = text(dpf, l.line, l.fg, u(10), u(100), u(186), LV_TEXT_ALIGN_CENTER);
+  /* A half-dial; the figure sits on its baseline, inside the ring. */
+  ds_dpf_arc_bg_ = make_arc(dpf, 103, 86, 128, 9, 180, 180, l.track, false);
+  ds_dpf_arc_ = make_arc(dpf, 103, 86, 128, 9, 180, 0, l.data, false);
+  ds_dpf_value_ = text(dpf, l.big, l.fg, u(48), u(58), u(110), LV_TEXT_ALIGN_CENTER, "-");
+  ds_dpf_cap_ = text(dpf, l.line, l.muted, u(10), u(89), u(186), LV_TEXT_ALIGN_CENTER);
+  ds_regen_ = text(dpf, l.line, l.fg, u(10), u(105), u(186), LV_TEXT_ALIGN_CENTER);
   for (int i = 0; i < 4; ++i) {
-    ds_dpf_row_name_[i] = text(dpf, l.line, l.muted, u(10), u(122 + i * 16), u(110));
-    ds_dpf_row_value_[i] = text(dpf, l.line, l.fg, u(116), u(122 + i * 16), u(80), LV_TEXT_ALIGN_RIGHT);
+    ds_dpf_row_name_[i] = text(dpf, l.line, l.muted, u(10), u(124 + i * 15), u(110));
+    ds_dpf_row_value_[i] = text(dpf, l.line, l.fg, u(116), u(124 + i * 15), u(80), LV_TEXT_ALIGN_RIGHT);
   }
   /* Regenerations: the last six. */
   lv_obj_t* hist = rect(p, u(220), u(4), u(200), u(186), l.panel, u(6));
@@ -940,7 +947,8 @@ Command Screens::on_action(const nbt::ui::Action& a, const UiState& s) {
     if (a.kind == Action::kAnswer) {
       dialog_open_ = false;
       page_.dialog = NULL;
-      return dialog_kind_ == 0 && a.index == 0 ? kCmdMarkService : kCmdNone;
+      if (a.index != 0) return kCmdNone;
+      return dialog_kind_ == 0 ? kCmdMarkService : dialog_kind_ == 2 ? kCmdMarkBrake : kCmdNone;
     }
     if (a.kind == Action::kDismiss) {
       dialog_open_ = false;
@@ -958,6 +966,20 @@ Command Screens::on_action(const nbt::ui::Action& a, const UiState& s) {
     case Action::kChoose:
       if (view_ == kViewFaults && a.index > 0) {
         open_fault_dialog(s, static_cast<int>(a.index) - 1);
+        return kCmdNone;
+      }
+      if (view_ == kViewTrip && a.index == 1 && drive_ == kDriveParked && wall_valid(s.wall)) {
+        dialog_ = Dialog();
+        dialog_.title = tr(T_SERVICE_BRAKE);
+        dialog_.text = tr(T_SERVICE_BRAKE_CONFIRM);
+        dialog_.lines = 3;
+        dialog_.items[0] = tr(T_DLG_MARK);
+        dialog_.items[1] = tr(T_DLG_CANCEL);
+        dialog_.item_count = 2;
+        dialog_.focus = 1;
+        dialog_open_ = true;
+        dialog_kind_ = 2;
+        page_.dialog = &dialog_;
         return kCmdNone;
       }
       if (a.index != 0) return kCmdNone;
@@ -1063,12 +1085,14 @@ void Screens::update_frame(const UiState& s) {
   {
     const char* t = lv_label_get_text(title_);
     const int32_t tw = nbt::ui::draw::text_width(t, l.item);
-    const int32_t x = u(14) + tw + u(10), room = u(296) - x;
-    set_visible(tier_, room >= u(56));
-    if (room >= u(56)) {
+    const char* tn = tr(kTierText[kViewTier[view_]]);
+    const int32_t pw = nbt::ui::draw::text_width(tn, l.line) + u(14);
+    const int32_t x = u(14) + tw + u(8), room = u(296) - x;
+    set_visible(tier_, room >= pw);
+    if (room >= pw) {
       lv_obj_set_x(tier_, x);
-      set_width(tier_, room);
-      set_text(tier_, tr(kTierText[kViewTier[view_]]));
+      set_width(tier_, pw);
+      set_text(tier_, tn);
     }
   }
   for (int v = 0; v < kViewCount; ++v) {
@@ -1136,6 +1160,17 @@ void Screens::update_overview(const UiState& s) {
     nbt::ui::textf(line, sizeof(line), tr(kLegend[i]), n);
     set_text(ov_legend_[i], line);
     set_bg(ov_legend_dot_[i], colors[i]);
+  }
+  /* The legend packed after its text, not on fixed columns. */
+  {
+    int32_t x = u(152);
+    for (int i = 0; i < 3; ++i) {
+      lv_obj_set_x(ov_legend_dot_[i], x);
+      lv_obj_set_x(ov_legend_[i], x + u(12));
+      const int32_t tw = nbt::ui::draw::text_width(lv_label_get_text(ov_legend_[i]), l.line);
+      set_width(ov_legend_[i], tw + u(4));
+      x += u(12) + tw + u(18);
+    }
   }
   for (int k = 0; k < kSysCount; ++k) {
     const SystemHealth& sh = h.sys[k];
@@ -1251,7 +1286,7 @@ void Screens::update_essential(const UiState& s) {
   const Reading& speed = s.snap->r[kSpeed];
   signal_value_text(kGear, gear, s.defs, s.units, g, sizeof(g));
   signal_value_text(kSpeed, speed, s.defs, s.units, sp, sizeof(sp));
-  snprintf(sub, sizeof(sub), "%s %s   %s %s", tr(T_SIG_GEAR), g, sp, units_label(kQSpeed, s.units));
+  snprintf(sub, sizeof(sub), "%s %s  ·  %s %s", tr(T_SIG_GEAR), g, sp, units_label(kQSpeed, s.units));
   set_text(es_sub_, sub);
   /* A badge for what matters while driving: a regeneration (keep driving),
    * or a weak charge. */
@@ -1311,8 +1346,10 @@ void Screens::update_battery(const UiState& s) {
   set_text(bt_soc_cap_, tr(T_BAT_SOC));
   const Reading& soh = sn.r[kBatterySoh];
   value_with_unit(kBatterySoh, soh, s.defs, s.units, v, sizeof(v));
-  snprintf(line, sizeof(line), "%s %s", tr(T_BAT_SOH), v);
+  snprintf(line, sizeof(line), "%s %s", tr(T_BAT_SOH), has_value(soh) ? v : quality_text(soh.quality));
   set_text(bt_soh_, line);
+  /* A missing health figure in the small font, so its state fits. */
+  lv_obj_set_style_text_font(bt_soh_, has_value(soh) ? l.item : l.line, 0);
   set_text_color(bt_soh_, fresh(soh) ? (signal_level(kBatterySoh, soh) >= kLvlWarn ? l.warn : l.fg) : l.muted);
   const bool ibs = has_value(sn.r[kBatteryCurrent]) || has_value(soh) || has_value(sn.r[kBatteryTemp]);
   set_text(bt_src_, has_value(soc) ? source_text(soc.source) : quality_text(soc.quality));
@@ -1855,6 +1892,22 @@ void Screens::fill_trip(const UiState& s) {
   } else {
     snprintf(lines_[nl++], sizeof(lines_[0]), "%s", tr(T_TRIP_NONE));
   }
+  /* Brake fluid: the date marked and when generic guidance says it is due. */
+  {
+    const int months = service_brake_months(s.service, s.wall);
+    if (months >= 0) {
+      char a[24], b[24];
+      format_wall(s.service.brake_done_wall, a, sizeof(a));
+      format_wall(s.service.brake_done_wall + static_cast<int64_t>(kBrakeFluidMonths) * 2629746, b, sizeof(b));
+      a[7] = b[7] = 0;  // YYYY-MM
+      char body[96];
+      textf(body, sizeof(body), tr(months >= kBrakeFluidMonths ? T_SERVICE_BRAKE_OVERDUE : T_SERVICE_BRAKE_STATE), a, b);
+      snprintf(lines_[nl++], sizeof(lines_[0]), "%s: %s", tr(T_SERVICE_BRAKE), body);
+    } else {
+      snprintf(lines_[nl++], sizeof(lines_[0]), "%s: %s", tr(T_SERVICE_BRAKE),
+               wall_valid(s.wall) ? tr(T_SERVICE_BRAKE_UNSET) : tr(T_SERVICE_NO_CLOCK));
+    }
+  }
   const float odo = has_value(s.snap->r[kOdometer]) ? s.snap->r[kOdometer].value : -1;
   const int used = service_used_percent(s.service, odo, s.oil_interval_km);
   if (used >= 0) {
@@ -1872,6 +1925,8 @@ void Screens::fill_trip(const UiState& s) {
   for (size_t i = 0; i < nl; ++i) page_.lines[i] = lines_[i];
   page_.line_count = nl;
   items_.add(drive_ == kDriveParked ? tr(T_SERVICE_MARK) : tr(T_SERVICE_LOCKED), kItemAction);
+  items_.add(drive_ != kDriveParked ? tr(T_SERVICE_LOCKED) : wall_valid(s.wall) ? tr(T_SERVICE_BRAKE_MARK) : tr(T_SERVICE_NO_CLOCK),
+             kItemAction);
   /* Trips, then sessions, then regenerations: each row says what it is. */
   for (int i = 0; i < s.trip_count; ++i) {
     const TripRow& r = s.trips[i];

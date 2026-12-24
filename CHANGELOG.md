@@ -5,6 +5,24 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+First public pre-release. Desktop-tested with simulated data; built, signed with the developer key and verified for both head units; **not yet run in a QNX VM, the NBTFoundry simulator or a car**. 0.2.0 stays the rollback.
+
+### Added
+- **Maintenance:** a brake-fluid reminder beside the oil service: mark the change on the car (parked, with the head unit's clock set); Trip & history and the phone show when it was changed and when generic two-year guidance says it is due. Both are the owner's marks, labelled as such: BMW's Condition Based Service data is not offered to applications and is not imitated. `service.txt` gains a `brake` line; older files still load.
+- **Demo videos** of the real desktop application, driven through the controller socket as NBT Manager drives it (`tools/record_demo.py`, `tools/dev.sh demo`): a motorway drive with a regeneration, then every view parked. English and Chinese.
+- `NBT_HS_DEMO_AT` (desktop only): start the simulated drive part-way, for demonstrations.
+
+### Changed
+- **HMI layout pass** (checked in every English and Chinese picture): the tier is an outlined pill after the title; the tacho is smaller with gear and speed below the ring, clear of its ends and ticks, and four digits clear of the ring; the particulate-filter dial is larger with its figure inside; the overview legend is packed after its text; the coverage bar sits on each tile's bottom edge.
+- Texts that were cut: the battery-sensor note, the regeneration evidence ("estimated"), "Health" without a value, the fault count ("Entries: 1 · units answering: 3", no "1 entries"); shorter voltage-band note in five languages.
+- Demo drive: the alternator's low-voltage phases are long (50 s in 150 s), as with BMW's intelligent alternator control, instead of a 6-second square wave.
+- Release workflow: started by hand on a tag; this repository holds no signing key (docs/release.md).
+
+### Verification
+- 429 core checks; 17 launch/policy/safety/package/notice tests; 9 launches under ASan/UBSan; no static constructors; both modules `check_module.py` OK; both packages `nbt-verify` OK.
+
 ## [0.2.0] - 2026-12-24
 
 Desktop-tested with simulated data; built, signed and verified for both head units; **not yet run in a car**. 0.1.0's packages stay in `dist/` as the rollback.

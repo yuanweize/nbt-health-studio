@@ -13,9 +13,14 @@
 # and build/x86/nbt-healthstudio.so for the original NBT.
 name: Release
 
+# Started by hand on a tag (Actions > Release > Run workflow, "Use workflow
+# from: Tags: vX.Y.Z"), not by pushing one: this repository holds no signing
+# key, so 0.x releases are built, signed with the developer key and verified
+# locally (docs/release.md) and published with their evidence. Run this once
+# the "release" environment has APPS_SIGNING_KEY, or NBTFoundry's community
+# catalog builds the package instead (docs/community-submission.md).
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
 
 permissions: {}
 

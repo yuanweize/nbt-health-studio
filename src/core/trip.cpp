@@ -86,6 +86,11 @@ bool TripMeter::update(const Snapshot& s, int64_t wall_now, Trip* ended) {
   return false;
 }
 
+int service_brake_months(const Service& s, int64_t now_wall) {
+  if (!wall_valid(s.brake_done_wall) || !wall_valid(now_wall) || now_wall < s.brake_done_wall) return -1;
+  return static_cast<int>((now_wall - s.brake_done_wall) / 2629746);  // 30.44 days
+}
+
 int service_used_percent(const Service& s, float odometer_km, float interval_km) {
   if (s.oil_done_km < 0 || odometer_km <= 0 || interval_km <= 0) return -1;
   const float used = odometer_km - s.oil_done_km;

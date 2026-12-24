@@ -42,3 +42,25 @@ Dated, append-only record of findings, decisions and their evidence. Newest last
 5. `HealthInput` grew two fields: every aggregate initialisation updated (`-Wmissing-field-initializers` under `-Werror`).
 
 **Evidence (0.2.0).** `docs/evidence/test-desktop-0.2.0.log` (core checks; 17 tests OK), `test-asan-0.2.0.log` (launches under ASan/UBSan; no static constructors), `check-module-0.2.0.txt` (both modules valid, ABI 1.1), `nbt-verify-0.2.0.txt` (both packages verified; 0.1.0 packages kept and their hashes unchanged). Not done: QNX VM (no licensed SDP on this machine; not obtained), car (owner: car not ready for testing; no driving test, no head-unit flashing).
+
+## 2026-12-24: 0.3.0 (first public pre-release)
+
+**Resumed** after the previous session stopped (usage limit) while preparing 0.2.0's release record. State found: `ccc0c8d` committed; the 0.2.0 packages rebuilt from it (`strings` on both modules: `0.2.0 (ccc0c8d)`), their `nbt-verify` output and release notes not committed. Committed as the 0.2.0 record (`bc17fdc`); tags `v0.1.0` (`47ed7e7`) and `v0.2.0` (`ccc0c8d`) added on the commits the packages were built from.
+
+**Upstream check.** NBTFoundry published `simulator` (MPL-2.0): a clean-room NBT / NBT EVO / EntryNav2 simulator that runs NBT Manager and applications unmodified. It needs a licensed QNX SDP 6.5 SP1, x86-64 Linux, and the owner's firmware or PSdZData: none are on this machine (arm64 macOS, no SDP), so V stays "not run" (docs/compatibility.md). `community-apps` defines the catalog entry (`apps/<id>.json`, `"x86": true`); prepared in docs/community-submission.md. The pinned SDK (`cf21a82`) and manager (`c5be18a`) were kept: newer commits are not verified here and the release must match its evidence.
+
+**Car data for maintenance.** NBT Manager's `car-data-properties.tsv` (manager `c5be18a`) lists no Condition Based Service property; BMW's service data is therefore not readable by an application through car data, and no UDS identifier for it is public. Decision: maintenance stays the owner's marks (oil by odometer, brake fluid by date with generic two-year guidance), labelled on the car and the phone as not BMW's service data.
+
+**HMI pass (findings from the 0.2.0 pictures and the first demo recording).**
+1. Gear and speed overlapped the tacho's ends and ticks; the regeneration badge overlapped a tick. Tacho 164 units, ring 8, gear/speed below the arc, digits with −2 letter spacing (four digits clear of the ring).
+2. The particulate-filter figure overlapped its dial: dial 128 units, figure on the baseline.
+3. Cut texts: battery-sensor note (3 lines for 4), "Health Unavailable" (now the small font), "interrupted · by temper…" (evidence now "estimated"), "1 entries" (neutral form in every language), the voltage-band note (shorter, five languages).
+4. The tier was faint text after the title: now an outlined pill; the overview legend is packed after its text.
+5. The demo's alternator square wave (6 s in 30 s) did not look like BMW's intelligent alternator control: 50 s low phases in 150 s.
+6. The shot tool's clock was a year off from its own trips (2025 vs 2026), which made the brake-fluid date wrong in the pictures: set to the demo's day.
+
+**Demo videos.** `tools/record_demo.py` runs the real desktop app under Xvfb with the controller socket, as the launch tests do. The dev image could not be rebuilt with ffmpeg (the host's internal disk had 319 MiB free; Docker's export failed with "no space left on device"), so the recorder also captures xwd pictures in the image, and the host's ffmpeg encodes them with each picture's real duration (`tools/dev.sh demo`). `NBT_HS_DEMO_AT` (desktop only) starts the simulated drive at 398 s so the motorway regeneration is in the video.
+
+**Release workflow.** `.github/workflows/release.yml` ran on every `v*` tag and calls NBT Manager's signing workflow, which needs `APPS_SIGNING_KEY`; this repository has none, so a tag push would fail or race the manual release. It is now started by hand; 0.3.0 is built, signed with the developer key and verified locally.
+
+**Evidence (0.3.0).** `docs/evidence/test-desktop-0.3.0.log` (429 core checks; 17 tests OK), `test-asan-0.3.0.log` (9 launches under ASan/UBSan; no static constructors), `check-module-0.3.0.txt`, `nbt-verify-0.3.0.txt`. Not done: V (above), C (owner: car not ready; no driving test, no flashing).

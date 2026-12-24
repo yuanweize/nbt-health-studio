@@ -393,6 +393,14 @@ enum TextId {
   T_REGEN_NONE,
   T_ST_NOT_READ,  // at most 40 bytes
   T_SRC_CONFIRMED_N,  // at most 60 bytes
+  T_SERVICE_BRAKE,  // at most 60 bytes
+  T_SERVICE_BRAKE_STATE,  // at most 60 bytes
+  T_SERVICE_BRAKE_OVERDUE,  // at most 60 bytes
+  T_SERVICE_BRAKE_UNSET,  // at most 60 bytes
+  T_SERVICE_BRAKE_MARK,  // at most 60 bytes
+  T_SERVICE_NO_CLOCK,  // at most 60 bytes
+  T_SERVICE_BRAKE_CONFIRM,
+  T_SERVICE_OWNER_NOTE,
   kTextCount
 };
 

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 # First test in a car (F11 530d, classic NBT)
 
-**Not done yet** (0.2.0: the owner's car is not ready for testing; no driving test and no head-unit flashing were done). This is the plan; record results in `docs/compatibility.md`, the engineering log and a car compatibility issue. Never post a VIN or full logs.
+**Not done yet** (0.3.0: the owner's car is not ready for testing; no driving test and no head-unit flashing were done). This is the plan; record results in `docs/compatibility.md`, the engineering log and a car compatibility issue. Never post a VIN or full logs.
 
 ## Before the car
 1. Read the head unit's software build (E-Sys or NBT Manager's self test: Car › Self test › Head unit › software build). It must start with `NBT_`.
@@ -36,6 +36,12 @@
 | 18 | Fault memory › push on a code | the explanation opens; units with unknown addresses listed as "not asked" | |
 | 19 | Ignition off, copy the data folder, `python3 tools/hs_report.py <folder>` on a computer | `sessions.csv` has a row; the HTML report opens offline | never share it publicly |
 | 20 | Frame time on the NBT's CPU path on Overview, Systems, Battery, Diesel | turning stays smooth; iDrive responsive | subjective + log |
+
+## 0.3.0 additions (same visit, parked)
+| # | Step | Expect | Record |
+| --- | --- | --- | --- |
+| 21 | Trip & history: does "Mark brake fluid changed" appear (not "The head unit's clock is not set")? | the head unit's clock is valid for applications | yes / no |
+| 22 | Essential at idle and in a short parked rev to 3000 rpm by the owner (passenger checks the screen) | four digits clear of the ring; gear and speed readable below it | photo of the screen only |
 
 ## Stop conditions
 Stop and remove the app if iDrive becomes slow, the camera does not show, audio drops, any warning lights appear that were not there, or the head unit does not sleep. Report what happened.

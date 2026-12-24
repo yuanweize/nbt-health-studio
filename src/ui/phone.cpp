@@ -225,6 +225,21 @@ Command PhonePage::update(const UiState& s) {
       const int used = service_used_percent(s.service, odo, s.oil_interval_km);
       if (used >= 0) companion_.progress(tr(T_SERVICE_OIL), static_cast<unsigned>(used > 100 ? 100 : used));
       else companion_.text(tr(T_SERVICE_UNSET));
+      {
+        const int months = service_brake_months(s.service, s.wall);
+        if (months >= 0) {
+          char a[24], b[24], body[96];
+          format_wall(s.service.brake_done_wall, a, sizeof(a));
+          format_wall(s.service.brake_done_wall + static_cast<int64_t>(kBrakeFluidMonths) * 2629746, b, sizeof(b));
+          a[7] = b[7] = 0;
+          nbt::ui::textf(body, sizeof(body), tr(months >= kBrakeFluidMonths ? T_SERVICE_BRAKE_OVERDUE : T_SERVICE_BRAKE_STATE), a, b);
+          snprintf(line, sizeof(line), "%s: %s", tr(T_SERVICE_BRAKE), body);
+        } else {
+          snprintf(line, sizeof(line), "%s: %s", tr(T_SERVICE_BRAKE), tr(T_SERVICE_BRAKE_UNSET));
+        }
+        companion_.text(line);
+        companion_.text(tr(T_SERVICE_OWNER_NOTE));
+      }
       for (int i = 0; i < s.trip_count && i < 6; ++i) {
         char when[32], a[16];
         format_wall(s.trips[i].wall_start, when, sizeof(when));

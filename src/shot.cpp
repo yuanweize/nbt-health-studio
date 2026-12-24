@@ -213,9 +213,11 @@ int main(int argc, char** argv) {
     st.trip_count = 3;
     st.service.oil_done_km = 178900;
     st.service.oil_done_wall = 1755000000;
+    st.service.brake_done_wall = 1741564800;  // 2025-03-10
+    st.wall = 1798113600;                     // 2026-12-24 12:00, the demo's day
     st.oil_interval_km = 15000;
     st.report_text = report;
-    st.version = "0.2.0";
+    st.version = "0.3.0";
     st.platform = "desktop";
     st.history_on = true;
     st.caps = &caps;

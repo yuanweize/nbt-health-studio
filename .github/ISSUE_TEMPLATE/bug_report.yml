@@ -10,7 +10,7 @@ body:
         Health Studio never needs them. Redact anything personal before attaching a file.
   - type: input
     id: version
-    attributes: {label: Health Studio version, placeholder: "0.2.0"}
+    attributes: {label: Health Studio version, placeholder: "0.3.0"}
     validations: {required: true}
   - type: dropdown
     id: unit

@@ -12,6 +12,13 @@
   <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/yuanweize/nbt-health-studio/releases"><b>Download (pre-release)</b></a> ·
+  <a href="https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-en.mp4">Demo video</a> ·
+  <a href="docs/user-guide.md">User guide</a> ·
+  <a href="https://github.com/yuanweize/nbt-health-studio/actions/workflows/ci.yml"><img src="https://github.com/yuanweize/nbt-health-studio/actions/workflows/ci.yml/badge.svg" alt="CI" align="top"></a>
+</p>
+
 > **Warning: installing software on a head unit can brick it.** Read the [risk and liability disclaimer](DISCLAIMER.md).
 > Health Studio is **read only** by design: it never clears fault codes, codes, flashes or actuates anything. Detailed views and fault reading work **only while parked**.
 > Not a BMW product. Not affiliated with or endorsed by BMW AG or NBTFoundry. BMW, iDrive and NBT are trademarks of BMW AG.
@@ -33,7 +40,7 @@ Health Studio turns the iDrive screen into a calm, readable vehicle health conso
 - **Trends**: any value over ten minutes, gaps where no fresh data came, guidance limits as dashed lines, the trend of the last five minutes.
 - **Expert** (parked): every value with its unit, quality (live / calculated / stale / unavailable / not on this car / replayed), age, exact source path (e.g. `UDS 22 F405 · DME/DDE 12`), session statistics and guidance.
 - **Fault memory** (parked): emission codes (OBD 03/07) and the stored fault memory of seven control units (UDS 19 02), each with an **explanation**: meaning and its evidence, the status in words, the system concerned and where to check, never "replace this part". **It never clears.**
-- **Trip & history**: the current trip, trips, recorded sessions and regenerations, the oil-service reminder.
+- **Trip, history & maintenance**: the current trip, trips, recorded sessions and regenerations; the oil-service and brake-fluid reminders. They are **your own marks**, never presented as BMW's Condition Based Service, which the head unit does not give to applications.
 - **Share report**: a plain-text summary as an offline **QR code**, and a Markdown report on the head unit; `tools/hs_report.py` turns the app's data folder into an offline HTML report with charts.
 - **Data sources**: the vehicle profile and what is fitted on what evidence, what the car granted and answered, the diagnostic path and request rate.
 - **Vehicle profiles**: `auto` assumes nothing; `f1x-n57` (F10/F11 with N57); `f11-n57-scr` (an F11 530d xDrive whose workshop tool lists an SCR unit). Discovery on the car adds evidence, never removes a system.
@@ -55,7 +62,7 @@ Seven languages (English, 简体中文, Deutsch, Français, Italiano, Español, 
 | **Stale data is greyed and labelled** | **Locked while moving** |
 | ![](docs/screens/en/essential-stale.png) | ![](docs/screens/en/locked-while-moving.png) |
 
-Every picture is drawn by the application's own code from its **simulated drive** (`make shots`) and says DEMO. The real desktop window is in [docs/screens/desktop-app-gl.png](docs/screens/desktop-app-gl.png), and through the classic NBT's CPU-frame path in [desktop-app-cpu-frames.png](docs/screens/desktop-app-cpu-frames.png). No picture shows a real car.
+Every picture is drawn by the application's own code from its **simulated drive** (`make shots`) and says DEMO. The demo videos ([English](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-en.mp4), [中文](https://github.com/yuanweize/nbt-health-studio/releases/download/v0.3.0/healthstudio-0.3.0-demo-zh.mp4)) are the real desktop application, driven through the iDrive controller's socket (`tools/dev.sh demo`): a motorway drive with a regeneration, then every view parked. The real desktop window is in [docs/screens/desktop-app-gl.png](docs/screens/desktop-app-gl.png), and through the classic NBT's CPU-frame path in [desktop-app-cpu-frames.png](docs/screens/desktop-app-cpu-frames.png). No picture shows a real car.
 
 ## Where the data comes from
 
@@ -72,12 +79,12 @@ The full catalog, with units, thresholds and where each comes from, is in [docs/
 
 ## Support and verification
 
-Verification levels: **D** = desktop with simulated data · **B** = built for the head unit, checked by the SDK's `check_module.py`, signed and verified by NBT Manager's `nbt-verify` · **V** = QNX VM · **C** = in a car.
+Verification levels: **D** = desktop with simulated data · **B** = built for the head unit, checked by the SDK's `check_module.py`, signed and verified by NBT Manager's `nbt-verify` · **V** = QNX VM or the [NBTFoundry simulator](https://github.com/NBTFoundry/simulator) (both need a licensed QNX SDP 6.5; the simulator also an x86-64 Linux PC and your own firmware: not available to this project yet) · **C** = in a car.
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT, iDrive 4, x86 (`NBT_…`), e.g. F10/F11 LCI with Navigation Professional | `healthstudio-0.2.0-x86.nbt` | ✅ (CPU-frame path) | ✅ | — | — |
-| NBT EVO, iDrive 6, ARMv7 (`NBTevo_…`) | `healthstudio-0.2.0.nbt` | ✅ | ✅ | — | — |
+| NBT, iDrive 4, x86 (`NBT_…`), e.g. F10/F11 LCI with Navigation Professional | `healthstudio-0.3.0-x86.nbt` | ✅ (CPU-frame path) | ✅ | — | — |
+| NBT EVO, iDrive 6, ARMv7 (`NBTevo_…`) | `healthstudio-0.3.0.nbt` | ✅ | ✅ | — | — |
 | EntryNav2 | not packaged | — | — | — | — |
 
 | Feature | D | B | C | Depends on |
@@ -94,7 +101,7 @@ Verification levels: **D** = desktop with simulated data · **B** = built for th
 | DDE manufacturer values (DPF regeneration) | simulated | ✅ | — | the same, with the DDE index recognised |
 | Fault memory read (never clear) | simulated; parser unit-tested | ✅ | — | the same |
 | Phone page (companion) | builds; not run without a phone | ✅ | — | NBT Manager 0.8.0 or later, a paired phone |
-| QR report, history, trips, oil reminder | ✅ | ✅ | — | |
+| QR report, history, trips, oil and brake-fluid reminders | ✅ | ✅ | — | brake fluid: the head unit's clock |
 | Split screen / iDrive status bar | — | — | — | Not offered by the SDK on NBT. NBT Manager's **status line** is used instead (`NO FINDING 10/12`, or `CHECK 92C 12.0V` with a finding). |
 
 Nothing has run in a car yet. [docs/compatibility.md](docs/compatibility.md) lists what each unit and model is known or expected to give, and [docs/car-validation.md](docs/car-validation.md) gives the steps for a first, safe test.
@@ -102,12 +109,13 @@ Nothing has run in a car yet. [docs/compatibility.md](docs/compatibility.md) lis
 ## Quick start (desktop, no car)
 
 ```sh
-git clone <this repository> nbt-health-studio && cd nbt-health-studio
+git clone https://github.com/yuanweize/nbt-health-studio && cd nbt-health-studio
 tools/dev.sh bootstrap        # NBTFoundry SDK + manager at the pinned commits, the NBT toolchain
 tools/dev.sh image            # macOS/Windows: the Docker image for the Linux desktop build
-tools/dev.sh test             # desktop build, 424 unit checks, 17 launch/policy/package tests
+tools/dev.sh test             # desktop build, 429 unit checks, 17 launch/policy/package tests
 tools/dev.sh shots            # docs/screens/*.png from the simulated drive
 tools/dev.sh run demo-parked  # the app in a window (Linux X11, or XQuartz on macOS)
+tools/dev.sh demo             # the demo videos (en, zh) into dist/
 ```
 
 Keys on the desktop: arrows = tilt, Return = push, Backspace = BACK, Tab = OPTION, Escape = quit.
@@ -118,16 +126,16 @@ Replay a recorded session on the desktop: `NBT_HS_REPLAY=path/to/session-0001.cs
 
 You need NBT Manager installed and working on the head unit ([NBTFoundry install guide](https://nbtfoundry.github.io/install.html)), and the head unit coded for apps. **Park first. Do not install while driving.**
 
-1. Build and sign (or take a release): `tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem`. The packages land in `dist/`:
-   - classic NBT (e.g. F11 LCI): `healthstudio-0.2.0-x86.nbt`
-   - NBT EVO: `healthstudio-0.2.0.nbt`
-   - the previous version (`healthstudio-0.1.0*.nbt`) stays in `dist/` as the rollback
+1. Download the package for your head unit from the [latest release](https://github.com/yuanweize/nbt-health-studio/releases) with `SHA256SUMS` and `developer-public.pem`, and check it: `shasum -a 256 -c SHA256SUMS --ignore-missing`.
+   - classic NBT (e.g. F11 LCI, `NBT_…` software): `healthstudio-0.3.0-x86.nbt`
+   - NBT EVO (`NBTevo_…`): `healthstudio-0.3.0.nbt`
+   - or build and sign them yourself: `tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem` (into `dist/`).
 2. Until NBTFoundry's catalog signs it, add your developer key once. Copy `release/developer-public.pem` (or your own) to the phone; in the NBT Manager app go to Car › Manage › Developer keys › Pick a key file, then confirm the same fingerprint on the car.
 3. Open App Manager on the car (NBT: MENU › Multimedia › App Manager), send the `.nbt` from the NBT Manager phone app and approve the install on the car screen.
 4. NBT Manager runs a health check (no screen) before it lists the app. Start it from App Manager.
 
 **Uninstall:** remove Health Studio in NBT Manager (phone app or car screen). This also deletes its data on the head unit: history, trips, service mark and reports.
-**Roll back:** install the older package the same way. NBT Manager accepts an application at any sequence, older ones included.
+**Roll back:** install the older package the same way (the [0.2.0 release](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.2.0) keeps its packages). NBT Manager accepts an application at any sequence, older ones included. Data from a newer version stays readable: 0.2.0 reads the oil mark and ignores the brake-fluid line (it drops that line if it saves a new oil mark).
 **Nothing else changes:** Health Studio adds no plugin, coding, service or startup entry of its own. NBT Manager owns installation.
 
 ## Settings
