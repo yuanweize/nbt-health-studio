@@ -93,7 +93,7 @@ Health Studio turns the iDrive screen into a calm, readable vehicle health conso
 
 Seven languages (English, 简体中文, Deutsch, Français, Italiano, Español, 日本語), NBT Manager's BMW, MINI and Supra themes, metric and imperial units, bar/kPa/psi, day and night.
 
-**Unreleased v0.5.0 candidate:** pinning SDK 0.27.0 and Manager 0.56.0 beta adds six app UI catalogs: Czech, Polish, European Portuguese, Russian, Korean and Traditional Chinese (Taiwan), for 13 languages in total. The six new locales require Manager 0.56.0 or later. They follow Manager's setting, with English fallback. The published v0.4.x releases remain seven-language versions. [Language coverage and verification](docs/locales/README.md).
+**Unreleased v0.5.0 candidate:** pinning SDK 0.27.0 and Manager 0.56.0 beta adds six app UI catalogs: Czech, Polish, European Portuguese, Russian, Korean and Traditional Chinese (Taiwan), for 13 languages in total. The six new locales require Manager 0.56.0 or later. They follow Manager's setting, with English fallback. The published v0.4.x releases remain seven-language versions. [Language coverage and verification](docs/locales/README.md). The candidate also refines the motorsport-inspired HMI into a flatter instrument-first design. [Actual before/after](docs/screens/v0.5.0-candidate/before-after-en.png).
 
 ## Where the data comes from
 

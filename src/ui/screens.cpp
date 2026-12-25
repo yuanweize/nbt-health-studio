@@ -489,16 +489,16 @@ lv_obj_t* Screens::make_line(lv_obj_t* parent, lv_point_precise_t* pts, int n, i
 void Screens::build_frame() {
   const Look& l = look_;
   title_ = text(screen_, l.item, l.fg, u(14), u(5), u(280));
-  /* The tier as an outlined pill after the title. */
+  /* Flat tier tag and short progress segments, no heavy decorative outline. */
   tier_ = text(screen_, l.line, l.muted, u(212), u(7), u(84), LV_TEXT_ALIGN_CENTER);
-  lv_obj_set_style_border_width(tier_, u(1) > 1 ? u(1) / 2 + 1 : 1, 0);
-  lv_obj_set_style_border_color(tier_, lv_color_hex(l.faint), 0);
-  lv_obj_set_style_radius(tier_, u(8), 0);
+  lv_obj_set_style_bg_opa(tier_, LV_OPA_COVER, 0);
+  lv_obj_set_style_bg_color(tier_, lv_color_hex(l.panel), 0);
+  lv_obj_set_style_radius(tier_, u(2), 0);
   /* The views' marks, tier by tier with a gap between tiers. */
   int32_t x = 300;
   for (int v = 0; v < kViewCount; ++v) {
     if (v && kViewTier[v] != kViewTier[v - 1]) x += 6;
-    dots_[v] = rect(screen_, u(x), u(12), u(6), u(6), l.faint, u(3));
+    dots_[v] = rect(screen_, u(x), u(13), u(7), u(3), l.faint, u(1));
     x += 9;
   }
   chip_demo_ = rect(screen_, u(422), u(6), u(54), u(17), l.sim, u(4));
@@ -520,11 +520,11 @@ void Screens::build_overview() {
   lv_obj_t* p = layer_[kViewOverview] = make_layer(screen_);
   /* The health summary across the top: coverage ring, how many systems were
    * checked, the verdict and its legend. */
-  lv_obj_t* card = rect(p, u(8), u(2), u(624), u(46), l.panel, u(8));
-  set_border(card, l.rule, u(1));
+  lv_obj_t* card = rect(p, u(8), u(2), u(624), u(46), mix(l.panel, l.bg, 175), u(3));
   rect(card, u(145), u(8), u(1), u(30), l.rule);
-  ov_ring_bg_ = make_arc(card, 26, 23, 38, 6, 135, 270, l.track, false);
-  for (int i = 0; i < 4; ++i) ov_ring_[i] = make_arc(card, 26, 23, 38, 6, 135, 0, l.ok, false);
+  rect(card, u(0), u(45), u(624), u(1), l.rule);
+  ov_ring_bg_ = make_arc(card, 26, 23, 38, 4, 135, 270, l.track, false);
+  for (int i = 0; i < 4; ++i) ov_ring_[i] = make_arc(card, 26, 23, 38, 4, 135, 0, l.ok, false);
   ov_frac_ = text(card, l.big, l.fg, u(52), u(7), u(96), LV_TEXT_ALIGN_LEFT, "-");
   ov_frac_cap_ = NULL;
   ov_verdict_ = text(card, l.item, l.fg, u(152), u(3), u(466));
@@ -539,14 +539,14 @@ void Screens::build_overview() {
     const int k = kOverviewOrder[i];
     const int col = i % 4, row = i / 4;
     const int32_t w = 153, h = 44, x = 8 + col * (w + 4), y = 52 + row * (h + 3);
-    ov_card_[k] = rect(p, u(x), u(y), u(w), u(h), l.panel, u(7));
-    set_border(ov_card_[k], l.rule, u(1));
-    ov_stripe_[k] = rect(ov_card_[k], u(4), u(6), u(2), u(h - 12), l.unknown, u(1));
-    ov_name_[k] = text(ov_card_[k], l.item, l.fg, u(10), u(2), u(w - 28), LV_TEXT_ALIGN_LEFT, system_text(k));
-    ov_icon_[k] = rect(ov_card_[k], u(w - 15), u(7), u(9), u(9), l.unknown, u(5));
+    ov_card_[k] = rect(p, u(x), u(y), u(w), u(h), l.panel, u(3));
+    /* A slim finding marker; healthy tiles stay calm and unframed. */
+    ov_stripe_[k] = rect(ov_card_[k], u(3), u(4), u(2), u(h - 8), l.unknown, 0);
+    ov_name_[k] = text(ov_card_[k], l.item, l.fg, u(9), u(2), u(w - 23), LV_TEXT_ALIGN_LEFT, system_text(k));
+    ov_icon_[k] = rect(ov_card_[k], u(w - 13), u(8), u(7), u(7), l.unknown, u(4));
     ov_state_[k] = text(ov_card_[k], l.line, l.muted, u(10), u(21), u(w - 16));
-    ov_cov_track_[k] = rect(ov_card_[k], u(10), u(h - 4), u(w - 20), u(2), l.track, u(1));
-    ov_cov_fill_[k] = rect(ov_card_[k], u(10), u(h - 4), 0, u(2), l.ok, u(1));
+    ov_cov_track_[k] = rect(ov_card_[k], u(9), u(h - 3), u(w - 18), u(1), l.track, 0);
+    ov_cov_fill_[k] = rect(ov_card_[k], u(9), u(h - 3), 0, u(1), l.ok, 0);
   }
 }
 
@@ -555,12 +555,8 @@ void Screens::make_tile(Tile* t, lv_obj_t* parent, int32_t x, int32_t y, int32_t
   const Look& l = look_;
   memset(t, 0, sizeof(*t));
   t->sig = -1;
-  t->box = rect(parent, u(x), u(y), u(w), u(h), l.panel, u(big ? 9 : 6));
-  if (big) {
-    set_border(t->box, l.rule, u(1));
-    lv_obj_set_style_bg_grad_color(t->box, lv_color_hex(mix(l.panel, l.bg, 90)), 0);
-    lv_obj_set_style_bg_grad_dir(t->box, LV_GRAD_DIR_VER, 0);
-  }
+  /* Flat telemetry panels: the number, quality and data strip define hierarchy. */
+  t->box = rect(parent, u(x), u(y), u(w), u(h), l.panel, u(3));
   t->name = text(t->box, l.line, l.muted, u(9), u(5), u(w - 30));
   t->quality = text(t->box, l.line, l.muted, u(w - 84), u(5), u(76), LV_TEXT_ALIGN_RIGHT);
   t->dot = rect(t->box, u(w - 15), u(10), u(6), u(6), l.ok, u(3));
@@ -580,8 +576,8 @@ void Screens::make_tile(Tile* t, lv_obj_t* parent, int32_t x, int32_t y, int32_t
     }
     t->extra = text(t->box, l.line, l.muted, u(9), u(h - 17), u(w - 18));
   } else {
-    t->bar_track = rect(t->box, u(9), u(h - 11), u(w - 18), u(4), l.track, u(2));
-    t->bar_fill = rect(t->box, u(9), u(h - 11), 0, u(4), l.ok, u(2));
+    t->bar_track = rect(t->box, u(9), u(h - 10), u(w - 18), u(2), l.track, 0);
+    t->bar_fill = rect(t->box, u(9), u(h - 10), 0, u(2), l.ok, 0);
     t->bar_mark = rect(t->box, u(9), u(h - 14), u(1) > 1 ? u(1) : 1, u(10), l.warn, 0);
     set_visible(t->bar_mark, false);
   }
@@ -626,13 +622,10 @@ void Screens::build_essential() {
   /* A physical-instrument-inspired bezel. Speed is the primary driving value;
    * the surrounding graduated arc remains engine speed, never a speed scale.
    * All objects are LVGL CPU-drawable, including on the classic NBT. */
-  lv_obj_t* dial_panel = rect(p, u(8), u(4), u(220), u(186), l.panel, u(9));
-  set_border(dial_panel, l.rule, u(1));
-  lv_obj_set_style_bg_grad_color(dial_panel, lv_color_hex(mix(l.panel, l.bg, 110)), 0);
-  lv_obj_set_style_bg_grad_dir(dial_panel, LV_GRAD_DIR_VER, 0);
+  rect(p, u(8), u(4), u(220), u(186), mix(l.panel, l.bg, 175), u(3));
   const int32_t cx = 118, cy = 82, d = 140;
-  lv_obj_t* dial_face = rect(p, u(cx - 53), u(cy - 53), u(106), u(106), mix(l.panel, l.bg, 125), u(53));
-  set_border(dial_face, mix(l.rule, l.panel, 96), u(1));
+  /* Open, quiet dial face: the calibrated RPM track and speed are dominant. */
+  rect(p, u(cx - 53), u(cy - 53), u(106), u(106), mix(l.panel, l.bg, 90), u(53));
   /* Motorsport-inspired, not a vehicle-specific redline: calibrated scale
    * marks only. Warning red is reserved for actual health assessments. */
   rect(p, u(19), u(12), u(30), u(2), mix(l.data, l.panel, 140), u(1));
@@ -647,7 +640,7 @@ void Screens::build_essential() {
     es_ticks_[i] = make_line(p, es_tick_pts_[i], 2, u(1) + (i % 2 ? 0 : 1), l.muted);
   }
   es_red_ = make_arc(p, cx, cy, d, 2, 135, 270, mix(l.rule, l.panel, 100), false);
-  es_arc_ = make_arc(p, cx, cy, d - 10, 7, 135, 270, l.track, true);
+  es_arc_ = make_arc(p, cx, cy, d - 10, 6, 135, 270, l.track, true);
   make_arc(p, cx, cy, d - 31, 1, 135, 270, mix(l.rule, l.panel, 64), false);
   es_speed_q_ = text(p, l.line, l.muted, u(cx - 55), u(30), u(110), LV_TEXT_ALIGN_CENTER, tr(T_SIG_SPEED));
   es_speed_ = text(p, l.huge, l.fg, u(cx - 57), u(47), u(114), LV_TEXT_ALIGN_CENTER, "-");
@@ -663,10 +656,9 @@ void Screens::build_essential() {
   text(p, l.line, l.muted, u(176), u(119), u(25), LV_TEXT_ALIGN_CENTER, "5");
   rect(p, u(19), u(140), u(198), u(1), l.rule);
   rect(p, u(118), u(143), u(1), u(25), l.rule);
-  /* Keep the gear number independent of the localized label: a long
-   * translation can ellipsize its caption but never hide the value. */
-  text(p, l.line, l.muted, u(19), u(144), u(64), LV_TEXT_ALIGN_LEFT, tr(T_SIG_GEAR));
-  es_sub_ = text(p, l.item, l.fg, u(85), u(141), u(31), LV_TEXT_ALIGN_CENTER, "-");
+  /* Stack numeric gear and caption in separate lines. Long translations
+   * cannot hide the number; a stale/unknown reading uses its quality caption. */
+  es_sub_ = text(p, l.item, l.fg, u(17), u(141), u(99), LV_TEXT_ALIGN_CENTER, "-");
   es_rpm_ = text(p, l.item, l.fg, u(121), u(141), u(99), LV_TEXT_ALIGN_CENTER, "-");
   es_gear_q_ = text(p, l.line, l.muted, u(17), u(157), u(99), LV_TEXT_ALIGN_CENTER);
   es_rpm_q_ = text(p, l.line, l.muted, u(121), u(157), u(99), LV_TEXT_ALIGN_CENTER);
@@ -1158,7 +1150,7 @@ void Screens::update_frame(const UiState& s) {
   }
   for (int v = 0; v < kViewCount; ++v) {
     set_bg(dots_[v], v == view_ ? l.accent : allowed(v, drive_, s.demo) ? l.muted : l.faint);
-    set_width(dots_[v], u(6));
+    set_width(dots_[v], u(7));
   }
   set_visible(chip_demo_, s.demo || s.replay);
   set_text(chip_demo_text_, tr(s.replay ? T_REPLAY : T_DEMO));
@@ -1239,14 +1231,15 @@ void Screens::update_overview(const UiState& s) {
   for (int k = 0; k < kSysCount; ++k) {
     const SystemHealth& sh = h.sys[k];
     const uint32_t c = status_color(l, sh.status);
-    set_bg(ov_stripe_[k], sh.status == kStOk ? mix(l.ok, l.panel, 175) : c);
+    set_bg(ov_stripe_[k], c);
+    set_visible(ov_stripe_[k], sh.status != kStOk);
     /* The icon: filled for a verdict (OK or a finding), hollow for
      * anything not fully checked. */
     const bool filled = sh.status == kStOk || sh.status >= kStNote;
     set_bg(ov_icon_[k], c);
     lv_obj_set_style_bg_opa(ov_icon_[k], filled ? LV_OPA_COVER : LV_OPA_TRANSP, 0);
     set_border(ov_icon_[k], c, filled ? 0 : u(2));
-    lv_obj_set_style_radius(ov_icon_[k], sh.status == kStNotMonitored ? u(2) : u(5), 0);
+    lv_obj_set_style_radius(ov_icon_[k], sh.status == kStNotMonitored ? u(1) : u(4), 0);
     /* The status in words (the bar under it shows the coverage); a finding
      * names its value. */
     if (sh.level >= kLvlInfo && sh.signal >= 0) {
@@ -1263,7 +1256,7 @@ void Screens::update_overview(const UiState& s) {
     const bool sel = focus_ && kOverviewOrder[ov_sel_] == k;
     set_bg(ov_card_[k], sel ? l.panel_hi : l.panel);
     set_border(ov_card_[k], sel ? l.accent : sh.status >= kStNote ? mix(c, l.panel, 80) : l.rule,
-               sel ? u(2) : u(1));
+               sel ? u(2) : sh.status >= kStNote ? u(1) : 0);
   }
 }
 
@@ -1280,7 +1273,7 @@ void Screens::update_tile(Tile* t, int sig, const UiState& s, bool spark) {
   const int level = signal_level(sig, r);
   const bool alarming = !spark && fresh(r) && level >= kLvlWarn;
   set_text_color(t->value, alarming ? level_color(l, level) : fresh(r) ? l.fg : l.muted);
-  if (!spark) set_border(t->box, alarming ? mix(level_color(l, level), l.panel, 70) : l.rule, u(1));
+  if (!spark) set_border(t->box, alarming ? mix(level_color(l, level), l.panel, 70) : l.rule, alarming ? u(1) : 0);
   set_text(t->unit, has_value(r) && signal_def(sig).quantity != kQState ? signal_unit(sig, s.defs, s.units) : "");
   /* Live, simulated and replayed values carry a dot (the chip says which);
    * any other quality is spelled out. */
@@ -1358,8 +1351,8 @@ void Screens::update_essential(const UiState& s) {
   signal_value_text(kSpeed, speed, s.defs, s.units, sp, sizeof(sp));
   set_text(es_sub_, g);
   set_text_color(es_sub_, fresh(gear) ? l.fg : l.muted);
-  set_text(es_gear_q_, fresh(gear) ? "" : quality_text(gear.quality));
-  set_text_color(es_gear_q_, quality_color(l, gear.quality));
+  set_text(es_gear_q_, fresh(gear) ? tr(T_SIG_GEAR) : quality_text(gear.quality));
+  set_text_color(es_gear_q_, fresh(gear) ? l.muted : quality_color(l, gear.quality));
   set_text(es_speed_, sp);
   set_text_color(es_speed_, fresh(speed) ? l.fg : l.muted);
   set_text(es_speed_q_, fresh(speed) ? tr(T_SIG_SPEED) : quality_text(speed.quality));

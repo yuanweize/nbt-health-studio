@@ -10,6 +10,7 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 - Pin official SDK 0.27.0 and Manager 0.56.0 beta; use the SDK language IDs without a local override. The new languages need Manager 0.56.0+.
 - Generate application-specific Hangul and Traditional Chinese CJK font faces, retain the SDK Latin/Cyrillic font, and test complete catalog parity, byte limits, placeholders, actual localized Companion launch and unknown-code fallback.
 - Translation drafts welcome native review. No new diagnostic requests, permissions, vehicle operations or changes to history retention.
+- Flat motorsport-inspired header, Overview and Essential telemetry polish: calm healthy panels, thin coverage/data strips, distinct finding and focus treatment, and separate numerical gear display. Existing interaction and safety policy unchanged.
 
 ## [0.4.1] - 2026-12-24
 
