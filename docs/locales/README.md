@@ -20,7 +20,7 @@ Published v0.4.x supports seven UI languages. The **unreleased v0.5.0 candidate*
 
 English and Simplified Chinese remain the maintained references. Other translations welcome native-speaker review, including automotive terminology, safety text and short labels.
 
-[Actual desktop rendering evidence — all 13 languages](../screens/v0.5.0-candidate/README.md).
+[Actual desktop rendering evidence — all 13 languages](../screens/v0.5.0-candidate/README.md). [Complete candidate verification](../evidence/sdk-0.27.0-0.5.0-candidate.md).
 
 ## Upstream and maintenance
 
