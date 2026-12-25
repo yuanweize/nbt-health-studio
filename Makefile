@@ -24,8 +24,8 @@ BUILD_DIR ?= build
 OBJ_DIR := $(BUILD_DIR)/obj
 GEN_DIR := $(BUILD_DIR)/gen
 
-APP_VERSION ?= 0.4.1
-APP_SEQ ?= 5
+APP_VERSION ?= 0.5.0
+APP_SEQ ?= 6
 APP_KEY ?=
 # Upstream checkouts at the commits release/sdk.ref and release/manager.ref
 # name (tools/bootstrap.sh puts them in .deps/). Override as needed.
@@ -88,7 +88,7 @@ FORCE:
 # --- Texts and fonts (Noto Sans CJK from the distribution's fonts-noto-cjk;
 # the large figures from LVGL's Montserrat in the SDK) ---
 NOTO_CJK ?= /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
-UI_TEXT = $(PYTHON) $(NBT_SDK_ROOT)/tools/ui_text.py --catalog text --header src/text.hpp \
+UI_TEXT = $(PYTHON) $(NBT_SDK_ROOT)/tools/ui_text.py --all --catalog text --header src/text.hpp \
 	--source src/text.cpp --namespace healthstudio --guard HEALTHSTUDIO_TEXT_HPP
 UI_FONTS = $(PYTHON) $(NBT_SDK_ROOT)/tools/make_ui_fonts.py --catalog text --out src/fonts
 
@@ -152,6 +152,7 @@ unit:
 
 # --- Tests ---
 test: host
+	$(PYTHON) tools/validate_locales.py
 	$(UI_TEXT) --check
 	$(UI_FONTS) --check
 	$(PYTHON) tools/gen_catalog.py --check

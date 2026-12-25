@@ -3,7 +3,7 @@
 
 # NBT Health Studio — Deutsch
 
-[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md)
+[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md) · [Русский](ru.md) · [繁體中文](zh-TW.md)
 
 NBT Health Studio ist eine unabhängige Open-Source-Anwendung (MPL-2.0) für NBT Manager. Sie zeigt Fahrzeugzustand, Messwerte, Verläufe, Batterie und Diesel-Abgasnachbehandlung sowie den Fehlerspeicher auf dem iDrive-Bildschirm. Die Diagnose ist ausschließlich lesend; Detailansichten und Fehlerabfragen sind nur im Stand verfügbar. Es werden nur Daten dargestellt, die der Fahrzeugdatenquelle tatsächlich vorliegen.
 
@@ -76,7 +76,7 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## Kompatibilität und Nachweise
 
-D = Desktop mit Simulation, B = Target-Build, SDK `check_module.py`, Signatur und `nbt-verify`; V = QNX-VM/NBTFoundry-Simulator (lizenzierte QNX SDP 6.5, für Simulator zusätzlich x86-64 Linux und eigene Firmware), C = Fahrzeug. V und C fehlen. DDE/SCR/IBS und CDS sind simuliert, Fehlerparser und Decoder getestet; SCR/IBS benötigen ggf. CSV. Companion baut, nicht auf gekoppeltem Telefon getestet (Manager ≥0.8.0). Keine Split-Screen-/iDrive-Statusleiste auf NBT: Manager-Statuszeile. Diagnose benötigt Bridge 1.26 runner und Route (ENET/Gateway oder MOST). 429 Unit-Checks, 17 Start-/Policy-/Pakettests lokal; CI eingerichtet, nicht gelaufen. Unbekannte Geschwindigkeit gilt nicht als Stand.
+D = Desktop mit Simulation, B = Target-Build, SDK `check_module.py`, Signatur und `nbt-verify`; V = QNX-VM/NBTFoundry-Simulator (lizenzierte QNX SDP 6.5, für Simulator zusätzlich x86-64 Linux und eigene Firmware), C = Fahrzeug. V und C fehlen. DDE/SCR/IBS und CDS sind simuliert, Fehlerparser und Decoder getestet; SCR/IBS benötigen ggf. CSV. Companion baut, nicht auf gekoppeltem Telefon getestet (Manager ≥0.8.0). Keine Split-Screen-/iDrive-Statusleiste auf NBT: Manager-Statuszeile. Diagnose benötigt Bridge 1.26 runner und Route (ENET/Gateway oder MOST). 485 Unit-Checks, 19 Start-/Policy-/Pakettests lokal; CI eingerichtet, nicht gelaufen. Unbekannte Geschwindigkeit gilt nicht als Stand.
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ tools/dev.sh run demo-parked
 tools/dev.sh demo
 ```
 
-Bootstrap lädt festgelegte SDK/Manager-Commits und Toolchain, Image Docker für macOS/Windows. Test umfasst 429 Unit-Checks und 17 Start-/Policy-/Pakettests; shots erzeugt Screenshots, run startet X11/XQuartz, demo erzeugt EN/ZH-Videos. Pfeile = Kippen, Enter = Drücken, Backspace = BACK, Tab = OPTION, Esc = Ende. Quelle `NBT_SETTING_SOURCE`: zusätzlich `demo-nodata`, `demo-stale`, `demo-cardata`; `demo-std` simuliert klassisches NBT ohne Definitionen. Wiedergabe: `NBT_HS_REPLAY=path/to/session-0001.csv` bei `demo`. Bericht: `python3 tools/hs_report.py <folder> -o report.html`.
+Bootstrap lädt festgelegte SDK/Manager-Commits und Toolchain, Image Docker für macOS/Windows. Test umfasst 485 Unit-Checks und 19 Start-/Policy-/Pakettests; shots erzeugt Screenshots, run startet X11/XQuartz, demo erzeugt EN/ZH-Videos. Pfeile = Kippen, Enter = Drücken, Backspace = BACK, Tab = OPTION, Esc = Ende. Quelle `NBT_SETTING_SOURCE`: zusätzlich `demo-nodata`, `demo-stale`, `demo-cardata`; `demo-std` simuliert klassisches NBT ohne Definitionen. Wiedergabe: `NBT_HS_REPLAY=path/to/session-0001.csv` bei `demo`. Bericht: `python3 tools/hs_report.py <folder> -o report.html`.
 
 ## Installation auf der Headunit
 

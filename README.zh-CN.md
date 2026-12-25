@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <b>简体中文</b> · <a href="docs/locales/de.md">Deutsch</a> · <a href="docs/locales/fr.md">Français</a> · <a href="docs/locales/it.md">Italiano</a> · <a href="docs/locales/es.md">Español</a> · <a href="docs/locales/ja.md">日本語</a> · <a href="docs/locales/cs.md">Čeština</a> · <a href="docs/locales/pt.md">Português</a> · <a href="docs/locales/ko.md">한국어</a> · <a href="docs/locales/pl.md">Polski</a>
+  <a href="README.md">English</a> · <b>简体中文</b> · <a href="docs/locales/de.md">Deutsch</a> · <a href="docs/locales/fr.md">Français</a> · <a href="docs/locales/it.md">Italiano</a> · <a href="docs/locales/es.md">Español</a> · <a href="docs/locales/ja.md">日本語</a> · <a href="docs/locales/cs.md">Čeština</a> · <a href="docs/locales/pt.md">Português</a> · <a href="docs/locales/ko.md">한국어</a> · <a href="docs/locales/pl.md">Polski</a> · <a href="docs/locales/ru.md">Русский</a> · <a href="docs/locales/zh-TW.md">繁體中文</a>
 </p>
 
 [语言覆盖：应用界面与文档的区别](docs/locales/README.md)
@@ -93,7 +93,7 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 
 支持七种语言（English、简体中文、Deutsch、Français、Italiano、Español、日本語），沿用 NBT Manager 的 BMW、MINI、Supra 主题，支持公制/英制、bar/kPa/psi、昼/夜模式。
 
-捷克语、欧洲葡萄牙语、韩语及波兰语的完整应用翻译草稿已[准备好等待 SDK 接入](localization/pending-sdk/README.md)，目前尚不是可用的界面语言。
+**尚未发布的 v0.5.0 候选版：**固定 SDK 0.27.0 与 Manager 0.56.0 Beta，加入捷克语、波兰语、欧洲葡萄牙语、俄语、韩语及繁体中文（台湾），共 13 种应用界面语言。新增六语要求 Manager 0.56.0 或更新版本，随 Manager 语言选择，未识别语言回退英语。已发布的 v0.4.x 保持七语。[语言覆盖与验证](docs/locales/README.md)。
 
 ## 数据从哪里来
 

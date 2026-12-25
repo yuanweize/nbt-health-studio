@@ -3,11 +3,11 @@
 
 # NBT Health Studio — 한국어
 
-[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md)
+[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md) · [Русский](ru.md) · [繁體中文](zh-TW.md)
 
 NBT Health Studio는 NBT Manager용 독립 오픈소스 애플리케이션(MPL-2.0)입니다. iDrive 화면에 차량 상태, 측정값 및 추세, 배터리, 디젤 배기가스 후처리와 고장 기록을 표시합니다. 진단은 읽기 전용이며, 상세 화면과 고장 기록 읽기는 주차 상태에서만 사용할 수 있습니다. 차량 데이터 소스에서 실제 제공하는 값만 표시합니다.
 
-이 문서는 한국어입니다. 현재 NBT Manager와 SDK에서 한국어 UI를 제공하지 않으므로 애플리케이션의 사용 가능한 언어가 아닙니다.
+이 문서는 한국어입니다. 아직 출시되지 않은 0.5.0 후보 버전은 NBT Manager 0.56.0 이상에서 한국어 UI를 제공하며, 출시된 0.4.x는 7개 언어를 지원합니다.
 
 > 설치는 사용자 책임입니다. 헤드 유닛 변경으로 제품을 사용할 수 없게 될 수 있습니다. v0.3.0은 기존 NBT(x86)와 NBT EVO(ARMv7)용으로 빌드되었으며 시뮬레이션 데이터를 사용한 데스크톱에서 검증했습니다. QNX 가상 머신이나 실제 차량에서는 아직 테스트하지 않았습니다.
 
@@ -76,7 +76,7 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## 호환성 및 검증
 
-D = 데스크톱 시뮬레이션, B = 대상 빌드·SDK `check_module.py`·서명·`nbt-verify`, V = QNX VM/NBTFoundry simulator (정품 라이선스 QNX SDP 6.5 필요, simulator는 또한 x86-64 Linux PC와 소유한 펌웨어 필요), C = 실차. V/C 미검증. SCR/IBS/CDS 시뮬레이션, 디코더 및 고장 파서 단위검증. Companion 빌드 완료, 페어링 전화 미검증(Manager ≥0.8.0). 진단에는 bridge runner 1.26 및 DME에 연결되는 ENET/gateway 또는 MOST 경로가 필요. NBT SDK는 분할 화면/iDrive 상태 표시줄을 제공하지 않아 Manager 상태줄 사용. 로컬 단위 429항목, 시작/정책/패키지 17개 테스트, CI 구성됐으나 미실행. 속도 미확인은 주차로 간주하지 않습니다.
+D = 데스크톱 시뮬레이션, B = 대상 빌드·SDK `check_module.py`·서명·`nbt-verify`, V = QNX VM/NBTFoundry simulator (정품 라이선스 QNX SDP 6.5 필요, simulator는 또한 x86-64 Linux PC와 소유한 펌웨어 필요), C = 실차. V/C 미검증. SCR/IBS/CDS 시뮬레이션, 디코더 및 고장 파서 단위검증. Companion 빌드 완료, 페어링 전화 미검증(Manager ≥0.8.0). 진단에는 bridge runner 1.26 및 DME에 연결되는 ENET/gateway 또는 MOST 경로가 필요. NBT SDK는 분할 화면/iDrive 상태 표시줄을 제공하지 않아 Manager 상태줄 사용. 로컬 단위 485항목, 시작/정책/패키지 19개 테스트, CI 구성됐으나 미실행. 속도 미확인은 주차로 간주하지 않습니다.
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ tools/dev.sh run demo-parked
 tools/dev.sh demo
 ```
 
-bootstrap으로 고정된 SDK/Manager 커밋 및 툴체인, image로 macOS/Windows Linux Docker, test로 429검사+17테스트, shots로 화면 캡처, run으로 X11/XQuartz 창, demo로 EN/ZH 영상 생성. 방향키=틸트, Enter=누름, Backspace=BACK, Tab=OPTION, Esc=종료. `NBT_SETTING_SOURCE`는 `demo-nodata`, `demo-stale`, `demo-cardata`도 지원; `demo-std`는 정의 파일 없는 클래식 NBT 모의 데이터. `demo`에 `NBT_HS_REPLAY=path/to/session-0001.csv`로 재생, `python3 tools/hs_report.py <folder> -o report.html`로 보고서 생성.
+bootstrap으로 고정된 SDK/Manager 커밋 및 툴체인, image로 macOS/Windows Linux Docker, test로 485검사+19테스트, shots로 화면 캡처, run으로 X11/XQuartz 창, demo로 EN/ZH 영상 생성. 방향키=틸트, Enter=누름, Backspace=BACK, Tab=OPTION, Esc=종료. `NBT_SETTING_SOURCE`는 `demo-nodata`, `demo-stale`, `demo-cardata`도 지원; `demo-std`는 정의 파일 없는 클래식 NBT 모의 데이터. `demo`에 `NBT_HS_REPLAY=path/to/session-0001.csv`로 재생, `python3 tools/hs_report.py <folder> -o report.html`로 보고서 생성.
 
 ## 헤드 유닛 설치
 

@@ -24835,7 +24835,7 @@ extern const lv_font_t nbt_ui_fonts_latin_48;
 const lv_font_t healthstudio_fonts_jp_48 = {
     .get_glyph_dsc = lv_font_get_glyph_dsc_fmt_txt,
     .get_glyph_bitmap = lv_font_get_bitmap_fmt_txt,
-    .line_height = 50,
+    .line_height = 51,
     .base_line = 9,
     .cap_height = 34,
     .x_height = 25,

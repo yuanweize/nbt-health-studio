@@ -3,11 +3,11 @@
 
 # NBT Health Studio — Čeština
 
-[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md)
+[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md) · [Русский](ru.md) · [繁體中文](zh-TW.md)
 
 NBT Health Studio je nezávislá open-source aplikace (MPL-2.0) pro NBT Manager. Na obrazovce iDrive zobrazuje stav vozidla, naměřené hodnoty, jejich vývoj, akumulátor, následnou úpravu výfukových plynů vznětového motoru a paměť závad. Diagnostika je pouze pro čtení; podrobné obrazovky a čtení závad jsou dostupné pouze při zaparkovaném vozidle. Zobrazují se jen údaje skutečně poskytované zdroji vozidla.
 
-Tento dokument je v češtině. České uživatelské rozhraní zatím není podporováno v NBT Manageru a SDK; nejde o dostupný jazyk aplikace.
+Tento průvodce je česky. Čeština je v nevydané vývojové verzi 0.5.0 dostupná s NBT Managerem 0.56.0 nebo novějším; vydané verze 0.4.x mají sedm jazyků.
 
 > Instalace je na vlastní nebezpečí: úprava hlavní jednotky může způsobit její nefunkčnost. Verze 0.3.0 byla sestavena pro klasické NBT (x86) a NBT EVO (ARMv7) a ověřena na počítači se simulovanými daty. Test ve virtuálním stroji QNX ani v reálném vozidle zatím neproběhl.
 
@@ -76,7 +76,7 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## Kompatibilita a ověření
 
-D = desktop se simulací; B = sestavení cílového modulu, SDK `check_module.py`, podpis a `nbt-verify`; V = QNX VM nebo simulátor NBTFoundry (licencované QNX SDP 6.5, pro simulátor i x86-64 Linux a vlastní firmware); C = vozidlo. V/C dosud neprovedeny. SCR/IBS/CDS simulované, dekodéry a parser závad testované. Companion sestaven, nespouštěn se spárovaným telefonem (Manager ≥0.8.0). Diagnostika závisí na bridge runneru 1.26 a trase k DME (ENET/gateway nebo MOST). SDK NBT nenabízí split-screen/stavový panel iDrive, používá stavový řádek Manageru. Lokálně 429 jednotkových kontrol, 17 testů start/policy/balík; CI nakonfigurována, ale ještě neběžela. Neznámá rychlost se nepovažuje za stání.
+D = desktop se simulací; B = sestavení cílového modulu, SDK `check_module.py`, podpis a `nbt-verify`; V = QNX VM nebo simulátor NBTFoundry (licencované QNX SDP 6.5, pro simulátor i x86-64 Linux a vlastní firmware); C = vozidlo. V/C dosud neprovedeny. SCR/IBS/CDS simulované, dekodéry a parser závad testované. Companion sestaven, nespouštěn se spárovaným telefonem (Manager ≥0.8.0). Diagnostika závisí na bridge runneru 1.26 a trase k DME (ENET/gateway nebo MOST). SDK NBT nenabízí split-screen/stavový panel iDrive, používá stavový řádek Manageru. Lokálně 485 jednotkových kontrol, 19 testů start/policy/balík; CI nakonfigurována, ale ještě neběžela. Neznámá rychlost se nepovažuje za stání.
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ tools/dev.sh run demo-parked
 tools/dev.sh demo
 ```
 
-Bootstrap stáhne fixované SDK/Manager a toolchain; image připraví Docker Linux na macOS/Windows; test = 429 kontrol +17 testů; shots vytvoří snímky; run používá X11/XQuartz; demo vytvoří EN/ZH videa. Šipky = naklopení, Enter = stisk, Backspace = BACK, Tab = OPTION, Esc = konec. `NBT_SETTING_SOURCE` i `demo-nodata`, `demo-stale`, `demo-cardata`; `demo-std` simuluje NBT bez definic. Přehrání: `NBT_HS_REPLAY=path/to/session-0001.csv` se zdrojem `demo`; zpráva `python3 tools/hs_report.py <folder> -o report.html`.
+Bootstrap stáhne fixované SDK/Manager a toolchain; image připraví Docker Linux na macOS/Windows; test = 485 kontrol +19 testů; shots vytvoří snímky; run používá X11/XQuartz; demo vytvoří EN/ZH videa. Šipky = naklopení, Enter = stisk, Backspace = BACK, Tab = OPTION, Esc = konec. `NBT_SETTING_SOURCE` i `demo-nodata`, `demo-stale`, `demo-cardata`; `demo-std` simuluje NBT bez definic. Přehrání: `NBT_HS_REPLAY=path/to/session-0001.csv` se zdrojem `demo`; zpráva `python3 tools/hs_report.py <folder> -o report.html`.
 
 ## Instalace do hlavní jednotky
 

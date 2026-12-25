@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/locales/de.md">Deutsch</a> · <a href="docs/locales/fr.md">Français</a> · <a href="docs/locales/it.md">Italiano</a> · <a href="docs/locales/es.md">Español</a> · <a href="docs/locales/ja.md">日本語</a> · <a href="docs/locales/cs.md">Čeština</a> · <a href="docs/locales/pt.md">Português</a> · <a href="docs/locales/ko.md">한국어</a> · <a href="docs/locales/pl.md">Polski</a>
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/locales/de.md">Deutsch</a> · <a href="docs/locales/fr.md">Français</a> · <a href="docs/locales/it.md">Italiano</a> · <a href="docs/locales/es.md">Español</a> · <a href="docs/locales/ja.md">日本語</a> · <a href="docs/locales/cs.md">Čeština</a> · <a href="docs/locales/pt.md">Português</a> · <a href="docs/locales/ko.md">한국어</a> · <a href="docs/locales/pl.md">Polski</a> · <a href="docs/locales/ru.md">Русский</a> · <a href="docs/locales/zh-TW.md">繁體中文</a>
 </p>
 
 [Language coverage: application UI vs. documentation](docs/locales/README.md)
@@ -93,7 +93,7 @@ Health Studio turns the iDrive screen into a calm, readable vehicle health conso
 
 Seven languages (English, 简体中文, Deutsch, Français, Italiano, Español, 日本語), NBT Manager's BMW, MINI and Supra themes, metric and imperial units, bar/kPa/psi, day and night.
 
-Complete Czech, European Portuguese, Korean and Polish app-text drafts are [ready for future SDK integration](localization/pending-sdk/README.md); they are not active UI languages yet.
+**Unreleased v0.5.0 candidate:** pinning SDK 0.27.0 and Manager 0.56.0 beta adds six app UI catalogs: Czech, Polish, European Portuguese, Russian, Korean and Traditional Chinese (Taiwan), for 13 languages in total. The six new locales require Manager 0.56.0 or later. They follow Manager's setting, with English fallback. The published v0.4.x releases remain seven-language versions. [Language coverage and verification](docs/locales/README.md).
 
 ## Where the data comes from
 

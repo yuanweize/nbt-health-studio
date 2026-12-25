@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Validate the staged catalogs without modifying the current seven-language build."""
+"""Validate every runtime catalog against source English."""
 from collections import Counter
 from pathlib import Path
 import re
@@ -9,9 +9,9 @@ import sys
 KEY = re.compile(r"^[a-z][a-z0-9_]*$")
 PLACEHOLDER = re.compile(r"\{[^}]*\}")
 LIMIT = re.compile(r"^#@\s*max\s+(\d+)\s*$")
-LANGUAGES = ("cs", "pt", "ko", "pl")
-HERE = Path(__file__).resolve().parent
-ENGLISH = HERE.parents[1] / "text" / "en.txt"
+LANGUAGES = ("en", "de", "es", "fr", "it", "ja", "zh", "cs", "pt", "ko", "pl", "ru", "zh-TW")
+HERE = Path(__file__).resolve().parents[1] / "text"
+ENGLISH = HERE / "en.txt"
 
 
 def parse(path):
@@ -41,7 +41,12 @@ def parse(path):
 
 def main():
     english, limits, directives = parse(ENGLISH)
+    if {p.stem for p in HERE.glob("*.txt")} != set(LANGUAGES):
+        raise ValueError("unexpected runtime locale catalog set")
+    print(f"en: {len(english)} source keys")
     for code in LANGUAGES:
+        if code == "en":
+            continue
         file = HERE / f"{code}.txt"
         translations, other_limits, other_directives = parse(file)
         if list(translations) != list(english):
@@ -56,7 +61,7 @@ def main():
         unchanged = [key for key, text in translations.items() if text == english[key]]
         print(f"{code}: {len(translations)}/{len(english)} keys, directives, placeholders, UTF-8 byte limits OK")
         print(f"  identical wording (review for legitimate names/units/shared terms): {', '.join(unchanged)}")
-    print("All pending catalogs passed structural validation. This is not language, font, or device acceptance.")
+    print("All runtime catalogs passed structural validation. This is not language, font, or device acceptance.")
 
 
 if __name__ == "__main__":

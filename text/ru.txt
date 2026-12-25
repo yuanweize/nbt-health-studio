@@ -1,0 +1,451 @@
+# SPDX-License-Identifier: MPL-2.0
+# Health Studio's texts: one `key = text` per line, the same keys in every
+# language file (this one, English, defines them and their order). `make text`
+# turns them into src/text.hpp / src/text.cpp (the SDK's tools/ui_text.py) and
+# the Chinese and Japanese characters into src/fonts; `make test` fails while
+# either is stale. Units, signal keys and the status line are not here.
+# Translations other than English and Simplified Chinese are first drafts:
+# corrections by native speakers are welcome (CONTRIBUTING.md).
+
+#@ max 40
+app_name = Health Studio
+view_overview = Обзор
+view_essential = Основное
+view_advanced = Расширенное
+view_systems = Системы
+view_trends = Графики
+view_expert = Эксперт
+view_faults = Журнал ошибок
+view_trip = Поездки
+view_report = Отчёт
+view_sources = Источники
+
+# Short value names (tiles, lists).
+sig_rpm = Обороты двигателя
+sig_load = Нагрузка двигателя
+sig_torque = Крутящий момент
+sig_pedal = Педаль газа
+sig_engine_runtime = Время работы
+sig_engine_state = Двигатель
+sig_coolant = Охлажд. жидкость
+sig_oil_temp = Масло двигателя
+sig_intake_air = Воздух на впуске
+sig_map = Давление во впуске
+sig_baro = Давление воздуха
+sig_boost = Наддув
+sig_boost_target = Цель наддува
+sig_maf = Расход воздуха
+sig_egr_cmd = Команда EGR
+sig_rail_pressure = Давление в рампе
+sig_fuel_rate = Расход топлива
+sig_fuel_level = Уровень топлива
+sig_fuel_litres = Топливо в баке
+sig_range = Запас хода
+sig_avg_consumption = Средний расход
+sig_module_voltage = Напряжение питания
+sig_battery_charge = Заряд АКБ
+sig_battery_soh = Состояние АКБ
+sig_battery_current = Ток АКБ
+sig_egt = Выхлопные газы
+sig_dpf_dp = Перепад давления DPF
+sig_dpf_in = Вход DPF
+sig_dpf_out = Выход DPF
+sig_dpf_soot = Сажа в DPF
+sig_dpf_since = После регенерации
+sig_dpf_avg = Между регенерациями
+sig_adblue_level = Уровень AdBlue
+sig_speed = Скорость
+sig_gear = Передача
+sig_gearbox_oil = Масло КПП
+sig_tpms = Давление шин
+sig_park_brake = Стояночный тормоз
+sig_ambient = Наружный воздух
+sig_odometer = Одометр
+sig_mil = Лампа неисправности
+sig_obd_dtc_count = Коды выбросов
+sig_dist_mil = Км с лампой MIL
+sig_dist_clear = После сброса кодов
+sig_day_night = День/ночь
+
+sys_engine = Двигатель
+sys_cooling = Охлаждение
+sys_lubrication = Смазка
+sys_air = Впуск/наддув
+sys_fuel = Топливо
+sys_electrical = Электрика
+sys_exhaust = Выхлоп
+sys_drivetrain = Привод
+sys_chassis = Шасси
+sys_climate = Климат
+sys_vehicle = Автомобиль
+
+node_intake = Впуск
+node_turbo = Турбина
+node_engine = Двигатель
+node_fuel = Топливо
+node_cooling = Охлаждение
+node_oil = Масло
+node_exhaust = Выхлоп
+node_dpf = DPF
+node_scr = SCR
+node_electrical = АКБ
+node_gearbox = КПП
+node_chassis = Шасси
+node_obd = OBD
+
+lvl_unknown = Нет данных
+lvl_absent = Нет сведений
+lvl_ok = Норма
+lvl_info = Примечание
+lvl_warn = Внимание
+lvl_crit = Критично
+
+q_none = Недоступно
+q_unsupported = Не для этого авто
+q_live = Текущие
+q_estimated = Расчёт
+q_stale = Устарело
+q_sim = Демо
+
+src_none = Нет
+src_derived = Расчёт
+src_cds = Данные iDrive
+src_obd = OBD режим 01
+src_uds = Стандарт UDS
+src_builtin = UDS производителя
+src_definition = Файл описания
+src_demo = Симуляция
+
+drive_parked = Стоянка
+drive_moving = В движении
+drive_unknown = Скорость неизвестна
+on = Вкл.
+off = Выкл.
+yes = Да
+no = Нет
+demo = ДЕМО
+
+#@ max 120
+rsn_no_data = Текущих данных системы пока нет.
+rsn_stale = Данные не обновляются, последние показаны серым.
+rsn_not_reported = Автомобиль не сообщает эти значения.
+rsn_normal = Текущие значения в пределах рекомендаций.
+rsn_above = {1}: выше обычного диапазона.
+rsn_below = {1}: ниже обычного диапазона.
+rsn_critical = {1}: за критическим пределом.
+rsn_volt_low_run = Низкое напряжение зарядки при работающем моторе.
+rsn_volt_high_run = Высокое напряжение зарядки: проверьте систему.
+rsn_volt_low_rest = Низкое напряжение АКБ в покое: зарядите при необходимости.
+rsn_cold_long = Мотор холодный после долгой поездки (термостат?).
+rsn_boost_short = Наддув под нагрузкой намного ниже заданного.
+rsn_regen_overdue = Интервал с регенерации DPF намного больше обычного.
+rsn_mil = ЭБУ двигателя запрашивает лампу неисправности.
+rsn_obd_codes = Сохранены коды ошибок выбросов.
+rsn_tpms = Система TPMS сообщила статус: проверьте шины.
+rsn_unit_codes = Есть записи ошибок: см. журнал.
+
+verdict_ok = Отклонений нет
+verdict_info = Есть замечания
+verdict_warn = Требуется внимание
+verdict_crit = Критично: безопасно остановитесь и проверьте
+verdict_unknown = Ожидание данных автомобиля
+counts = {1} текущ. · {2} устар.
+heuristic = Ориентировочная оценка, не диагностика.
+
+#@ max 60
+hint_browse = Вр/накл: вид·Наж: вх·Держ BACK: вых
+hint_focus = Вращение: выбор · BACK: назад
+hint_list = Вр: выбор·Накл: вид·Держ BACK: вых
+locked_title = Доступно на стоянке
+locked_text = Подробности только на стоянке.
+schematic = Схема не в масштабе
+window_10min = Последние 10 мин
+min = Мин.
+max = Макс.
+mean = Среднее
+age = Давность
+source = Источник
+quality = Качество
+range = Диапазон
+guidance = Рекомендации
+session = Этот сеанс
+no_signal = Данных пока нет
+seconds_ago = {1} с назад
+minutes_ago = {1} мин назад
+
+#@ max 120
+exp_engine = Обороты, нагрузка и момент по данным ЭБУ или iDrive.
+exp_cooling = Температура ОЖ: обычно 80–110 °C при движении.
+exp_lubrication = Масло нагревается позже ОЖ и отражает прогрев мотора.
+exp_air = Наддув — давление во впуске минус атмосферное.
+exp_fuel = Данные топлива из iDrive и ЭБУ двигателя.
+exp_electrical = Напряжение измерено ЭБУ двигателя, не на клемме АКБ.
+exp_exhaust = Данные выхлопа и DPF, доступные от ЭБУ двигателя.
+exp_drivetrain = Скорость и передача; данные КПП, если она отвечает.
+exp_chassis = Статусы из iDrive; их коды не расшифровываются.
+exp_climate = Наружная температура по данным iDrive.
+exp_vehicle = Статус лампы выбросов и одометр.
+exp_custom = Значение из вашего файла описания.
+
+#@ max 60
+faults_read = Прочитать журнал ошибок
+faults_reading = Чтение блоков…
+faults_not_read = Не читали в этом сеансе
+faults_none = В ответивших блоках записей нет
+faults_count = Записи: {1} · блоки: {2}
+faults_locked = Чтение ошибок только на стоянке.
+faults_unavailable = Диагностика недоступна
+faults_never_clear = Health Studio не сбрасывает ошибки.
+fault_stored = Сохранённая
+fault_pending = Ожидающая
+fault_active = Активная
+fault_history = История
+fault_obd = Код выбросов
+fault_unit = Код блока
+fault_generic = Общий
+fault_maker = Производитель
+fault_search = Поиск в сети
+
+trip_current = Текущая поездка
+trip_none = Поездок пока нет
+trip_distance = Расстояние
+trip_duration = Длительность
+trip_fuel = Потрачено топлива
+trip_max_coolant = Макс. темп. ОЖ
+trip_min_voltage = Мин. напряжение
+trip_regen = Была регенерация DPF
+trip_recent = Недавние поездки
+trip_estimated = оценка
+service_oil = Замена масла
+service_used = {1} % из {2} исчерпано
+service_unset = Отметьте после замены масла
+service_mark = Отметить замену масла
+service_confirm = Отметить замену масла на {1}?
+dlg_mark = Отметить
+dlg_cancel = Отмена
+service_marked = Замена масла отмечена: {1}
+service_locked = Отметка только на стоянке
+
+report_title = Отчёт за этот сеанс
+report_scan = Камера телефона: текст, без сети
+report_save = Сохранить отчёт на ГУ
+report_saved = Файл report.md в папке приложения
+report_failed = Не удалось сохранить отчёт
+
+src_cardata_title = Данные iDrive
+src_diag_title = Диагностика двигателя
+src_granted = Разрешено
+src_not_granted = Нет доступа NBT Manager
+src_values = Значений: {1}
+src_waiting = Ожидание значений
+src_silent = Изменений не сообщено
+diag_off = Выключено в настройках
+diag_no_channel = Нет доступа или старый NBT Manager
+diag_searching = Поиск
+diag_running = Чтение
+diag_no_route = Нет связи с ЭБУ двигателя
+diag_busy = Подключён другой тестер
+diag_no_answer = Нет ответа (зажигание выкл.?)
+diag_via_gateway = через шлюз
+diag_via_most = через MOST-туннель ГУ
+diag_rate = {1} ответов/с
+diag_standard = Стандартных значений: {1}
+diag_defs = Описаний в работе: {1}
+phone_page = Страница телефона
+phone_on = В приложении NBT Manager
+phone_off = Недоступно: используйте QR отчёта
+history_log = История на ГУ
+version = Версия
+read_only = Чтение: без записи/сброса/команд
+not_bmw = Не продукт BMW.
+demo_banner = Демо-данные: не вашего авто
+
+# 0.2.0: profiles, coverage, battery, diesel aftertreatment, history.
+#@ max 40
+view_battery = АКБ и зарядка
+view_diesel = Очистка выхлопа
+tier_essential = Основное
+tier_advanced = Расширенное
+tier_expert = Эксперт
+adv_engine = Двигатель
+adv_diesel = Дизель
+adv_thermal = Температуры
+adv_electrical = Электрика
+adv_scr = SCR / AdBlue
+sig_adblue_temp = Темп. AdBlue
+sig_adblue_pressure = Давление AdBlue
+sig_adblue_heater = Подогрев AdBlue
+sig_adblue_range = Запас AdBlue
+sig_nox_up = NOx до SCR
+sig_nox_down = NOx после SCR
+sig_battery_temp = Температура АКБ
+sig_battery_voltage = Напряжение АКБ (дат.)
+sig_alternator_load = Нагрузка генератора
+sig_dpf_load = Заполнение DPF
+sig_dpf_regen = Регенерация DPF
+sig_fuel_temp = Температура топлива
+ss_map = Впуск
+ss_avg_consumption = Ср. расход
+ss_module_voltage = Напряжение
+ss_battery_charge = Заряд АКБ
+ss_battery_current = Ток
+ss_dpf_dp = Перепад DPF
+ss_dpf_soot = Сажа DPF
+ss_dpf_since = После реген.
+ss_dpf_avg = Интервал реген.
+ss_tpms = TPMS
+ss_dist_mil = Км с MIL
+ss_dist_clear = После сброса
+ss_adblue_temp = Темп. AdBlue
+ss_adblue_pressure = Давл. AdBlue
+ss_nox_up = NOx вход
+ss_nox_down = NOx выход
+ss_battery_temp = Темп. АКБ
+ss_battery_voltage = Вольт АКБ
+ss_alternator_load = Генератор
+ss_dpf_regen = Регенерация
+ss_fuel_temp = Темп. топлива
+sys_scr = SCR / AdBlue
+node_climate = Внеш. воздух
+st_not_fitted = Нет в комплектации
+st_not_reported = Нет сведений
+st_not_monitored = Не отслеживается
+st_no_data = Нет данных
+st_stale = Устарело
+st_partial = Частично проверено
+st_ok = Проверено: OK
+st_note = Примечание
+st_attention = Внимание
+st_critical = Критично
+pres_fitted = Установлено
+pres_absent = Не установлено
+pres_unknown = Наличие неизвестно
+ev_none = нет сведений
+ev_model = модельный ряд
+ev_owner = слова владельца
+ev_tool = сервисный прибор
+ev_discovered = считано с авто
+profile_generic = Любое авто (без допущ.)
+profile_f1x_n57 = F10/F11 с дизелем N57
+profile_f11_n57_scr = F11 530d xDrive с SCR
+q_replay = Запись
+src_replay = Записанный сеанс
+replay = ЗАПИСЬ
+chg_unknown = Заряд неизвестен
+chg_charging = Зарядка
+chg_holding = Поддержание заряда
+chg_discharging = Разрядка
+chg_resting = Покой
+measured = Измеренный ток
+estimated_v = Оценка по напряжению
+bat_soc = Уровень заряда
+bat_soh = Состояние
+bat_min_session = Мин. за сеанс
+bat_volt_trend = Напряжение за 10 мин
+dpf_title = Сажевый фильтр
+scr_title = SCR / AdBlue
+regen_title = Регенерации
+regen_active = Регенерация
+regen_active_est = Регенерация (оценка)
+regen_idle = Нет регенерации
+regen_unknown = Реген. неизвестна
+regen_confirmed = завершена
+regen_unconfirmed = не подтверждена
+regen_interrupted = прервана
+regen_ev_temp = оценка
+regen_ev_counter = счётчик DDE
+regen_ev_ecu = флаг DDE
+regen_for = {1} мин
+dpf_load_ecu = Сажа (DDE)
+dpf_of_interval = От обычного интервала
+dpf_no_load = Нет данных заполнения
+nox_reduction = Снижение NOx
+hist_trip = Поездка
+hist_session = Сеанс
+hist_regen = Регенерация
+dlg_close = Закрыть
+src_profile = Профиль автомобиля
+src_confirmed = Есть (прибор/авто)
+phone_checked = Проверено систем
+axis_10min = -10 мин
+axis_5min = -5
+axis_now = сейчас
+#@ max 60
+cov_caption = систем проверено
+cov_checked = {1} проверено
+cov_partial = {1} частично
+cov_unchecked = {1} не проверено
+verdict_none = В проверенном отклонений нет
+verdict_none_all = Всё проверено, отклонений нет
+hint_advanced = Наж: набор·Вр: вид·Держ BACK: вых
+hint_faults = Наж. код: смысл · Наклон: виды
+trend_rising = Рост {1}/мин
+trend_falling = Снижение {1}/мин
+trend_steady = Стабильно
+#@ max 120
+exp_scr = Уровень, T, давл. AdBlue и датчики NOx часто требуют проверенный файл.
+rsn_battery_low = Низкий заряд АКБ: зарядите при необходимости.
+rsn_not_monitored = Установлено, но нет источника данных для этой системы.
+rsn_partial = Данные в норме, но ключевых значений нет: проверено не всё.
+verdict_all_checked = Нет отклонений во всех {1} проверенных системах
+verdict_partial = Нет отклонений · полностью проверено {1} из {2} систем
+bat_no_ibs = Для тока, состояния и температуры АКБ нужен файл описания.
+bat_ibs_def = Данные датчика АКБ из вашего файла описания.
+bat_note = Типовые нормы 12 В; BMW намеренно меняет напряжение.
+scr_not_monitored = Есть SCR ({1}). Для чтения AdBlue нужен файл описания.
+scr_unknown = Нет данных AdBlue; наличие SCR неизвестно.
+faults_not_asked = Не запрошено (адрес закрыт): {1}
+fault_ev_generic = (общее значение SAE; описание BMW может быть точнее)
+fault_ev_group = Нет значения в списке Health Studio, известна лишь группа.
+fault_ev_notext = Код блока BMW: текст закрыт, значение не расшифровано.
+fault_st_active = Активная: текущая проверка блока не пройдена.
+fault_st_stored = Сохранена: подтверждена ранее, сейчас может отсутствовать.
+fault_st_pending = Ожидающая: обнаружена, пока не подтверждена.
+fault_st_history = Только в истории: сейчас не возникает.
+fault_st_lamp = Блок запрашивает лампу неисправности.
+fault_check = {1}: перед заменой деталей проверьте прибором и по текущим данным.
+obd_p0087 = Низкое давление в топливной рампе.
+obd_p0101 = Диапазон/работа датчика расхода воздуха.
+obd_p0299 = Недостаточный наддув турбины.
+obd_p0401 = Недостаточный поток EGR.
+obd_p0420 = Эффективность катализатора ниже нормы.
+obd_p0562 = Низкое напряжение системы.
+obd_p0563 = Высокое напряжение системы.
+obd_p2002 = Эффективность сажевого фильтра ниже нормы.
+obd_p2463 = Засорение сажевого фильтра: скопление сажи.
+obd_p20ee = Эффективность SCR NOx ниже нормы.
+#@ max 120
+replay_banner = Воспроизведение записи: не текущие данные
+regen_none = Пока нет записей регенерации. Они появятся при обнаружении.
+#@ max 40
+st_not_read = Не прочитано
+#@ max 60
+src_confirmed_n = {1} из {2} систем
+#@ max 60
+service_brake = Тормозная жидкость
+service_brake_state = замена {1} · срок {2}
+service_brake_overdue = замена {1} · просрочено с {2}
+service_brake_unset = отметьте после замены
+service_brake_mark = Отметить замену жидкости
+service_no_clock = Часы ГУ не настроены
+#@ max 120
+service_brake_confirm = Заменили сегодня? Срок 2 года, ориентируйтесь на сервис авто.
+service_owner_note = Напоминания владельца, не сервисные данные BMW (они недоступны).
+
+#@ max 40
+dev_mode = Диагн. разработчика
+
+#@ max 120
+dev_prompt = Пассажиру диагностику? Только чтение, без записи. Позже — выкл.
+
+#@ max 40
+dev_enable = Включить
+
+#@ max 40
+dev_keep_off = Не включать
+
+#@ max 40
+dev_later = Позже
+
+#@ max 120
+dev_passenger = Только пассажиру. Без новых запросов, лишь имеющиеся данные.

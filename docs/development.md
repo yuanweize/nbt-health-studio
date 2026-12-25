@@ -7,7 +7,7 @@ src/core/   data core, C++11, no SDK (catalog, store, OBD/CDS/DTC decoders, heal
 src/car/    NBT Manager bridges: car data reader, diagnostics worker (thread)
 src/ui/     look, screens (Surface views + kit pages), phone page
 src/main.cpp, src/shot.cpp (screenshot tool), src/text.* and src/fonts/ (generated)
-text/       catalogs in seven languages (source of src/text.*)
+text/       catalogs in thirteen languages (0.5.0 candidate) (source of src/text.*)
 tests/      unit/ (core), test_healthstudio.py (launch, policy, safety, package, notice), ubsan.supp
 tools/      dev.sh, docker/, make_notice.py, gen_catalog.py, ppm_to_png.py, make_icon.py
 release/    package.args, sdk.ref, manager.ref, developer-public.pem, icon

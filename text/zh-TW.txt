@@ -1,0 +1,451 @@
+# SPDX-License-Identifier: MPL-2.0
+# Health Studio's texts in zh-TW: the same keys as en.txt, in its order
+# language file (this one, English, defines them and their order). `make text`
+# turns them into src/text.hpp / src/text.cpp (the SDK's tools/ui_text.py) and
+# the Chinese and Japanese characters into src/fonts; `make test` fails while
+# either is stale. Units, signal keys and the status line are not here.
+# Translations other than English and Simplified Chinese are first drafts:
+# corrections by native speakers are welcome (CONTRIBUTING.md).
+
+#@ max 40
+app_name = Health Studio 車輛健康
+view_overview = 總覽
+view_essential = 基礎
+view_advanced = 進階
+view_systems = 系統
+view_trends = 趨勢
+view_expert = 專家
+view_faults = 故障記憶
+view_trip = 行程與歷史
+view_report = 分享報告
+view_sources = 資料來源
+
+# Short value names (tiles, lists).
+sig_rpm = 引擎轉速
+sig_load = 引擎負載
+sig_torque = 扭力
+sig_pedal = 油門踏板
+sig_engine_runtime = 運轉時間
+sig_engine_state = 引擎
+sig_coolant = 冷卻液
+sig_oil_temp = 機油
+sig_intake_air = 進氣溫度
+sig_map = 進氣歧管壓力
+sig_baro = 大氣壓力
+sig_boost = 增壓
+sig_boost_target = 目標增壓
+sig_maf = 空氣質量流量
+sig_egr_cmd = EGR 指令
+sig_rail_pressure = 共軌壓力
+sig_fuel_rate = 燃油流量
+sig_fuel_level = 燃油量
+sig_fuel_litres = 油箱剩餘燃油
+sig_range = 續航
+sig_avg_consumption = 平均油耗
+sig_module_voltage = 供電電壓
+sig_battery_charge = 電瓶電量
+sig_battery_soh = 電瓶健康度
+sig_battery_current = 電瓶電流
+sig_egt = 排氣溫度
+sig_dpf_dp = DPF 壓差
+sig_dpf_in = DPF 入口
+sig_dpf_out = DPF 出口
+sig_dpf_soot = DPF 碳煙量
+sig_dpf_since = 距上次再生
+sig_dpf_avg = 再生平均間隔
+sig_adblue_level = AdBlue 液位
+sig_speed = 車速
+sig_gear = 檔位
+sig_gearbox_oil = 變速箱油
+sig_tpms = 胎壓系統
+sig_park_brake = 駐車煞車
+sig_ambient = 車外溫度
+sig_odometer = 總里程
+sig_mil = 故障燈
+sig_obd_dtc_count = 排放故障碼
+sig_dist_mil = 亮燈後里程
+sig_dist_clear = 清碼後里程
+sig_day_night = 晝夜
+
+sys_engine = 引擎
+sys_cooling = 冷卻
+sys_lubrication = 潤滑
+sys_air = 進氣與增壓
+sys_fuel = 供油
+sys_electrical = 電氣
+sys_exhaust = 排氣與 DPF
+sys_drivetrain = 傳動
+sys_chassis = 底盤
+sys_climate = 空調環境
+sys_vehicle = 整車
+
+node_intake = 進氣
+node_turbo = 渦輪
+node_engine = 引擎
+node_fuel = 燃油
+node_cooling = 冷卻
+node_oil = 機油
+node_exhaust = 排氣
+node_dpf = DPF
+node_scr = SCR
+node_electrical = 電瓶
+node_gearbox = 變速箱
+node_chassis = 底盤
+node_obd = OBD
+
+lvl_unknown = 無資料
+lvl_absent = 未報告
+lvl_ok = 正常
+lvl_info = 提示
+lvl_warn = 注意
+lvl_crit = 嚴重
+
+q_none = 不可用
+q_unsupported = 本車不支援
+q_live = 即時
+q_estimated = 計算值
+q_stale = 資料已失效
+q_sim = 示範
+
+src_none = 無
+src_derived = 計算
+src_cds = iDrive 車輛資料
+src_obd = OBD 模式 01
+src_uds = UDS 標準值
+src_builtin = UDS 廠商值
+src_definition = 定義檔
+src_demo = 模擬
+
+drive_parked = 已駐車
+drive_moving = 行駛中
+drive_unknown = 車速未知
+on = 開
+off = 關
+yes = 是
+no = 否
+demo = 示範
+
+#@ max 120
+rsn_no_data = 該系統暫無即時資料。
+rsn_stale = 資料已停止更新；最後數值以灰色顯示。
+rsn_not_reported = 本車不提供這些資料。
+rsn_normal = 所有即時資料均在參考範圍內。
+rsn_above = {1}高於常規範圍。
+rsn_below = {1}低於常規範圍。
+rsn_critical = {1}超出嚴重限值。
+rsn_volt_low_run = 引擎運轉時充電電壓偏低。
+rsn_volt_high_run = 充電電壓偏高：請檢查充電系統。
+rsn_volt_low_rest = 靜置時電瓶電壓偏低：建議充電。
+rsn_cold_long = 引擎長時間運轉後仍未升溫（節溫器？）。
+rsn_boost_short = 負載下增壓明顯低於引擎自身目標值。
+rsn_regen_overdue = 距上次 DPF 再生的里程遠超平常。
+rsn_mil = 引擎控制模組要求亮起故障燈。
+rsn_obd_codes = 存在已儲存的排放故障碼。
+rsn_tpms = 胎壓系統報告狀態：請檢查輪胎。
+rsn_unit_codes = 發現故障記憶項目：請查看故障記憶。
+
+verdict_ok = 未發現異常
+verdict_info = 發現提示
+verdict_warn = 需要注意
+verdict_crit = 嚴重：請安全停車檢查
+verdict_unknown = 等待車輛資料
+counts = {1} 即時 · {2} 失效
+heuristic = 經驗判斷，並非診斷結論。
+
+#@ max 60
+hint_browse = 旋轉：畫面 · 按下：開啟 · 長按返回：退出
+hint_focus = 旋轉：選擇 · 返回：退出選擇
+hint_list = 旋轉：選擇 · 撥動：畫面 · 長按返回：退出
+locked_title = 駐車後可用
+locked_text = 詳細資訊僅在車輛靜止時顯示。
+schematic = 示意圖，非實際比例
+window_10min = 最近 10 分鐘
+min = 最低
+max = 最高
+mean = 平均
+age = 時間
+source = 來源
+quality = 資料品質
+range = 範圍
+guidance = 參考
+session = 本次
+no_signal = 暫無可顯示內容
+seconds_ago = {1} 秒前
+minutes_ago = {1} 分鐘前
+
+#@ max 120
+exp_engine = 轉速、負載和扭力來自引擎控制模組或 iDrive。
+exp_cooling = 冷卻液溫度：正常行駛約 80-110 °C。
+exp_lubrication = 機油溫度滯後於冷卻液，反映真實暖車程度。
+exp_air = 增壓 = 進氣歧管壓力 - 大氣壓力。
+exp_fuel = 燃油資料來自 iDrive 和引擎控制模組。
+exp_electrical = 電源電壓於引擎控制模組測得，非電瓶端子電壓。
+exp_exhaust = 引擎控制模組提供的排氣與微粒過濾器資料。
+exp_drivetrain = 車速和檔位；變速箱回應時提供變速箱資料。
+exp_chassis = 來自 iDrive 的狀態值，其代碼未解碼。
+exp_climate = iDrive 報告的車外溫度。
+exp_vehicle = 排放警告狀態與總里程。
+exp_custom = 來自您提供的定義檔的數值。
+
+#@ max 60
+faults_read = 立即讀取故障記憶
+faults_reading = 正在讀取控制模組…
+faults_not_read = 本次尚未讀取
+faults_none = 回應的控制模組中無項目
+faults_count = {2} 個控制模組共 {1} 條
+faults_locked = 僅在駐車時讀取故障記憶。
+faults_unavailable = 診斷不可用
+faults_never_clear = Health Studio 從不清除故障碼。
+fault_stored = 已儲存
+fault_pending = 待確認
+fault_active = 目前
+fault_history = 歷史
+fault_obd = 排放故障碼
+fault_unit = 控制模組故障碼
+fault_generic = 通用
+fault_maker = 廠商
+fault_search = 網路搜尋
+
+trip_current = 目前行程
+trip_none = 暫無行程
+trip_distance = 里程
+trip_duration = 時間
+trip_fuel = 耗油
+trip_max_coolant = 最高冷卻液溫度
+trip_min_voltage = 最低電壓
+trip_regen = 偵測到 DPF 再生
+trip_recent = 最近行程
+trip_estimated = 估算
+service_oil = 機油保養
+service_used = 已用 {2} 的 {1} %
+service_unset = 未設定：換機油後請標記
+service_mark = 標記已完成機油保養
+service_confirm = 在 {1} 標記機油保養完成？
+dlg_mark = 標記
+dlg_cancel = 取消
+service_marked = 已在 {1} 標記機油保養
+service_locked = 請在駐車時標記
+
+report_title = 本次工作階段報告
+report_scan = 用任意手機相機掃描：純文字，離線
+report_save = 將報告儲存至車機
+report_saved = 已儲存：應用程式目錄中的 report.md
+report_failed = 無法儲存報告
+
+src_cardata_title = iDrive 車輛資料
+src_diag_title = 引擎診斷
+src_granted = 已授權
+src_not_granted = NBT Manager 未授權
+src_values = {1} 項數值
+src_waiting = 等待資料
+src_silent = 無變化回報
+diag_off = 已在設定中關閉
+diag_no_channel = 不可用（NBT Manager 版本過舊或未授權）
+diag_searching = 搜尋中
+diag_running = 讀取中
+diag_no_route = 無法與引擎控制模組通訊
+diag_busy = 已有其他診斷儀連線
+diag_no_answer = 無回應（點火關閉？）
+diag_via_gateway = 透過閘道
+diag_via_most = 透過車機 MOST 通道
+diag_rate = {1} 次回應/秒
+diag_standard = 標準數值：{1}
+diag_defs = 使用中的定義：{1}
+phone_page = 手機頁面
+phone_on = 在 NBT Manager 手機應用程式中
+phone_off = 無法使用：請使用報告 QR Code
+history_log = 車機歷史記錄
+version = 版本
+read_only = 唯讀：不編碼、清碼或執行動作。
+not_bmw = 非 BMW 官方產品。
+demo_banner = 模擬資料：並非您的車輛
+
+# 0.2.0: profiles, coverage, battery, diesel aftertreatment, history.
+#@ max 40
+view_battery = 電池與充電
+view_diesel = 柴油後處理
+tier_essential = 基礎
+tier_advanced = 進階
+tier_expert = 專家
+adv_engine = 引擎
+adv_diesel = 柴油
+adv_thermal = 熱管理
+adv_electrical = 電氣
+adv_scr = SCR / AdBlue
+sig_adblue_temp = AdBlue 溫度
+sig_adblue_pressure = AdBlue 壓力
+sig_adblue_heater = AdBlue 加熱
+sig_adblue_range = AdBlue 續航
+sig_nox_up = SCR 前 NOx
+sig_nox_down = SCR 後 NOx
+sig_battery_temp = 電瓶溫度
+sig_battery_voltage = 電瓶電壓（感測器）
+sig_alternator_load = 發電機負載
+sig_dpf_load = DPF 負載
+sig_dpf_regen = DPF 再生
+sig_fuel_temp = 燃油溫度
+ss_map = 歧管壓力
+ss_avg_consumption = 平均油耗
+ss_module_voltage = 電壓
+ss_battery_charge = 電池電量
+ss_battery_current = 電流
+ss_dpf_dp = DPF 壓差
+ss_dpf_soot = DPF 碳煙
+ss_dpf_since = 距上次再生
+ss_dpf_avg = 再生間隔
+ss_tpms = 胎壓
+ss_dist_mil = 亮燈里程
+ss_dist_clear = 清碼後
+ss_adblue_temp = AdBlue 溫度
+ss_adblue_pressure = AdBlue 壓力
+ss_nox_up = NOx 入口
+ss_nox_down = NOx 出口
+ss_battery_temp = 電池溫度
+ss_battery_voltage = 電池電壓
+ss_alternator_load = 發電機
+ss_dpf_regen = 再生中
+ss_fuel_temp = 燃油溫度
+sys_scr = SCR / AdBlue
+node_climate = 環境
+st_not_fitted = 未配備
+st_not_reported = 未報告
+st_not_monitored = 未監測
+st_no_data = 無資料
+st_stale = 資料已失效
+st_partial = 部分檢查
+st_ok = 檢查正常
+st_note = 提示
+st_attention = 注意
+st_critical = 嚴重
+pres_fitted = 已配備
+pres_absent = 未配備
+pres_unknown = 是否配備未知
+ev_none = 無依據
+ev_model = 車型通用
+ev_owner = 車主說明
+ev_tool = 診斷儀記錄
+ev_discovered = 本車讀取
+profile_generic = 通用（不作假設）
+profile_f1x_n57 = F10/F11 N57 柴油
+profile_f11_n57_scr = F11 530d xDrive 帶 SCR
+q_replay = 重播
+src_replay = 記錄重播
+replay = 重播
+chg_unknown = 充電狀態未知
+chg_charging = 正在充電
+chg_holding = 保持（能量管理）
+chg_discharging = 正在放電
+chg_resting = 靜置
+measured = 實測電流
+estimated_v = 由電壓估算
+bat_soc = 荷電狀態
+bat_soh = 健康度
+bat_min_session = 本次最低
+bat_volt_trend = 電壓（近 10 分鐘）
+dpf_title = 微粒過濾器
+scr_title = SCR / AdBlue
+regen_title = 再生記錄
+regen_active = 正在再生
+regen_active_est = 正在再生（估算）
+regen_idle = 未在再生
+regen_unknown = 再生狀態未知
+regen_confirmed = 已完成
+regen_unconfirmed = 未確認
+regen_interrupted = 被中斷
+regen_ev_temp = 溫度推估
+regen_ev_counter = DDE 計數
+regen_ev_ecu = DDE 標誌
+regen_for = 已 {1} 分鐘
+dpf_load_ecu = 碳煙負載（DDE）
+dpf_of_interval = 佔平均間隔
+dpf_no_load = 負載不可用
+nox_reduction = NOx 降低率
+hist_trip = 行程
+hist_session = 工作階段
+hist_regen = 再生
+dlg_close = 關閉
+src_profile = 車輛配備
+src_confirmed = 已確認配備
+phone_checked = 已完整檢查的系統
+axis_10min = -10 分
+axis_5min = -5
+axis_now = 現在
+#@ max 60
+cov_caption = 系統檢查
+cov_checked = {1} 已檢查
+cov_partial = {1} 部分
+cov_unchecked = {1} 未檢查
+verdict_none = 已檢查部分無異常
+verdict_none_all = 全部已檢查，無異常
+hint_advanced = 按下：下一組 · 旋轉：畫面
+hint_faults = 在故障碼上按下：解釋 · 撥動：畫面
+trend_rising = 上升 {1}/分鐘
+trend_falling = 下降 {1}/分鐘
+trend_steady = 平穩
+#@ max 120
+exp_scr = AdBlue 液位、溫度、壓力和 NOx 感測器：大多需要車主驗證過的定義檔。
+rsn_battery_low = 電瓶電量低：建議充電。
+rsn_not_monitored = 已配備，但目前沒有資料源提供其數值。
+rsn_partial = 即時數值在參考範圍內，但缺少關鍵數值：未完整檢查。
+verdict_all_checked = {1} 個系統均已檢查，無異常
+verdict_partial = 無異常 · {2} 個系統中 {1} 個已完整檢查
+bat_no_ibs = 電瓶感測器數值（電流、健康度、溫度）需要定義檔。
+bat_ibs_def = 電瓶感測器數值來自您的定義檔。
+bat_note = 電壓區間為通用 12 V 參考；BMW能量管理會有意調整電壓。
+scr_not_monitored = 已配備 SCR（{1}）。目前無法讀取 AdBlue 數值：需要定義檔。
+scr_unknown = 本車未提供 AdBlue 數值；是否配備 SCR 未知。
+faults_not_asked = 未讀取（位址未公開）：{1}
+fault_ev_generic = （SAE 通用含義；BMW自己的描述可能更具體）
+fault_ev_group = 該代碼不在 Health Studio 清單中：僅知其分組。
+fault_ev_notext = BMW控制模組代碼：其文字未公開，因此未解碼含義。
+fault_st_active = 目前作用中：該模組的測試未通過。
+fault_st_stored = 已儲存：先前已確認，目前不一定未通過。
+fault_st_pending = 待確認：已出現，尚未確認。
+fault_st_history = 僅歷史記錄：目前未發生。
+fault_st_lamp = 該模組要求亮起警示燈。
+fault_check = 涉及{1}：更換零件前請用診斷儀及即時數值確認。
+obd_p0087 = 燃油軌壓力過低。
+obd_p0101 = 空氣流量感測器範圍/效能。
+obd_p0299 = 渦輪增壓不足。
+obd_p0401 = EGR 流量不足。
+obd_p0420 = 觸媒效率低於門檻值。
+obd_p0562 = 系統電壓過低。
+obd_p0563 = 系統電壓過高。
+obd_p2002 = 微粒過濾器效率低於門檻值。
+obd_p2463 = 微粒過濾器阻塞：碳煙堆積。
+obd_p20ee = SCR NOx 觸媒效率低於門檻值。
+#@ max 120
+replay_banner = 記錄資料重播：非即時
+regen_none = 尚未記錄再生。Health Studio 偵測到後會顯示在這裡。
+#@ max 40
+st_not_read = 未讀取
+#@ max 60
+src_confirmed_n = {2} 個系統中 {1} 個
+#@ max 60
+service_brake = 煞車油
+service_brake_state = 更換於 {1} · {2} 到期
+service_brake_overdue = 更換於 {1} · 已於 {2} 到期
+service_brake_unset = 未設定，更換後請標記
+service_brake_mark = 標記煞車油已更換
+service_no_clock = 車機時鐘未設定
+#@ max 120
+service_brake_confirm = 今天已更換煞車油？提醒採通用 2 年週期，以車輛保養顯示為準。
+service_owner_note = 車主自設提醒，非 BMW 保養資料（此處無法讀取）。
+
+#@ max 40
+dev_mode = 開發者診斷
+
+#@ max 120
+dev_prompt = 啟用副駕駛詳細唯讀診斷？不寫入車輛。選稍後保持關閉。
+
+#@ max 40
+dev_enable = 啟用
+
+#@ max 40
+dev_keep_off = 保持關閉
+
+#@ max 40
+dev_later = 稍後
+
+#@ max 120
+dev_passenger = 僅副駕駛座使用。無新增請求，顯示已有資料。

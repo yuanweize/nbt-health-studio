@@ -3,6 +3,14 @@
 
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions: [SemVer](https://semver.org/).
 
+## [Unreleased 0.5.0]
+
+### Added
+- Six full application UI catalogs (Czech, Polish, European Portuguese, Russian, Korean and Traditional Chinese/Taiwan), with 399 keys each and 13 languages in total.
+- Pin official SDK 0.27.0 and Manager 0.56.0 beta; use the SDK language IDs without a local override. The new languages need Manager 0.56.0+.
+- Generate application-specific Hangul and Traditional Chinese CJK font faces, retain the SDK Latin/Cyrillic font, and test complete catalog parity, byte limits, placeholders, actual localized Companion launch and unknown-code fallback.
+- Translation drafts welcome native review. No new diagnostic requests, permissions, vehicle operations or changes to history retention.
+
 ## [0.4.1] - 2026-12-24
 
 ### Fixed

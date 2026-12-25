@@ -3,7 +3,7 @@
 
 # NBT Health Studio — 日本語
 
-[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md)
+[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md) · [Русский](ru.md) · [繁體中文](zh-TW.md)
 
 NBT Health Studio は NBT Manager 向けの独立したオープンソースアプリ（MPL-2.0）です。iDrive 画面に車両状態、計測値と推移、バッテリー、ディーゼル後処理、故障メモリーを表示します。診断は読み取り専用で、詳細画面および故障メモリーの読み取りは駐車時のみ利用できます。車両データの取得元が提供する情報だけを表示します。
 
@@ -76,7 +76,7 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## 対応機種と検証状況
 
-D = デスクトップ模擬データ、B = 実機向けビルド・SDK `check_module.py`・署名・`nbt-verify`、V = QNX VM または NBTFoundry simulator（ライセンス済みQNX SDP 6.5、simulatorはさらにx86-64 Linuxと所有するファームウェア）、C = 実車。V/C未実施。SCR/IBS/CDSは模擬、デコーダと故障パーサはテスト済み。Companionはビルド済み、ペアリング電話実機は未確認（Manager ≥0.8.0）。診断にはbridge runner 1.26とDMEへの経路（ENET/gatewayまたはMOST）が必要。NBTでは分割画面・iDriveステータスバーはSDK非対応、Managerステータス行を使用。ローカル単体429項目、起動・ポリシー・パッケージ17件。CI設定済みだが未実行。速度不明は駐車と見なしません。
+D = デスクトップ模擬データ、B = 実機向けビルド・SDK `check_module.py`・署名・`nbt-verify`、V = QNX VM または NBTFoundry simulator（ライセンス済みQNX SDP 6.5、simulatorはさらにx86-64 Linuxと所有するファームウェア）、C = 実車。V/C未実施。SCR/IBS/CDSは模擬、デコーダと故障パーサはテスト済み。Companionはビルド済み、ペアリング電話実機は未確認（Manager ≥0.8.0）。診断にはbridge runner 1.26とDMEへの経路（ENET/gatewayまたはMOST）が必要。NBTでは分割画面・iDriveステータスバーはSDK非対応、Managerステータス行を使用。ローカル単体485項目、起動・ポリシー・パッケージ19件。CI設定済みだが未実行。速度不明は駐車と見なしません。
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ tools/dev.sh run demo-parked
 tools/dev.sh demo
 ```
 
-bootstrapで固定コミットのSDK/Managerとツールチェーン、imageでmacOS/Windows用Linux Docker、testで429項目+17テスト、shotsで画面、runでX11/XQuartz、demoで英中動画を生成。矢印＝傾ける、Enter＝押す、Backspace＝BACK、Tab＝OPTION、Esc＝終了。`NBT_SETTING_SOURCE` は `demo-nodata`、`demo-stale`、`demo-cardata` も可。`demo-std` は定義ファイルなしの従来型NBT模擬環境。`demo` と `NBT_HS_REPLAY=path/to/session-0001.csv` で再生、`python3 tools/hs_report.py <folder> -o report.html` で報告生成。
+bootstrapで固定コミットのSDK/Managerとツールチェーン、imageでmacOS/Windows用Linux Docker、testで485項目+19テスト、shotsで画面、runでX11/XQuartz、demoで英中動画を生成。矢印＝傾ける、Enter＝押す、Backspace＝BACK、Tab＝OPTION、Esc＝終了。`NBT_SETTING_SOURCE` は `demo-nodata`、`demo-stale`、`demo-cardata` も可。`demo-std` は定義ファイルなしの従来型NBT模擬環境。`demo` と `NBT_HS_REPLAY=path/to/session-0001.csv` で再生、`python3 tools/hs_report.py <folder> -o report.html` で報告生成。
 
 ## ヘッドユニットへのインストール
 

@@ -3,11 +3,11 @@
 
 # NBT Health Studio — Português
 
-[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md)
+[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md) · [Русский](ru.md) · [繁體中文](zh-TW.md)
 
 NBT Health Studio é uma aplicação independente e de código aberto (MPL-2.0) para NBT Manager. Mostra no ecrã iDrive o estado do veículo, valores e tendências, a bateria, o pós-tratamento de gases de escape diesel e a memória de avarias. O diagnóstico é estritamente de leitura; as vistas detalhadas e a leitura de avarias só estão disponíveis com o veículo estacionado. Apenas são apresentados dados realmente fornecidos pelas fontes do veículo.
 
-Este guia está em português. A interface em português ainda não é suportada pelo NBT Manager e pelo SDK; não é um idioma disponível na aplicação.
+Este guia está em português europeu. O idioma está disponível na versão candidata 0.5.0 ainda não publicada, com NBT Manager 0.56.0 ou posterior; as versões 0.4.x publicadas mantêm sete idiomas.
 
 > A instalação é por conta e risco do utilizador: modificar a unidade principal pode torná-la inutilizável. A versão 0.3.0 foi compilada para NBT clássico (x86) e NBT EVO (ARMv7) e verificada em computador com dados simulados. Ainda não foi testada numa máquina virtual QNX ou num veículo real.
 
@@ -76,7 +76,7 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## Compatibilidade e verificação
 
-D = computador simulado; B = compilado para destino, SDK `check_module.py`, assinatura e `nbt-verify`; V = QNX VM/simulador NBTFoundry (QNX SDP 6.5 licenciado; simulador requer ainda Linux x86-64 e firmware próprio); C = carro. V/C não realizados. SCR/IBS/CDS simulados, descodificadores e parser de falhas verificados. Companion compilado mas não testado com telefone emparelhado (Manager ≥0.8.0). Diagnóstico depende de bridge runner 1.26 e caminho DME ENET/gateway ou MOST. Sem split-screen/barra iDrive no SDK NBT; linha de estado Manager. 429 controlos unitários,17 testes locais de arranque/política/pacote; CI configurada, ainda não executada. Velocidade desconhecida não significa estacionado.
+D = computador simulado; B = compilado para destino, SDK `check_module.py`, assinatura e `nbt-verify`; V = QNX VM/simulador NBTFoundry (QNX SDP 6.5 licenciado; simulador requer ainda Linux x86-64 e firmware próprio); C = carro. V/C não realizados. SCR/IBS/CDS simulados, descodificadores e parser de falhas verificados. Companion compilado mas não testado com telefone emparelhado (Manager ≥0.8.0). Diagnóstico depende de bridge runner 1.26 e caminho DME ENET/gateway ou MOST. Sem split-screen/barra iDrive no SDK NBT; linha de estado Manager. 485 controlos unitários,19 testes locais de arranque/política/pacote; CI configurada, ainda não executada. Velocidade desconhecida não significa estacionado.
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ tools/dev.sh run demo-parked
 tools/dev.sh demo
 ```
 
-Bootstrap obtém SDK/Manager e toolchain fixados, image prepara Docker Linux em macOS/Windows, test = 429 controlos +17 testes, shots gera imagens, run usa X11/XQuartz, demo cria vídeos EN/ZH. Setas = inclinar, Enter = premir, Backspace = BACK, Tab = OPTION, Esc = sair. `NBT_SETTING_SOURCE` também aceita `demo-nodata`, `demo-stale`, `demo-cardata`; `demo-std` simula NBT clássico sem definições. Reprodução `NBT_HS_REPLAY=path/to/session-0001.csv` com `demo`; relatório `python3 tools/hs_report.py <folder> -o report.html`.
+Bootstrap obtém SDK/Manager e toolchain fixados, image prepara Docker Linux em macOS/Windows, test = 485 controlos +19 testes, shots gera imagens, run usa X11/XQuartz, demo cria vídeos EN/ZH. Setas = inclinar, Enter = premir, Backspace = BACK, Tab = OPTION, Esc = sair. `NBT_SETTING_SOURCE` também aceita `demo-nodata`, `demo-stale`, `demo-cardata`; `demo-std` simula NBT clássico sem definições. Reprodução `NBT_HS_REPLAY=path/to/session-0001.csv` com `demo`; relatório `python3 tools/hs_report.py <folder> -o report.html`.
 
 ## Instalação na unidade principal
 

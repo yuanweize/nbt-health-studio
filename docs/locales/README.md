@@ -1,28 +1,29 @@
-<!-- SPDX-License-Identifier: MPL-2.0 -->
 # Language coverage
 
-Complete localized READMEs are available in eleven languages. The maintained references remain [English](../../README.md) and [简体中文](../../README.zh-CN.md); the other nine translations welcome native-speaker review. All cover the v0.3.0 release features, actual demo and gallery (English or Chinese assets, explicitly labelled), data sources, compatibility, verification, installation, settings, privacy/safety, development, contribution and licensing.
+Published v0.4.x supports seven UI languages. The **unreleased v0.5.0 candidate** uses [official SDK 0.27.0](https://github.com/NBTFoundry/sdk/releases/tag/v0.27.0) and [Manager 0.56.0 beta](https://github.com/NBTFoundry/manager/releases/tag/v0.56.0) with all thirteen 399-key application catalogs. Six newer locales require Manager 0.56.0+; Manager selects the language for the head-unit UI and the app's Companion page, and unknown codes fall back to English.
 
-| Language | Application UI | Documentation |
-| --- | --- | --- |
-| English `en` | SDK-supported; maintained | Full README |
-| Simplified Chinese `zh` | SDK-supported; maintained | Full README |
-| German `de` | SDK-supported; native review welcome | [Full README](de.md) |
-| French `fr` | SDK-supported; native review welcome | [Full README](fr.md) |
-| Italian `it` | SDK-supported; native review welcome | [Full README](it.md) |
-| Spanish `es` | SDK-supported; native review welcome | [Full README](es.md) |
-| Japanese `ja` | SDK-supported; native review welcome | [Full README](ja.md) |
-| Czech `cs` | Not supported by the current SDK | [Full README](cs.md) |
-| Portuguese `pt` | Not supported by the current SDK | [Full README](pt.md) |
-| Korean `ko` | Not supported by the current SDK | [Full README](ko.md) |
-| Polish `pl` | Not supported by the current SDK | [Full README](pl.md) |
+| Language | v0.4.x | v0.5.0 candidate | Guide |
+| --- | --- | --- | --- |
+| English `en` | Yes | Yes | [README](../../README.md) |
+| Simplified Chinese `zh` | Yes | Yes | [README](../../README.zh-CN.md) |
+| German `de` | Yes | Yes | [Guide](de.md) |
+| French `fr` | Yes | Yes | [Guide](fr.md) |
+| Italian `it` | Yes | Yes | [Guide](it.md) |
+| Spanish `es` | Yes | Yes | [Guide](es.md) |
+| Japanese `ja` | Yes | Yes | [Guide](ja.md) |
+| Czech `cs` | No | Yes | [Guide](cs.md) |
+| Portuguese (Portugal) `pt` | No | Yes | [Guide](pt.md) |
+| Korean `ko` | No | Yes | [Guide](ko.md) |
+| Polish `pl` | No | Yes | [Guide](pl.md) |
+| Russian `ru` | No | Yes | [Guide](ru.md) |
+| Traditional Chinese (Taiwan) `zh-TW` | No | Yes | [Guide](zh-TW.md) |
 
-As of v0.4.0 all seven supported catalogs contain the same 399 text IDs. Each localized README retains the v0.3.0 baseline gallery and adds clearly marked v0.4.0 and v0.4.1 summaries. This is coverage, not a claim that every translation has been checked by a native speaker or on a real head unit. English and Simplified Chinese remain the maintained references.
+English and Simplified Chinese remain the maintained references. Other translations welcome native-speaker review, including automotive terminology, safety text and short labels.
 
-## Extending application languages
+[Actual desktop rendering evidence — all 13 languages](../screens/v0.5.0-candidate/README.md).
 
-Upstream request: [NBTFoundry/sdk #6 — locale support and fallback](https://github.com/NBTFoundry/sdk/issues/6) (open; upstream has agreed to add the four locales; not yet implemented in the pinned SDK).
+## Upstream and maintenance
 
-The pinned [SDK language enum](https://github.com/NBTFoundry/sdk/blob/cf21a8296fe56789dfb3f09edf78542f97d35039/include/nbt/ui/text.hpp) has exactly seven languages, and unknown codes fall back to English. Its [catalog generator](https://github.com/NBTFoundry/sdk/blob/cf21a8296fe56789dfb3f09edf78542f97d35039/tools/ui_text.py) uses the same fixed list. The [UI documentation](https://github.com/NBTFoundry/sdk/blob/cf21a8296fe56789dfb3f09edf78542f97d35039/docs/ui.md#texts) explains that the application follows the Manager's language, including the phone page. No supported app-local locale override is documented. Adding an extra text file would not activate a new language.
+The [upstream locale request](https://github.com/NBTFoundry/sdk/issues/6) resulted in SDK 0.27.0 and Manager 0.56.0 with stable existing language IDs and explicit English fallback; no per-app language override is needed. The SDK [language enum](https://github.com/NBTFoundry/sdk/blob/31935a93d7effbf64eeba9137365cddc5d7aaf60/include/nbt/ui/text.hpp) defines 13 IDs. The [UI documentation](https://github.com/NBTFoundry/sdk/blob/31935a93d7effbf64eeba9137365cddc5d7aaf60/docs/ui.md#texts) explains the catalog and font workflows. The application's generated fonts include separate KR and TC faces; Russian uses the SDK's Latin/Cyrillic face.
 
-To expand UI coverage without a private SDK fork: coordinate the language enum, Manager selection and lifecycle language code, catalog/kit labels, glyph coverage (including Korean), and frontend/phone compatibility with upstream; then pin a supporting public SDK revision, add complete translations, regenerate assets, verify placeholders and limits, render screenshots for each language, and rebuild both target architectures. Until that is available, additional READMEs remain documentation-only. Please see [CONTRIBUTING](../../CONTRIBUTING.md#translations).
+Run `python3 tools/validate_locales.py` and `make text` when editing the runtime catalogs. Both source and generated assets are checked in `make test`. This is not a claim of native-speaker review or physical-vehicle acceptance. See [CONTRIBUTING](../../CONTRIBUTING.md#translations).

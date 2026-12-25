@@ -663,7 +663,10 @@ void Screens::build_essential() {
   text(p, l.line, l.muted, u(176), u(119), u(25), LV_TEXT_ALIGN_CENTER, "5");
   rect(p, u(19), u(140), u(198), u(1), l.rule);
   rect(p, u(118), u(143), u(1), u(25), l.rule);
-  es_sub_ = text(p, l.item, l.fg, u(17), u(141), u(99), LV_TEXT_ALIGN_CENTER);
+  /* Keep the gear number independent of the localized label: a long
+   * translation can ellipsize its caption but never hide the value. */
+  text(p, l.line, l.muted, u(19), u(144), u(64), LV_TEXT_ALIGN_LEFT, tr(T_SIG_GEAR));
+  es_sub_ = text(p, l.item, l.fg, u(85), u(141), u(31), LV_TEXT_ALIGN_CENTER, "-");
   es_rpm_ = text(p, l.item, l.fg, u(121), u(141), u(99), LV_TEXT_ALIGN_CENTER, "-");
   es_gear_q_ = text(p, l.line, l.muted, u(17), u(157), u(99), LV_TEXT_ALIGN_CENTER);
   es_rpm_q_ = text(p, l.line, l.muted, u(121), u(157), u(99), LV_TEXT_ALIGN_CENTER);
@@ -1348,13 +1351,12 @@ void Screens::update_essential(const UiState& s) {
   const int angle = fresh(rpm) ? static_cast<int>(bounded * 270.0f / max) : 0;
   if (lv_arc_get_angle_end(es_arc_) != angle) lv_arc_set_angles(es_arc_, 0, angle);
   lv_obj_set_style_arc_color(es_arc_, lv_color_hex(l.data), LV_PART_INDICATOR);
-  char sub[64], g[8], sp[16];
+  char g[8], sp[16];
   const Reading& gear = s.snap->r[kGear];
   const Reading& speed = s.snap->r[kSpeed];
   signal_value_text(kGear, gear, s.defs, s.units, g, sizeof(g));
   signal_value_text(kSpeed, speed, s.defs, s.units, sp, sizeof(sp));
-  snprintf(sub, sizeof(sub), "%s %s", tr(T_SIG_GEAR), g);
-  set_text(es_sub_, sub);
+  set_text(es_sub_, g);
   set_text_color(es_sub_, fresh(gear) ? l.fg : l.muted);
   set_text(es_gear_q_, fresh(gear) ? "" : quality_text(gear.quality));
   set_text_color(es_gear_q_, quality_color(l, gear.quality));

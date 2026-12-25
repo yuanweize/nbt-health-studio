@@ -235,6 +235,51 @@ class UserLaunchTest(unittest.TestCase):
                 os.close(11)
             os.close(fd)
 
+    def test_locale_matrix_companion_text(self):
+        """Actual user launches: all catalog languages plus unknown-code fallback."""
+        locales = ("en", "fr", "de", "it", "es", "zh", "ja", "cs", "pl", "pt", "ru", "ko", "zh-TW", "unknown")
+        page = self.tmp / "localized.page"
+        events = self.tmp / "localized.events"
+        fd = os.open(page, os.O_CREAT | os.O_RDWR, 0o600)
+        previous = None
+        if fd != 11:
+            try:
+                previous = os.dup(11)
+            except OSError:
+                pass
+            os.dup2(fd, 11)
+        try:
+            for locale in locales:
+                with self.subTest(locale=locale):
+                    catalog = ROOT / "text" / (("en" if locale == "unknown" else locale) + ".txt")
+                    values = dict(line.split(" = ", 1) for line in catalog.read_text().splitlines() if not line.startswith("#") and " = " in line)
+                    page.write_text("")
+                    events.write_text("")
+                    app = self.start({"NBT_COMPANION_FD": "11", "NBT_COMPANION_EVENTS": str(events),
+                                      "NBT_LANGUAGE": locale}, caps="show,controller,companion",
+                                     extra_fds=(11,), source="demo-parked")
+                    try:
+                        deadline = time.monotonic() + 8
+                        while time.monotonic() < deadline:
+                            body = page.read_text(errors="strict")
+                            if "button\tdev-on\t" + values["dev_enable"] in body and values["dev_prompt"] in body:
+                                break
+                            time.sleep(0.1)
+                        self.assertIn("button\tdev-on\t" + values["dev_enable"], body)
+                        self.assertIn(values["dev_prompt"], body)
+                        self.assertEqual(app.stop(), 0, app.seen[-20:])
+                    finally:
+                        if app.proc.poll() is None:
+                            app.proc.kill()
+                            app.proc.wait()
+        finally:
+            if previous is not None:
+                os.dup2(previous, 11)
+                os.close(previous)
+            elif fd != 11:
+                os.close(11)
+            os.close(fd)
+
     def test_demo_runs_and_stops_when_asked(self):
         app = self.start(source="demo", debug_log="on")
         time.sleep(1.5)

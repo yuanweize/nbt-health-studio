@@ -3,7 +3,7 @@
 
 # NBT Health Studio — Français
 
-[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md)
+[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Italiano](it.md) · [Español](es.md) · [日本語](ja.md) · [Čeština](cs.md) · [Português](pt.md) · [한국어](ko.md) · [Polski](pl.md) · [Русский](ru.md) · [繁體中文](zh-TW.md)
 
 NBT Health Studio est une application indépendante et open source (MPL-2.0) pour NBT Manager. Elle affiche l’état du véhicule, les mesures et leurs tendances, la batterie, le traitement des gaz d’échappement diesel et la mémoire des défauts sur l’écran iDrive. Le diagnostic reste strictement en lecture seule ; les vues détaillées et les lectures de défauts sont disponibles uniquement à l’arrêt. Seules les données réellement fournies par les sources du véhicule sont affichées.
 
@@ -76,7 +76,7 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## Compatibilité et vérification
 
-D = ordinateur et simulation ; B = compilation cible, `check_module.py`, signature, `nbt-verify` ; V = VM QNX/simulateur NBTFoundry (QNX SDP 6.5 sous licence, Linux x86-64 et propre firmware pour le simulateur) ; C = voiture. V/C non réalisés. SCR/IBS/CDS simulés ; decodeurs et analyse de défauts testés. Companion compilé, non testé sur téléphone associé (Manager ≥0.8.0). Diagnostic via bridge runner 1.26 et chemin DME (ENET/Gateway ou MOST). Pas de split-screen/barre iDrive sur NBT ; ligne d’état Manager. 429 contrôles unitaires, 17 tests démarrage/politique/paquet locaux ; CI présente, pas encore exécutée. Vitesse inconnue ≠ véhicule stationné.
+D = ordinateur et simulation ; B = compilation cible, `check_module.py`, signature, `nbt-verify` ; V = VM QNX/simulateur NBTFoundry (QNX SDP 6.5 sous licence, Linux x86-64 et propre firmware pour le simulateur) ; C = voiture. V/C non réalisés. SCR/IBS/CDS simulés ; decodeurs et analyse de défauts testés. Companion compilé, non testé sur téléphone associé (Manager ≥0.8.0). Diagnostic via bridge runner 1.26 et chemin DME (ENET/Gateway ou MOST). Pas de split-screen/barre iDrive sur NBT ; ligne d’état Manager. 485 contrôles unitaires, 19 tests démarrage/politique/paquet locaux ; CI présente, pas encore exécutée. Vitesse inconnue ≠ véhicule stationné.
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ tools/dev.sh run demo-parked
 tools/dev.sh demo
 ```
 
-Bootstrap récupère SDK/Manager et toolchain aux commits figés ; image Docker sous macOS/Windows ; test = 429 contrôles +17 tests ; shots = captures ; run via X11/XQuartz ; demo rend les vidéos EN/ZH. Clavier : flèches, Entrée (appui), Retour arrière (BACK), Tab (OPTION), Échap (quitter). `NBT_SETTING_SOURCE` inclut les sources de test `demo-nodata`, `demo-stale`, `demo-cardata`; `demo-std` simule NBT classique sans définitions. Relecture : `NBT_HS_REPLAY=path/to/session-0001.csv` avec `demo`. Rapport : `python3 tools/hs_report.py <folder> -o report.html`.
+Bootstrap récupère SDK/Manager et toolchain aux commits figés ; image Docker sous macOS/Windows ; test = 485 contrôles +19 tests ; shots = captures ; run via X11/XQuartz ; demo rend les vidéos EN/ZH. Clavier : flèches, Entrée (appui), Retour arrière (BACK), Tab (OPTION), Échap (quitter). `NBT_SETTING_SOURCE` inclut les sources de test `demo-nodata`, `demo-stale`, `demo-cardata`; `demo-std` simule NBT classique sans définitions. Relecture : `NBT_HS_REPLAY=path/to/session-0001.csv` avec `demo`. Rapport : `python3 tools/hs_report.py <folder> -o report.html`.
 
 ## Installation sur l’unité multimédia
 
