@@ -11,7 +11,7 @@
 >
 > 這不是 BMW 產品，也不代表 BMW 認證。NBTFoundry 社群的簽章與目錄收錄不等於原廠驗證或實車測試。BMW、iDrive、NBT 均為 BMW AG 商標。
 
-[下載 v0.4.1 開發者簽章預覽版](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry 社群簽章 Beta v0.4.0](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) · [安裝與使用指南](../user-guide.md)
+[下載 v0.4.1 開發者簽章預覽版](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry 社群簽章 Beta v0.4.1](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [安裝與使用指南](../user-guide.md)
 
 ## 版本與語言
 
@@ -77,13 +77,13 @@ https://github.com/user-attachments/assets/72f85e6a-ed70-4a12-94bf-d340a66a132d
 
 ## 支援機型與驗證狀態
 
-D = 桌面及模擬資料；B = 車機模組編譯、SDK ABI 檢查、開發者簽章與驗證；V = 授權的 QNX VM 或 NBTFoundry 模擬器；C = 實車驗證。QNX VM 需要授權的 QNX SDP 6.5；模擬器亦需適用的 x86-64 Linux 與合法取得的車機韌體。本專案未自行進行 V 或 C 測試；v0.4.0 社群維護者在模擬器中驗證了啟動與安裝，而非真實 ECU 數值。
+D = 桌面及模擬資料；B = 車機模組編譯、SDK ABI 檢查、開發者簽章與驗證；V = 授權的 QNX VM 或 NBTFoundry 模擬器；C = 實車驗證。QNX VM 需要授權的 QNX SDP 6.5；模擬器亦需適用的 x86-64 Linux 與合法取得的車機韌體。本專案未自行進行 V 或 C 測試；[社群維護者](https://github.com/NBTFoundry/community-apps/pull/33#issuecomment-8063228804)已確認 v0.4.1 在 NBT、NBT EVO 與 EntryNav2 模擬器中的安裝、啟動、顯示與關閉，僅為外部 V 級證據，非真實 ECU 數值或實車。
 
-| 車機 | v0.4.1 開發者簽章套件 | D | B | V / C（本專案） |
+| 車機 | v0.4.1 開發者簽章套件 | D | B | V（社群） / C |
 | --- | --- | --- | --- | --- |
-| 經典 NBT、iDrive 4、x86（`NBT_…`） | `healthstudio-0.4.1-x86.nbt` | ✅ CPU 畫面 | ✅ | — |
-| NBT EVO、iDrive 6、ARMv7（`NBTevo_…`） | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — |
-| EntryNav2 | 未提供 | — | — | — |
+| 經典 NBT、iDrive 4、x86（`NBT_…`） | `healthstudio-0.4.1-x86.nbt` | ✅ CPU 畫面 | ✅ | V / — |
+| NBT EVO、iDrive 6、ARMv7（`NBTevo_…`） | `healthstudio-0.4.1.nbt` | ✅ | ✅ | V / — |
+| EntryNav2 | 無獨立套件 | — | — | V / — |
 
 v0.4.1 已記錄 485 項核心檢查、19 項整合測試和 11 項 ASan/UBSan 啟動測試通過；兩架構模組 ABI 1.1 及簽章檢查通過。SCR/IBS/CDS 資料仍是模擬，解碼器與故障解析器有測試。Companion 已編譯，未連接配對手機。診斷需要 Manager bridge runner 1.26 及可通達 ECU 的路徑（ENET/閘道或 MOST）。經典 NBT 的分割畫面、iDrive 狀態列並未由 SDK 提供，改用 Manager 的狀態行。
 
@@ -109,14 +109,14 @@ tools/dev.sh demo</code></pre>
 
 需要事先安裝且能正常運作的 [NBT Manager](https://nbtfoundry.github.io/install.html)，且車機設定已允許應用程式。**務必先駐車。**
 
-1. 一般使用者建議從 NBT Manager 手機程式的 Apps 選擇 [社群簽章 Beta v0.4.0](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0)，不需要自行匯入開發者金鑰。若測試獨立 [開發者簽章 v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1)，需下載正確架構套件、`SHA256SUMS` 與 `developer-public.pem`。
+1. 一般使用者建議從 NBT Manager 手機程式的 Apps 選擇 [社群簽章 Beta v0.4.1](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1)，不需要自行匯入開發者金鑰。若測試獨立 [開發者簽章 v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1)，需下載正確架構套件、`SHA256SUMS` 與 `developer-public.pem`。
 2. 獨立開發者版先核對 SHA256，再匯入開發者公鑰：手機 Manager 的 Car › Manage › Developer keys › Pick a key file，並在車機上確認指紋。自行開發者可使用 `tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem`；私鑰應置於倉庫以外，勿分享。
 3. 車機開啟 App Manager（NBT：MENU › Multimedia › App Manager），由已配對的 Manager 手機程式傳送所需 `.nbt`，在車機畫面上確認安裝。
 4. Manager 執行無介面的健康檢查，成功後才列出應用程式。
 
 <pre><code>shasum -a 256 -c SHA256SUMS --ignore-missing</code></pre>
 
-**簽章來源不可混用。**社群 v0.4.0 套件序號 4000，開發者 v0.4.1 序號 5；開發者套件不是社群套件的直接升級路徑。已安裝社群套件請等待其正式更新，不應為升級而卸載。
+**簽章來源不可混用。**社群 v0.4.1 套件序號 4001（前版 4000），開發者 v0.4.1 序號 5；開發者套件不是社群套件的直接升級路徑。已安裝社群套件請透過 Apps 更新，不應為升級而卸載。
 
 移除會刪除車機上本應用程式的歷史、行程、保養標記及報告。回退時保持原簽章來源，開發者套件舊版請參閱 [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0)。Manager 0.55.0 起可在支援的退版流程中安裝較舊套件；更早版本可能拒絕舊版，若先移除會失去資料。未發布的 v0.5.0 不應視為可安裝的正式升級。繁體中文等 6 個新語言需等 v0.5.0 相容套件與 Manager 0.56.0 或後續相容版。
 

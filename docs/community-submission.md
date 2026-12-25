@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 # NBTFoundry community catalog: submission notes
 
-NBTFoundry builds community applications from their source, signs them with its apps key and lists them (`NBTFoundry/community-apps`, pull request). Health Studio is an independent project: it is not NBTFoundry's, and an entry there does not make it so. **Status (0.4.0): [PR #32 merged](https://github.com/NBTFoundry/community-apps/pull/32); [signed Beta published](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0).** The 0.4.1 maintenance update needs a fresh review and upstream signing. The repository is public ([yuanweize/nbt-health-studio](https://github.com/yuanweize/nbt-health-studio)) with a tagged pre-release; still missing is a car report (below). The owner authorized submitting for review before real-car validation, with that limitation explicitly stated in the PR.
+NBTFoundry builds community applications from their source, signs them with its apps key and lists them (`NBTFoundry/community-apps`, pull request). Health Studio is an independent project: it is not NBTFoundry's, and an entry there does not make it so. **Current status (0.4.1): [PR #33 merged](https://github.com/NBTFoundry/community-apps/pull/33); [signed Beta published](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1).** [Maintainer simulator confirmation](https://github.com/NBTFoundry/community-apps/pull/33#issuecomment-8063228804) covers install, start, rendering and close on all three targets (NBT, NBT EVO, EntryNav2). No car report yet. The repository is public ([yuanweize/nbt-health-studio](https://github.com/yuanweize/nbt-health-studio)) with a tagged pre-release; still missing is a car report (below). The owner authorized submitting for review before real-car validation, with that limitation explicitly stated in the PR.
 
 ## Checklist
-- [x] Public repository, MPL-2.0, tag `v0.4.0`, `release/sdk.ref` a full commit (`cf21a82…`, on NBTFoundry/sdk main).
+- [x] Public repository, MPL-2.0, tag `v0.4.1`, `release/sdk.ref` a full commit (`cf21a82…`, on NBTFoundry/sdk main).
 - [x] Builds on a plain runner: `make -j"$(nproc)" module`, and with `QNX_CPU=x86` the NBT build at the same payload path, as their x86 rule does after `git clean` (no QNX SDP, no private files; this repository's CI `head-unit` job).
 - [x] `release/package.args`: id `healthstudio`, `--compat nbt_6.5_armv7`, bridge 1.26, read-only diag policy, 13 car-data names, manifest < 2048 bytes (enforced by `package.py`).
 - [x] Icon 256 × 256 RGBA (`release/icon.png`, own artwork drawn by `tools/make_icon.py`, MPL-2.0).
@@ -19,13 +19,13 @@ NBTFoundry builds community applications from their source, signs them with its 
 
 ## Entry: `apps/healthstudio.json` (pull request to NBTFoundry/community-apps)
 
-Format as of 2026-12-24 (re-check their README before submitting). Published for 0.4.0 (`v0.4.0` = `8acb8ab`); the 0.4.1 PR changes version and commit:
+Format as of 2026-12-24 (re-check their README before submitting). Current catalog entry, checked 2026-12-25:
 
 ```json
 {
   "repository": "yuanweize/nbt-health-studio",
-  "commit": "8acb8ab935dfe485a7a5e924ae4743b68f6d92f5",
-  "version": "0.4.0",
+  "commit": "76ec2a230ef9e70316ca01ccfb4658302e610089",
+  "version": "0.4.1",
   "sdk": "cf21a8296fe56789dfb3f09edf78542f97d35039",
   "build": "make -j\"$(nproc)\" module",
   "payload": "build/nbt-healthstudio.so",

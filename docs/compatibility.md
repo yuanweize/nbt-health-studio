@@ -1,17 +1,17 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 # Compatibility
 
-Status as of 0.3.0 (2026-12-24). **Nothing has been verified in a car.** Levels: **D** desktop (simulated) · **B** built + `check_module.py` + `nbt-verify` · **V** QNX VM or the NBTFoundry simulator · **C** car.
+Status as of community 0.4.1 (2026-12-25). **Nothing has been verified in a car.** Levels: **D** desktop (simulated) · **B** built + `check_module.py` + `nbt-verify` · **V** QNX VM or the NBTFoundry simulator · **C** car.
 
-**V is not done.** The SDK's QNX VM and the [NBTFoundry simulator](https://github.com/NBTFoundry/simulator) (MPL-2.0, published 2026-12-24) both need a licensed QNX SDP 6.5 SP1; the simulator also needs an x86-64 Linux desktop (KVM for NBT) and the owner's own firmware (`/opt`, `/etc` of an NBT EVO) or BMW flash data (PSdZData) for NBT's iDrive. The development machine is an arm64 Mac without an SDP, so neither has run. The simulator is the next gate before the car: `nbt-sim up --target nbt --headless -d`, `nbt-sim install dist/healthstudio-0.3.0-x86.nbt`, `nbt-sim open healthstudio`, `nbt-sim screenshot`.
+**V: limited external confirmation.** [The NBTFoundry maintainer](https://github.com/NBTFoundry/community-apps/pull/33#issuecomment-8063228804) confirmed installation, startup, picture and closing of community v0.4.1 in the NBT, NBT EVO and EntryNav2 simulators. No actual ECU values, paired phone, independent QNX VM or physical car were confirmed. The SDK's QNX VM and the [NBTFoundry simulator](https://github.com/NBTFoundry/simulator) (MPL-2.0, published 2026-12-24) both need a licensed QNX SDP 6.5 SP1; the simulator also needs an x86-64 Linux desktop (KVM for NBT) and the owner's own firmware (`/opt`, `/etc` of an NBT EVO) or BMW flash data (PSdZData) for NBT's iDrive. The development machine is an arm64 Mac without an SDP, so neither has run. An independent simulator test remains useful before the car: `nbt-sim up --target nbt --headless -d`, `nbt-sim install dist/community-release-0.4.1/healthstudio-0.4.1-x86.nbt`, `nbt-sim open healthstudio`, `nbt-sim screenshot`.
 
 ## Head units
 
 | Unit | CPU / graphics | Package | Level | Notes |
 | --- | --- | --- | --- | --- |
-| NBT (HU_NBT, iDrive 4, builds `NBT_…`) | Intel Atom E6xx (i386), no GLSL: CPU-drawn frames | `healthstudio-<v>-x86.nbt` (`platform qnx6.5-x86`) | D, B | NBT Manager support on NBT is early testing (NBTFoundry, 0.50.2+). Which iDrive car-data names answer, and whether the gateway answers the head unit, are unknown. |
-| NBT EVO (iDrive 6, builds `NBTevo_…`) | ARMv7, GLES2 | `healthstudio-<v>.nbt` (`qnx6.5-armv7le`) | D, B | Car-data formats documented from NBTevo_Y21432J. |
-| EntryNav2 | ARM, Linux | none | — | NBT Manager not yet in cars; a module "runs unchanged" per the SDK, untested. |
+| NBT (HU_NBT, iDrive 4, builds `NBT_…`) | Intel Atom E6xx (i386), no GLSL: CPU-drawn frames | `healthstudio-<v>-x86.nbt` (`platform qnx6.5-x86`) | D, B, V (external) | NBT Manager support on NBT is early testing (NBTFoundry, 0.50.2+). Which iDrive car-data names answer, and whether the gateway answers the head unit, are unknown. |
+| NBT EVO (iDrive 6, builds `NBTevo_…`) | ARMv7, GLES2 | `healthstudio-<v>.nbt` (`qnx6.5-armv7le`) | D, B, V (external) | Car-data formats documented from NBTevo_Y21432J. |
+| EntryNav2 | ARM, Linux | no separate package | V (external) | Community v0.4.1 simulator smoke test only; no dedicated target build or physical-car evidence in this repository. |
 | CIC, MGU (iDrive 7+) | — | — | — | Not supported by NBT Manager. |
 
 Requirements: NBT Manager with the bridge 1.26 runner for diagnostics in a module (older managers: car data only, the diagnostics line says "Not available"); companion for the phone page (0.8.0+); files for definition files.
@@ -59,4 +59,4 @@ Designed for 1280 × 480 (density 2). Other panel sizes the SDK supports scale b
 
 ## Languages
 
-English and Simplified Chinese maintained and complete; German, French, Italian, Spanish and Japanese are **unreviewed drafts** (complete key sets, machine-assisted wording, not native-speaker checked). NBT Manager chooses the language (iDrive's, or its own setting).
+Published v0.4.x supports seven languages; the unsigned v0.5.0 candidate supports thirteen using official SDK 0.27.0 and Manager 0.56.0 beta. Complete guide and catalog coverage: [locales](locales/README.md). English and Simplified Chinese are maintained; other translations welcome native-speaker review. NBT Manager chooses the language.

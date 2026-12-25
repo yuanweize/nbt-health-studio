@@ -12,13 +12,13 @@ Tento průvodce je česky. Čeština je v nevydané vývojové verzi 0.5.0 dostu
 > Instalace je na vlastní nebezpečí: úprava hlavní jednotky může způsobit její nefunkčnost. Verze 0.3.0 byla sestavena pro klasické NBT (x86) a NBT EVO (ARMv7) a ověřena na počítači se simulovanými daty. Test ve virtuálním stroji QNX ani v reálném vozidle zatím neproběhl.
 
 
-Úplná česká dokumentace k v0.3.0 k jazykové revizi. **České UI zatím není podporované**; všech sedm jazyků aplikace je uvedeno v přehledu. Anglické a zjednodušené čínské README jsou udržované referenční verze. Nejde o výrobek BMW ani o aplikaci schválenou BMW AG či NBTFoundry. BMW, iDrive a NBT jsou ochranné známky BMW AG.
+Úplná česká dokumentace k v0.3.0 k jazykové revizi. **České UI není ve vydané v0.4.x; je v kandidátu v0.5.0**; všech sedm jazyků aplikace je uvedeno v přehledu. Anglické a zjednodušené čínské README jsou udržované referenční verze. Nejde o výrobek BMW ani o aplikaci schválenou BMW AG či NBTFoundry. BMW, iDrive a NBT jsou ochranné známky BMW AG.
 
-[Stáhnout (předběžná verze)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [Jazykový přehled](README.md)
+[Stáhnout (předběžná verze)](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [Jazykový přehled](README.md)
 
 > v0.4.0: nový sportovní přístrojový panel a volitelná diagnostika pro spolujezdce pouze pro čtení, aktivovaná při stání. Bez dalších diagnostických požadavků. Galerie a video níže zůstávají z v0.3.0.
 > v0.4.1: udržuje posledních 256 platných záznamů v každém ze tří souhrnných CSV; starší záznamy se při migraci odstraní. Rozhraní a oprávnění zůstávají beze změny.
-> [v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.0](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) · [Installation / 安装](../user-guide.md)
+> [Developer pre-release v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.1](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [Installation / 安装](../user-guide.md)
 
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
@@ -76,13 +76,13 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## Kompatibilita a ověření
 
-D = desktop se simulací; B = sestavení cílového modulu, SDK `check_module.py`, podpis a `nbt-verify`; V = QNX VM nebo simulátor NBTFoundry (licencované QNX SDP 6.5, pro simulátor i x86-64 Linux a vlastní firmware); C = vozidlo. V/C dosud neprovedeny. SCR/IBS/CDS simulované, dekodéry a parser závad testované. Companion sestaven, nespouštěn se spárovaným telefonem (Manager ≥0.8.0). Diagnostika závisí na bridge runneru 1.26 a trase k DME (ENET/gateway nebo MOST). SDK NBT nenabízí split-screen/stavový panel iDrive, používá stavový řádek Manageru. Lokálně 485 jednotkových kontrol, 19 testů start/policy/balík; CI nakonfigurována, ale ještě neběžela. Neznámá rychlost se nepovažuje za stání.
+D = desktop se simulací; B = sestavení cílového modulu, SDK `check_module.py`, podpis a `nbt-verify`; V = QNX VM nebo simulátor NBTFoundry (licencované QNX SDP 6.5, pro simulátor i x86-64 Linux a vlastní firmware); C = vozidlo. Správce NBTFoundry potvrdil u komunitní verze v0.4.1 instalaci, spuštění, vykreslení a ukončení na simulátoru NBT, NBT EVO a EntryNav2. Jde o nezávislé ověření V; test v reálném vozidle (C) stále chybí. SCR/IBS/CDS simulované, dekodéry a parser závad testované. Companion sestaven, nespouštěn se spárovaným telefonem (Manager ≥0.8.0). Diagnostika závisí na bridge runneru 1.26 a trase k DME (ENET/gateway nebo MOST). SDK NBT nenabízí split-screen/stavový panel iDrive, používá stavový řádek Manageru. Lokálně 485 jednotkových kontrol, 19 testů start/policy/balík; CI nakonfigurována, ale ještě neběžela. Neznámá rychlost se nepovažuje za stání.
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | — | — |
-| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — | — |
-| EntryNav2 | — | — | — | — | — |
+| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | V (external) | — |
+| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | V (external) | — |
+| EntryNav2 | — | — | — | V (external) | — |
 
 [Kompatibilita a ověření](../compatibility.md) · [Evidence](../evidence/) · [Car validation](../car-validation.md)
 
@@ -102,14 +102,14 @@ Bootstrap stáhne fixované SDK/Manager a toolchain; image připraví Docker Lin
 
 ## Instalace do hlavní jednotky
 
-Funkční NBT Manager ([návod](https://nbtfoundry.github.io/install.html)) a povolené aplikace. **Instalujte pouze po zaparkování.** 1. Stáhnout příslušný balík, SHA256SUMS a developer-public.pem; ověřit hash, případně sestavit/podepsat níže (dist/). 2. Do podpisu katalogu přidat veřejný klíč v telefonu, Car › Manage › Developer keys › Pick a key file; shodný otisk potvrdit ve vozidle. 3. App Manager (NBT: MENU › Multimedia › App Manager), odeslat .nbt z telefonu a schválit na obrazovce. 4. Manager provede interní kontrolu bez obrazovky a aplikaci zpřístupní.
+Funkční NBT Manager ([návod](https://nbtfoundry.github.io/install.html)) a povolené aplikace. **Instalujte pouze po zaparkování.** Běžní uživatelé instalují komunitní beta v0.4.1 v záložce Apps v telefonu; vlastní vývojářský klíč není potřeba. Pouze pro samostatnou vývojářskou verzi stáhněte správný balík, SHA256SUMS a developer-public.pem; ověřte hash a přidejte veřejný klíč v telefonu, Car › Manage › Developer keys › Pick a key file; potvrďte stejný otisk ve vozidle. Otevřete App Manager (NBT: MENU › Multimedia › App Manager), odešlete .nbt z telefonu a schvalte instalaci na obrazovce. Manager provede interní kontrolu a aplikaci zpřístupní.
 
 ```sh
 shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-Odinstalováním v NBT Manageru se smažou místní data (historie, jízdy, značky a zprávy). S NBT Managerem 0.55.0 nebo novějším lze stejným postupem nainstalovat [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0). U starších verzí Manageru je nutné aplikaci nejprve odstranit, což smaže její data. v0.3.0 ignoruje nastavení režimu vývojáře z v0.4.0.
+**Nemíchejte podpisové kanály.** Komunitní v0.4.1 má pořadové číslo 4001, vývojářská v0.4.1 číslo 5. Aktualizujte komunitní verzi přes Apps, nikoli vývojářským balíkem. Odinstalování smaže místní data. Pro návrat používejte stejný podpisový kanál a Manager 0.55.0 nebo novější; starší Manager může starší balík odmítnout.
 
 ## Nastavení
 

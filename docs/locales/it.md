@@ -14,11 +14,11 @@ L’interfaccia è disponibile in italiano. Questa guida e i testi italiani sono
 
 README completo localizzato per v0.3.0; inglese e cinese semplificato restano le versioni di riferimento. Non è un prodotto BMW e non è affiliato o approvato da BMW AG o NBTFoundry. BMW, iDrive e NBT sono marchi di BMW AG.
 
-[Scarica (pre-release)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [Lingue](README.md)
+[Scarica (pre-release)](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [Lingue](README.md)
 
 > v0.4.0: nuova strumentazione sportiva e diagnostica sviluppatore in sola lettura facoltativa per il passeggero, attivata da fermi. Nessuna richiesta aggiuntiva. Galleria e video seguenti restano v0.3.0.
 > v0.4.1: conserva le ultime 256 voci valide per ogni CSV riepilogativo; quelle precedenti vengono rimosse durante la migrazione. Interfaccia e permessi invariati.
-> [v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.0](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) · [Installation / 安装](../user-guide.md)
+> [Developer pre-release v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.1](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [Installation / 安装](../user-guide.md)
 
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
@@ -76,13 +76,13 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## Compatibilità e verifica
 
-D = desktop con simulazione, B = build per destinazione + SDK `check_module.py`, firma e `nbt-verify`; V = VM QNX o simulatore NBTFoundry (QNX SDP 6.5 con licenza; simulatore anche Linux x86-64 e firmware proprio); C = auto. V e C non verificati. SCR/IBS/CDS simulati, decoder e parser guasti testati. Companion compilato ma non provato con telefono abbinato (Manager ≥0.8.0). Diagnosi via bridge runner 1.26 e percorso DME ENET/gateway o MOST. SDK NBT non offre split screen/barra iDrive; linea stato Manager. 485 verifiche unitarie, 19 test locali di avvio/policy/pacchetto; CI presente non ancora eseguita. Velocità ignota non equivale a sosta.
+D = desktop con simulazione, B = build per destinazione + SDK `check_module.py`, firma e `nbt-verify`; V = VM QNX o simulatore NBTFoundry (QNX SDP 6.5 con licenza; simulatore anche Linux x86-64 e firmware proprio); C = auto. Il maintainer NBTFoundry ha confermato installazione, avvio, rendering e chiusura della versione comunitaria v0.4.1 nel simulatore per NBT, NBT EVO e EntryNav2 (V, conferma esterna). Resta da verificare su un’auto reale (C). SCR/IBS/CDS simulati, decoder e parser guasti testati. Companion compilato ma non provato con telefono abbinato (Manager ≥0.8.0). Diagnosi via bridge runner 1.26 e percorso DME ENET/gateway o MOST. SDK NBT non offre split screen/barra iDrive; linea stato Manager. 485 verifiche unitarie, 19 test locali di avvio/policy/pacchetto; CI presente non ancora eseguita. Velocità ignota non equivale a sosta.
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | — | — |
-| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — | — |
-| EntryNav2 | — | — | — | — | — |
+| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | V (external) | — |
+| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | V (external) | — |
+| EntryNav2 | — | — | — | V (external) | — |
 
 [Compatibilità e verifica](../compatibility.md) · [Evidence](../evidence/) · [Car validation](../car-validation.md)
 
@@ -102,14 +102,14 @@ Bootstrap ottiene SDK/Manager e toolchain ai commit fissati, image prepara Docke
 
 ## Installazione sull’unità principale
 
-Serve NBT Manager funzionante ([guida](https://nbtfoundry.github.io/install.html)) e abilitazione app. **Installare solo in sosta.** 1. Scaricare pacchetto corretto, SHA256SUMS e developer-public.pem; verificare hash o costruire e firmare (sotto, dist/). 2. Finché il catalogo non firma, aggiungere la chiave pubblica sul telefono, Car › Manage › Developer keys › Pick a key file; confermare impronta identica in auto. 3. App Manager (NBT: MENU › Multimedia › App Manager), inviare .nbt da telefono e approvare sullo schermo. 4. Manager verifica senza schermo; avviare l’app.
+Serve NBT Manager funzionante ([guida](https://nbtfoundry.github.io/install.html)) e abilitazione app. **Installare solo in sosta.** Per l’uso normale installare la beta comunitaria firmata v0.4.1 dalla scheda Apps sul telefono; non serve la chiave sviluppatore. Solo per la versione indipendente dello sviluppatore scaricare pacchetto corretto, SHA256SUMS e developer-public.pem, verificare l’hash e aggiungere la chiave pubblica in Car › Manage › Developer keys › Pick a key file; confermare la stessa impronta sull’auto. App Manager (NBT: MENU › Multimedia › App Manager), inviare .nbt da telefono e approvare sullo schermo. Manager verifica il pacchetto e poi mostra l’app.
 
 ```sh
 shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-La disinstallazione in NBT Manager elimina storico, viaggi, marcatori e rapporti. Con NBT Manager 0.55.0 o successivo, installa [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) nello stesso modo. Con un Manager precedente occorre prima rimuovere l’app, cancellandone i dati. v0.3.0 ignora l’impostazione della modalità sviluppatore di v0.4.0.
+**Non mescolare i canali di firma.** La versione comunitaria v0.4.1 ha sequenza 4001, quella sviluppatore 5. Aggiornare la versione comunitaria tramite Apps, non con il pacchetto sviluppatore. La disinstallazione cancella i dati locali. Per tornare indietro mantenere lo stesso canale di firma e usare Manager 0.55.0 o successivo; versioni precedenti possono rifiutare i pacchetti più vecchi.
 
 ## Impostazioni
 

@@ -25,7 +25,7 @@ tools/dev.sh test        # desktop build + every test (Docker on macOS)
 tools/dev.sh asan        # sanitizers + check-static-init
 tools/dev.sh modules     # ARMv7 + x86 modules
 ```
-C++11, no exceptions, no RTTI, nothing before `main`, bounded buffers. `src/core/` has no SDK or LVGL includes. Texts: edit all seven `text/*.txt`, then `make text`. Signals: append only; `python3 tools/gen_catalog.py`.
+C++11, no exceptions, no RTTI, nothing before `main`, bounded buffers. `src/core/` has no SDK or LVGL includes. Texts: edit all thirteen `text/*.txt`, then `make text`. Signals: append only; `python3 tools/gen_catalog.py`.
 
 ## Where to look upstream (pinned)
 - SDK: `.deps/sdk/docs/api.md`, `ui.md`, `native-apps.md`; skills in `.deps/sdk/.claude/skills/<name>/SKILL.md` (`port-ui`, `port-package`, `port-tests`, `port-licence`, `port-car-test`, `port-release`).
@@ -35,4 +35,4 @@ C++11, no exceptions, no RTTI, nothing before `main`, bounded buffers. `src/core
 `.claude/skills/hs-add-value`, `hs-add-profile`, `hs-release`, `hs-car-report`.
 
 ## Records to keep current
-CHANGELOG, `docs/engineering-log.md` (dated findings + evidence), ADRs for decisions, `docs/compatibility.md` for car results and profiles, `docs/evidence/` for a release's test logs, `docs/release-notes/<v>.md`. Keep older packages in `dist/` (rollback).
+CHANGELOG, `docs/engineering-log.md` (dated findings + evidence), ADRs for decisions, `docs/compatibility.md` for car results and profiles, `docs/evidence/` for a release's test logs, `release/notes/<v>.md`. Keep older packages in `dist/` (rollback).

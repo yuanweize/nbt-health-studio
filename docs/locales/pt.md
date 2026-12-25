@@ -12,13 +12,13 @@ Este guia está em português europeu. O idioma está disponível na versão can
 > A instalação é por conta e risco do utilizador: modificar a unidade principal pode torná-la inutilizável. A versão 0.3.0 foi compilada para NBT clássico (x86) e NBT EVO (ARMv7) e verificada em computador com dados simulados. Ainda não foi testada numa máquina virtual QNX ou num veículo real.
 
 
-README completo localizado da v0.3.0, tradução a rever. **A interface portuguesa ainda não é suportada**; consulte a tabela de idiomas. Inglês e chinês simplificado são as referências mantidas. Não é um produto BMW, nem tem afiliação ou aprovação da BMW AG ou NBTFoundry. BMW, iDrive e NBT são marcas da BMW AG.
+README completo localizado da v0.3.0, tradução a rever. **A interface portuguesa está na candidata v0.5.0 e não na versão v0.4.x publicada**; consulte a tabela de idiomas. Inglês e chinês simplificado são as referências mantidas. Não é um produto BMW, nem tem afiliação ou aprovação da BMW AG ou NBTFoundry. BMW, iDrive e NBT são marcas da BMW AG.
 
-[Transferir (pré-lançamento)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [Idiomas](README.md)
+[Transferir (pré-lançamento)](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [Idiomas](README.md)
 
 > v0.4.0: novos instrumentos desportivos e diagnóstico de desenvolvimento opcional só de leitura para o passageiro, ativado com o veículo parado. Sem pedidos adicionais. A galeria e o vídeo seguintes são de v0.3.0.
 > v0.4.1: mantém os 256 registos válidos mais recentes de cada CSV de resumo; os anteriores são removidos na migração. Interface e permissões inalteradas.
-> [v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.0](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) · [Installation / 安装](../user-guide.md)
+> [Developer pre-release v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.1](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [Installation / 安装](../user-guide.md)
 
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
@@ -76,13 +76,13 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## Compatibilidade e verificação
 
-D = computador simulado; B = compilado para destino, SDK `check_module.py`, assinatura e `nbt-verify`; V = QNX VM/simulador NBTFoundry (QNX SDP 6.5 licenciado; simulador requer ainda Linux x86-64 e firmware próprio); C = carro. V/C não realizados. SCR/IBS/CDS simulados, descodificadores e parser de falhas verificados. Companion compilado mas não testado com telefone emparelhado (Manager ≥0.8.0). Diagnóstico depende de bridge runner 1.26 e caminho DME ENET/gateway ou MOST. Sem split-screen/barra iDrive no SDK NBT; linha de estado Manager. 485 controlos unitários,19 testes locais de arranque/política/pacote; CI configurada, ainda não executada. Velocidade desconhecida não significa estacionado.
+D = computador simulado; B = compilado para destino, SDK `check_module.py`, assinatura e `nbt-verify`; V = QNX VM/simulador NBTFoundry (QNX SDP 6.5 licenciado; simulador requer ainda Linux x86-64 e firmware próprio); C = carro. O responsável pelo NBTFoundry confirmou instalação, arranque, apresentação e encerramento da versão comunitária v0.4.1 no simulador NBT, NBT EVO e EntryNav2 (V, confirmação externa). Falta a verificação num veículo real (C). SCR/IBS/CDS simulados, descodificadores e parser de falhas verificados. Companion compilado mas não testado com telefone emparelhado (Manager ≥0.8.0). Diagnóstico depende de bridge runner 1.26 e caminho DME ENET/gateway ou MOST. Sem split-screen/barra iDrive no SDK NBT; linha de estado Manager. 485 controlos unitários,19 testes locais de arranque/política/pacote; CI configurada, ainda não executada. Velocidade desconhecida não significa estacionado.
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | — | — |
-| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — | — |
-| EntryNav2 | — | — | — | — | — |
+| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | V (external) | — |
+| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | V (external) | — |
+| EntryNav2 | — | — | — | V (external) | — |
 
 [Compatibilidade e verificação](../compatibility.md) · [Evidence](../evidence/) · [Car validation](../car-validation.md)
 
@@ -102,14 +102,14 @@ Bootstrap obtém SDK/Manager e toolchain fixados, image prepara Docker Linux em 
 
 ## Instalação na unidade principal
 
-NBT Manager instalado e funcional ([guia](https://nbtfoundry.github.io/install.html)), aplicações autorizadas. **Estacione antes de instalar.** 1. Obtenha pacote correto, SHA256SUMS e developer-public.pem, verifique hash ou compile/assine abaixo (dist/). 2. Até assinatura do catálogo, copie chave pública para telefone, Car › Manage › Developer keys › Pick a key file; confirme impressão digital igual no veículo. 3. App Manager (NBT: MENU › Multimedia › App Manager), envie .nbt do telefone e confirme no ecrã. 4. Manager verifica sem ecrã e apresenta aplicação; iniciar.
+NBT Manager instalado e funcional ([guia](https://nbtfoundry.github.io/install.html)), aplicações autorizadas. **Estacione antes de instalar.** Na utilização normal, instale a beta v0.4.1 assinada pela comunidade no separador Apps do telefone; não é necessária chave de programador. Só para a versão independente de programador, obtenha o pacote adequado, SHA256SUMS e developer-public.pem, verifique o hash e adicione a chave pública em Car › Manage › Developer keys › Pick a key file; confirme a mesma impressão digital no veículo. Abra App Manager (NBT: MENU › Multimedia › App Manager), envie .nbt do telefone e confirme no ecrã. Manager verifica o pacote antes de apresentar a aplicação.
 
 ```sh
 shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-A remoção no NBT Manager elimina histórico, viagens, marcas de serviço e relatórios. Com NBT Manager 0.55.0 ou posterior, instale [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) da mesma forma. Num Manager anterior é necessário remover primeiro a aplicação, eliminando os seus dados. v0.3.0 ignora a preferência do modo de programador de v0.4.0.
+**Não misture canais de assinatura.** A v0.4.1 comunitária tem sequência 4001, a versão de programador 5. Atualize a versão comunitária através de Apps, não com o pacote de programador. A remoção elimina dados locais. Para regressar a uma versão anterior, mantenha o mesmo canal de assinatura e utilize Manager 0.55.0 ou posterior; versões anteriores podem recusar pacotes antigos.
 
 ## Definições
 

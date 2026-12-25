@@ -12,13 +12,13 @@ NBT Health Studio는 NBT Manager용 독립 오픈소스 애플리케이션(MPL-2
 > 설치는 사용자 책임입니다. 헤드 유닛 변경으로 제품을 사용할 수 없게 될 수 있습니다. v0.3.0은 기존 NBT(x86)와 NBT EVO(ARMv7)용으로 빌드되었으며 시뮬레이션 데이터를 사용한 데스크톱에서 검증했습니다. QNX 가상 머신이나 실제 차량에서는 아직 테스트하지 않았습니다.
 
 
-v0.3.0의 전체 한국어 README 번역입니다. **현재 한국어 UI는 지원되지 않습니다.** 지원 언어는 언어 표를 참고하세요. 영어 및 중국어 간체 README가 유지 관리 기준이며 모국어 검토를 환영합니다. BMW 제품이 아니며 BMW AG나 NBTFoundry와 제휴 또는 승인 관계가 없습니다. BMW, iDrive, NBT는 BMW AG의 상표입니다.
+v0.3.0의 전체 한국어 README 번역입니다. **출시된 v0.4.x에는 한국어 UI가 없으며 v0.5.0 후보에 있습니다.** 지원 언어는 언어 표를 참고하세요. 영어 및 중국어 간체 README가 유지 관리 기준이며 모국어 검토를 환영합니다. BMW 제품이 아니며 BMW AG나 NBTFoundry와 제휴 또는 승인 관계가 없습니다. BMW, iDrive, NBT는 BMW AG의 상표입니다.
 
-[다운로드 (프리릴리스)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [언어 지원표](README.md)
+[다운로드 (프리릴리스)](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [언어 지원표](README.md)
 
 > v0.4.0: 스포츠 계기판과 동승자용 선택적 읽기 전용 개발자 진단. 정차 중 활성화하며 추가 진단 요청은 없습니다. 아래 갤러리와 비디오는 v0.3.0입니다.
 > v0.4.1: 각 요약 CSV의 최근 유효한 256개 기록을 유지하며 마이그레이션 시 이전 기록은 삭제됩니다. UI와 권한은 변경되지 않습니다.
-> [v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.0](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) · [Installation / 安装](../user-guide.md)
+> [Developer pre-release v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.1](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [Installation / 安装](../user-guide.md)
 
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
@@ -76,13 +76,13 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## 호환성 및 검증
 
-D = 데스크톱 시뮬레이션, B = 대상 빌드·SDK `check_module.py`·서명·`nbt-verify`, V = QNX VM/NBTFoundry simulator (정품 라이선스 QNX SDP 6.5 필요, simulator는 또한 x86-64 Linux PC와 소유한 펌웨어 필요), C = 실차. V/C 미검증. SCR/IBS/CDS 시뮬레이션, 디코더 및 고장 파서 단위검증. Companion 빌드 완료, 페어링 전화 미검증(Manager ≥0.8.0). 진단에는 bridge runner 1.26 및 DME에 연결되는 ENET/gateway 또는 MOST 경로가 필요. NBT SDK는 분할 화면/iDrive 상태 표시줄을 제공하지 않아 Manager 상태줄 사용. 로컬 단위 485항목, 시작/정책/패키지 19개 테스트, CI 구성됐으나 미실행. 속도 미확인은 주차로 간주하지 않습니다.
+D = 데스크톱 시뮬레이션, B = 대상 빌드·SDK `check_module.py`·서명·`nbt-verify`, V = QNX VM/NBTFoundry simulator (정품 라이선스 QNX SDP 6.5 필요, simulator는 또한 x86-64 Linux PC와 소유한 펌웨어 필요), C = 실차. NBTFoundry 유지관리자가 커뮤니티 v0.4.1의 설치, 시작, 화면 표시 및 종료를 NBT, NBT EVO, EntryNav2 시뮬레이터에서 확인했습니다(외부 확인 V). 실차 검증(C)은 아직 하지 않았습니다. SCR/IBS/CDS 시뮬레이션, 디코더 및 고장 파서 단위검증. Companion 빌드 완료, 페어링 전화 미검증(Manager ≥0.8.0). 진단에는 bridge runner 1.26 및 DME에 연결되는 ENET/gateway 또는 MOST 경로가 필요. NBT SDK는 분할 화면/iDrive 상태 표시줄을 제공하지 않아 Manager 상태줄 사용. 로컬 단위 485항목, 시작/정책/패키지 19개 테스트, CI 구성됐으나 미실행. 속도 미확인은 주차로 간주하지 않습니다.
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | — | — |
-| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — | — |
-| EntryNav2 | — | — | — | — | — |
+| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | V (external) | — |
+| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | V (external) | — |
+| EntryNav2 | — | — | — | V (external) | — |
 
 [호환성 및 검증](../compatibility.md) · [Evidence](../evidence/) · [Car validation](../car-validation.md)
 
@@ -102,14 +102,14 @@ bootstrap으로 고정된 SDK/Manager 커밋 및 툴체인, image로 macOS/Windo
 
 ## 헤드 유닛 설치
 
-NBT Manager 설치 및 작동 상태([설치 가이드](https://nbtfoundry.github.io/install.html)), 앱 사용 허용 필요. **주차 후에만 설치하세요.** 1. 해당 패키지 및 SHA256SUMS, developer-public.pem 다운로드 후 해시 검증 또는 아래 빌드/서명(dist/). 2. 카탈로그 서명 전 공개 키를 휴대전화에 복사, Car › Manage › Developer keys › Pick a key file; 차량 화면에서 동일한 지문 확인. 3. App Manager (NBT: MENU › Multimedia › App Manager)에서 전화의 .nbt 전송 및 설치 승인. 4. Manager가 화면 없는 상태 검사를 완료하면 앱을 실행.
+NBT Manager 설치 및 작동 상태([설치 가이드](https://nbtfoundry.github.io/install.html)), 앱 사용 허용 필요. **주차 후에만 설치하세요.** 일반 사용자는 휴대전화의 Apps 탭에서 커뮤니티 서명 v0.4.1 베타를 설치하며 개발자 키가 필요하지 않습니다. 독립 개발자 빌드를 테스트할 때만 해당 패키지와 SHA256SUMS, developer-public.pem을 다운로드하고 해시를 확인한 후 Car › Manage › Developer keys › Pick a key file에서 공개 키를 추가하고 차량에서 동일한 지문을 확인하세요. App Manager (NBT: MENU › Multimedia › App Manager)에서 전화의 .nbt를 전송하고 설치를 승인하세요. Manager가 패키지를 확인한 후 앱을 표시합니다.
 
 ```sh
 shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-NBT Manager에서 삭제하면 기록, 주행, 정비 마크, 보고서도 삭제됩니다. NBT Manager 0.55.0 이상에서는 [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0)을 같은 방식으로 설치할 수 있습니다. 이전 Manager에서는 먼저 앱을 삭제해야 하며 데이터도 삭제됩니다. v0.3.0은 v0.4.0의 개발자 모드 설정을 무시합니다.
+**서명 채널을 혼용하지 마세요.** 커뮤니티 v0.4.1의 시퀀스는 4001, 개발자 빌드는 5입니다. 커뮤니티 버전은 Apps에서 업데이트하고 개발자 패키지로 업데이트하지 마세요. 제거하면 로컬 데이터가 삭제됩니다. 롤백은 같은 서명 채널과 Manager 0.55.0 이상을 사용하세요. 이전 Manager는 오래된 패키지를 거부할 수 있습니다.
 
 ## 설정
 

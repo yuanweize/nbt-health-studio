@@ -14,11 +14,11 @@ NBT Health Studio は NBT Manager 向けの独立したオープンソースア�
 
 v0.3.0 の完全な日本語 README です。英語版・簡体字中国語版を管理上の基準とし、日本語の母語レビューを歓迎します。BMW 製品ではなく、BMW AG や NBTFoundry と提携・承認関係はありません。BMW、iDrive、NBT は BMW AG の商標です。
 
-[ダウンロード（プレリリース）](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [言語対応表](README.md)
+[ダウンロード（プレリリース）](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [言語対応表](README.md)
 
 > v0.4.0：スポーティーな新計器と同乗者向け任意の読み取り専用開発者診断。停車時に有効化し、追加の診断要求はありません。以下の画像・動画は v0.3.0 の記録です。
 > v0.4.1：各集計 CSV に最新の有効な 256 件を保持し、移行時に古い記録を削除します。画面と権限に変更はありません。
-> [v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.0](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) · [Installation / 安装](../user-guide.md)
+> [Developer pre-release v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.1](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [Installation / 安装](../user-guide.md)
 
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
@@ -76,13 +76,13 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## 対応機種と検証状況
 
-D = デスクトップ模擬データ、B = 実機向けビルド・SDK `check_module.py`・署名・`nbt-verify`、V = QNX VM または NBTFoundry simulator（ライセンス済みQNX SDP 6.5、simulatorはさらにx86-64 Linuxと所有するファームウェア）、C = 実車。V/C未実施。SCR/IBS/CDSは模擬、デコーダと故障パーサはテスト済み。Companionはビルド済み、ペアリング電話実機は未確認（Manager ≥0.8.0）。診断にはbridge runner 1.26とDMEへの経路（ENET/gatewayまたはMOST）が必要。NBTでは分割画面・iDriveステータスバーはSDK非対応、Managerステータス行を使用。ローカル単体485項目、起動・ポリシー・パッケージ19件。CI設定済みだが未実行。速度不明は駐車と見なしません。
+D = デスクトップ模擬データ、B = 実機向けビルド・SDK `check_module.py`・署名・`nbt-verify`、V = QNX VM または NBTFoundry simulator（ライセンス済みQNX SDP 6.5、simulatorはさらにx86-64 Linuxと所有するファームウェア）、C = 実車。NBTFoundryのメンテナーが、コミュニティ版 v0.4.1 の NBT、NBT EVO、EntryNav2 シミュレーターでのインストール、起動、表示、終了を確認しました（外部確認 V）。実車検証（C）は未実施です。SCR/IBS/CDSは模擬、デコーダと故障パーサはテスト済み。Companionはビルド済み、ペアリング電話実機は未確認（Manager ≥0.8.0）。診断にはbridge runner 1.26とDMEへの経路（ENET/gatewayまたはMOST）が必要。NBTでは分割画面・iDriveステータスバーはSDK非対応、Managerステータス行を使用。ローカル単体485項目、起動・ポリシー・パッケージ19件。CI設定済みだが未実行。速度不明は駐車と見なしません。
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | — | — |
-| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — | — |
-| EntryNav2 | — | — | — | — | — |
+| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | V (external) | — |
+| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | V (external) | — |
+| EntryNav2 | — | — | — | V (external) | — |
 
 [対応機種と検証状況](../compatibility.md) · [Evidence](../evidence/) · [Car validation](../car-validation.md)
 
@@ -102,14 +102,14 @@ bootstrapで固定コミットのSDK/Managerとツールチェーン、imageでm
 
 ## ヘッドユニットへのインストール
 
-NBT Manager がインストール・動作済み（[手順](https://nbtfoundry.github.io/install.html)）、アプリが許可されていること。**必ず駐車してから。** 1. 対応パッケージと SHA256SUMS、developer-public.pem を取得してハッシュ確認。または下記で自己ビルドと署名（dist/）。2. カタログ署名前は公開鍵を電話に移し Car › Manage › Developer keys › Pick a key file で追加、車両側の同じ指紋を確認。3. App Manager（NBT: MENU › Multimedia › App Manager）を開き電話から .nbt を送信、車載画面で承認。4. Managerが非表示の健康確認後にアプリをリスト表示、起動。
+NBT Manager がインストール・動作済み（[手順](https://nbtfoundry.github.io/install.html)）、アプリが許可されていること。**必ず駐車してから。** 通常は電話の Apps タブからコミュニティ署名済み v0.4.1 ベータをインストールします。開発者鍵は不要です。独立した開発者版を試す場合のみ、対応パッケージ、SHA256SUMS、developer-public.pem を取得してハッシュを確認し、Car › Manage › Developer keys › Pick a key file で公開鍵を追加、車両側の同じ指紋を確認します。App Manager（NBT: MENU › Multimedia › App Manager）を開き電話から .nbt を送信、車載画面で承認します。Manager がパッケージを確認してからアプリを表示します。
 
 ```sh
 shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-NBT Managerでアンインストールするとアプリの履歴、走行、整備マーク、レポートも削除されます。NBT Manager 0.55.0以降では、[v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0)を同じ方法でインストールできます。古いManagerでは先にアプリを削除する必要があり、データも消去されます。v0.3.0はv0.4.0の開発者モード設定を無視します。
+**署名チャネルを混在させないでください。** コミュニティ v0.4.1 のシーケンスは 4001、開発者版は 5 です。コミュニティ版は Apps から更新し、開発者版で上書きしないでください。アンインストールはローカルデータを消去します。ロールバックは同じ署名チャネルと Manager 0.55.0 以降を使用してください。古い Manager は旧パッケージを拒否する場合があります。
 
 ## 設定
 

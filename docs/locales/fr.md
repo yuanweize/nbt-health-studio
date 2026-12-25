@@ -14,11 +14,11 @@ L’interface est disponible en français. Ce texte et les libellés français s
 
 Documentation complète localisée pour v0.3.0, à relire par des francophones. Les références maintenues sont en anglais et chinois simplifié. Ce n’est pas un produit BMW ; aucune affiliation ni approbation par BMW AG ou NBTFoundry. BMW, iDrive et NBT sont des marques de BMW AG.
 
-[Télécharger (préversion)](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [Langues](README.md)
+[Télécharger (préversion)](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [Langues](README.md)
 
 > v0.4.0 : nouveaux instruments sportifs et diagnostic développeur facultatif en lecture seule pour le passager, activé à l’arrêt. Aucune requête supplémentaire. La galerie et la vidéo ci-dessous restent celles de v0.3.0.
 > v0.4.1 : conserve les 256 dernières entrées valides de chaque CSV récapitulatif ; les anciennes sont supprimées lors de la migration. Interface et permissions inchangées.
-> [v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.0](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0) · [Installation / 安装](../user-guide.md)
+> [Developer pre-release v0.4.1](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1) · [NBTFoundry community beta v0.4.1](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1) · [Installation / 安装](../user-guide.md)
 
 > [v0.4.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.0) · [SDK screenshots](../screens/v0.4.0/en/essential-motorway.png) · [EN/ZH release details](../../README.md#whats-new-in-v040)
 
@@ -76,13 +76,13 @@ https://github.com/user-attachments/assets/3b640143-1fd9-45dc-8e45-911816c11bd5
 
 ## Compatibilité et vérification
 
-D = ordinateur et simulation ; B = compilation cible, `check_module.py`, signature, `nbt-verify` ; V = VM QNX/simulateur NBTFoundry (QNX SDP 6.5 sous licence, Linux x86-64 et propre firmware pour le simulateur) ; C = voiture. V/C non réalisés. SCR/IBS/CDS simulés ; decodeurs et analyse de défauts testés. Companion compilé, non testé sur téléphone associé (Manager ≥0.8.0). Diagnostic via bridge runner 1.26 et chemin DME (ENET/Gateway ou MOST). Pas de split-screen/barre iDrive sur NBT ; ligne d’état Manager. 485 contrôles unitaires, 19 tests démarrage/politique/paquet locaux ; CI présente, pas encore exécutée. Vitesse inconnue ≠ véhicule stationné.
+D = ordinateur et simulation ; B = compilation cible, `check_module.py`, signature, `nbt-verify` ; V = VM QNX/simulateur NBTFoundry (QNX SDP 6.5 sous licence, Linux x86-64 et propre firmware pour le simulateur) ; C = voiture. Le mainteneur NBTFoundry a confirmé l’installation, le démarrage, l’affichage et la fermeture de la version communautaire v0.4.1 dans son simulateur NBT, NBT EVO et EntryNav2 (V, confirmation externe). La vérification sur un véhicule (C) reste à faire. SCR/IBS/CDS simulés ; decodeurs et analyse de défauts testés. Companion compilé, non testé sur téléphone associé (Manager ≥0.8.0). Diagnostic via bridge runner 1.26 et chemin DME (ENET/Gateway ou MOST). Pas de split-screen/barre iDrive sur NBT ; ligne d’état Manager. 485 contrôles unitaires, 19 tests démarrage/politique/paquet locaux ; CI présente, pas encore exécutée. Vitesse inconnue ≠ véhicule stationné.
 
 | Head unit | Package | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | — | — |
-| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — | — |
-| EntryNav2 | — | — | — | — | — |
+| NBT / iDrive 4 / x86 (`NBT_…`) | `healthstudio-0.4.1-x86.nbt` | ✅ CPU | ✅ | V (external) | — |
+| NBT EVO / iDrive 6 / ARMv7 (`NBTevo_…`) | `healthstudio-0.4.1.nbt` | ✅ | ✅ | V (external) | — |
+| EntryNav2 | — | — | — | V (external) | — |
 
 [Compatibilité et vérification](../compatibility.md) · [Evidence](../evidence/) · [Car validation](../car-validation.md)
 
@@ -102,14 +102,14 @@ Bootstrap récupère SDK/Manager et toolchain aux commits figés ; image Docker 
 
 ## Installation sur l’unité multimédia
 
-NBT Manager installé et opérationnel ([guide](https://nbtfoundry.github.io/install.html)), applications autorisées. **Stationner avant l’installation.** 1. Télécharger le bon paquet, SHA256SUMS et developer-public.pem ; vérifier le hash ou compiler et signer (ci-dessous, sortie dist/). 2. Tant que le catalogue ne le signe pas, importer la clé publique sur le téléphone, Car › Manage › Developer keys › Pick a key file ; vérifier l’empreinte sur la voiture. 3. Ouvrir App Manager (NBT : MENU › Multimedia › App Manager), envoyer .nbt depuis téléphone, approuver sur l’écran. 4. Vérification invisible de Manager, puis lancer l’application.
+NBT Manager installé et opérationnel ([guide](https://nbtfoundry.github.io/install.html)), applications autorisées. **Stationner avant l’installation.** Pour l’usage normal, installer la bêta communautaire signée v0.4.1 depuis l’onglet Apps du téléphone, sans clé développeur. Uniquement pour la version développeur indépendante, télécharger le paquet adapté, SHA256SUMS et developer-public.pem, vérifier le hash et importer la clé publique depuis Car › Manage › Developer keys › Pick a key file ; vérifier l’empreinte sur la voiture. Ouvrir App Manager (NBT : MENU › Multimedia › App Manager), envoyer le .nbt depuis le téléphone et approuver sur l’écran. Manager vérifie le paquet puis affiche l’application.
 
 ```sh
 shasum -a 256 -c SHA256SUMS --ignore-missing
 tools/dev.sh modules && tools/dev.sh package ~/.nbt/your-key.pem
 ```
 
-Désinstaller dans NBT Manager efface l’historique, les trajets, les repères de maintenance et les rapports. Avec NBT Manager 0.55.0 ou ultérieur, réinstallez [v0.3.0](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0) de la même façon. Avec un Manager antérieur, il faut d’abord supprimer l’application, ce qui efface ses données. v0.3.0 ignore le réglage du mode développeur de v0.4.0.
+**Ne pas mélanger les canaux de signature.** La v0.4.1 communautaire a la séquence 4001, la version développeur 5. Mettre à jour la version communautaire depuis Apps et non avec le paquet développeur. Une désinstallation efface les données locales. Pour revenir en arrière, conserver le même canal de signature et utiliser Manager 0.55.0 ou ultérieur ; les anciens Manager peuvent refuser un paquet antérieur.
 
 ## Réglages
 

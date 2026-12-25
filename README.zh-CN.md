@@ -15,14 +15,14 @@
 [语言覆盖：应用界面与文档的区别](docs/locales/README.md)
 
 <p align="center">
-  <a href="https://github.com/yuanweize/nbt-health-studio/releases"><b>下载（预发布版）</b></a> ·
+  <a href="https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1"><b>社区签名 0.4.1 Beta</b></a> · <a href="https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1">开发者预发布版</a> ·
   <a href="#演示视频">演示视频</a> ·
   <a href="docs/user-guide.md">使用指南（英文）</a>
 </p>
 
 > **警告：在车机上安装软件可能导致车机损坏（变砖）。** 请先阅读[风险与责任声明](DISCLAIMER.md)。
 > Health Studio 在设计上**严格只读**：从不清除故障码，从不编码、刷写或执行任何动作。车机详细视图与主动读取故障**仅在驻车时可用**；已启用的副驾驶手机页可在行驶中查看已有只读参数。
-> 本项目为独立开发，并非宝马产品。NBTFoundry 社区已签名发布 0.4.0 Beta，但不代表宝马认证或实车验证。BMW、iDrive、NBT 为 BMW AG 的商标。
+> 本项目为独立开发，并非宝马产品。NBTFoundry 社区已签名发布 0.4.1 Beta，但不代表宝马认证或实车验证。BMW、iDrive、NBT 为 BMW AG 的商标。
 
 <p align="center">
   <img src="docs/screens/v0.4.0/zh/overview.png" alt="总览：一眼看清所有系统健康状态" width="720">
@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/72f85e6a-ed70-4a12-94bf-d340a66a132d
 
 ## v0.4.1 维护更新
 
-三个历史摘要 CSV 各保留最近 256 条有效完整记录，升级时正常旧文件会自动迁移，旧记录将移除。严重损坏而无法安全迁移的文件保留原样。界面及只读权限不变。参阅[验证证据](docs/evidence/retention-0.4.1-candidate.md)。
+三个历史摘要 CSV 各保留最近 256 条有效完整记录，升级时正常旧文件会自动迁移，旧记录将移除。严重损坏而无法安全迁移的文件保留原样。界面及只读权限不变。参阅[发布验证证据](docs/evidence/release-0.4.1.md)和[社区发布](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1)。
 
 ## v0.4.0 新功能
 
@@ -114,9 +114,9 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 
 | 车机 | 安装包 | D | B | V | C |
 | --- | --- | --- | --- | --- | --- |
-| NBT，iDrive 4，x86（`NBT_…`），例如配备 Navigation Professional 的 F10/F11 LCI | `healthstudio-0.4.1-x86.nbt` | ✅（CPU 帧路径） | ✅ | — | — |
-| NBT EVO，iDrive 6，ARMv7（`NBTevo_…`） | `healthstudio-0.4.1.nbt` | ✅ | ✅ | — | — |
-| EntryNav2 | 未打包 | — | — | — | — |
+| NBT，iDrive 4，x86（`NBT_…`），例如配备 Navigation Professional 的 F10/F11 LCI | `healthstudio-0.4.1-x86.nbt` | ✅（CPU 帧路径） | ✅ | 社区模拟器 | — |
+| NBT EVO，iDrive 6，ARMv7（`NBTevo_…`） | `healthstudio-0.4.1.nbt` | ✅ | ✅ | 社区模拟器 | — |
+| EntryNav2 | 无独立安装包 | — | — | 社区模拟器 | — |
 
 | 功能 | D | B | C | 依赖 |
 | --- | --- | --- | --- | --- |
@@ -135,7 +135,7 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 | 二维码报告、历史记录、行程、机油与制动液提醒 | ✅ | ✅ | — | 制动液：需车机时钟已设置 |
 | 分屏 / iDrive 状态栏 | — | — | — | SDK 在 NBT 上不提供；改用 NBT Manager 的**状态行**（`NO FINDING 10/12`，有异常时如 `CHECK 92C 12.0V`） |
 
-验证在本地完成，每个版本的记录见 [docs/evidence/](docs/evidence/)；CI 工作流已配置，但尚未在本仓库运行过。目前尚未在任何实车上运行。[docs/compatibility.md](docs/compatibility.md) 列出了各车机与车型已知或预期能提供的数据，[docs/car-validation.md](docs/car-validation.md) 给出首次安全实车测试的步骤。
+[NBTFoundry 维护者确认](https://github.com/NBTFoundry/community-apps/pull/33#issuecomment-8063228804)社区 v0.4.1 在 NBT、NBT EVO 和 EntryNav2 模拟器上安装、启动、显示及退出均成功。这仅为外部 V 级证据，不代表 ECU、配对手机或实车验证。本地记录见 [docs/evidence/](docs/evidence/)；CI 工作流已配置，但尚未在本仓库运行过。目前尚未在任何实车上运行。[docs/compatibility.md](docs/compatibility.md) 列出了各车机与车型已知或预期能提供的数据，[docs/car-validation.md](docs/car-validation.md) 给出首次安全实车测试的步骤。
 
 ## 快速开始（桌面，无需车辆）
 
@@ -143,7 +143,7 @@ Health Studio 把 iDrive 屏幕变成一个克制、清晰的车辆健康控制�
 git clone https://github.com/yuanweize/nbt-health-studio && cd nbt-health-studio
 tools/dev.sh bootstrap        # 按固定提交拉取 NBTFoundry SDK 与 manager，安装 NBT 工具链
 tools/dev.sh image            # macOS/Windows：构建 Linux 桌面版所需的 Docker 镜像
-tools/dev.sh test             # 桌面构建、429 项单元检查、17 项启动/策略/安装包测试
+tools/dev.sh test             # 桌面构建、核心、集成、策略及安装包自动化检查
 tools/dev.sh shots            # 由模拟行驶生成 docs/screens/*.png
 tools/dev.sh run demo-parked  # 在窗口中运行（Linux X11，或 macOS 上的 XQuartz）
 tools/dev.sh demo             # 演示视频（英文、中文）输出到 dist/
@@ -157,16 +157,15 @@ tools/dev.sh demo             # 演示视频（英文、中文）输出到 dist/
 
 需要车机上已安装并正常运行 NBT Manager（[NBTFoundry 安装指南](https://nbtfoundry.github.io/install.html)），且车机已编码允许应用。**请先驻车，切勿在行驶中安装。**
 
-1. 从[最新发布](https://github.com/yuanweize/nbt-health-studio/releases)下载与车机对应的安装包，以及 `SHA256SUMS` 和 `developer-public.pem`，先校验：`shasum -a 256 -c SHA256SUMS --ignore-missing`。
+1. 普通安装或升级请在 NBT Manager 手机应用的 Apps 中选择 [NBTFoundry 社区签名 0.4.1 Beta](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.1)，无需开发者密钥。手动下载时核对发布页校验和：`shasum -a 256 -c SHA256SUMS --ignore-missing`。
    - 经典 NBT（例如 F11 LCI，软件以 `NBT_…` 开头）：`healthstudio-0.4.1-x86.nbt`
    - NBT EVO（`NBTevo_…`）：`healthstudio-0.4.1.nbt`
-   - 或自行构建并签名：`tools/dev.sh modules && tools/dev.sh package ~/.nbt/您的密钥.pem`（输出到 `dist/`）。
-2. 推荐普通用户在 NBT Manager 手机应用的 Apps 中选择 [NBTFoundry 社区签名 Beta](https://github.com/NBTFoundry/community-apps/releases/tag/healthstudio-v0.4.0)（无需开发者密钥）；社区 0.4.1 需等待上游审核发布。若测试独立开发者签名包，需先添加一次开发者公钥：将 `release/developer-public.pem`（或您自己的公钥）拷到手机，在 NBT Manager 应用中进入 Car › Manage › Developer keys › Pick a key file，并在车机上确认相同的指纹。
+2. 仅在测试独立开发者版时，从[开发者预发布页](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.4.1)下载独立签名包、校验和及公钥，或自行构建签名：`tools/dev.sh modules && tools/dev.sh package ~/.nbt/您的密钥.pem`（输出到 `dist/`）。添加一次开发者公钥：将 `release/developer-public.pem`（或您自己的公钥）拷到手机，在 NBT Manager 应用中进入 Car › Manage › Developer keys › Pick a key file，并在车机上确认相同的指纹。
 3. 在车上打开 App Manager（NBT：MENU › Multimedia › App Manager），从 NBT Manager 手机应用发送 `.nbt`，并在车机屏幕上确认安装。
 4. NBT Manager 会先进行一次无界面的健康检查，然后才会列出该应用。之后从 App Manager 启动。
 
 **卸载：**在 NBT Manager（手机应用或车机屏幕）中移除 Health Studio。这会同时删除它在车机上的数据：历史记录、行程、保养标记和报告。
-**回退：**保持相同签名来源。社区 0.4.0 的序列号为 4000，开发者签名版 0.4.1 的序列号为 5，后者不是社区版的直接升级路径；不要为升级而卸载（会删除数据），等待社区版 0.4.1。开发者旧版仍见 [0.3.0 发布页](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0)保留其安装包。使用 **NBT Manager 0.55.0 或更新版本**时，用同样方式从手机发送旧版安装包并在车机上确认。更早的 Manager 会拒绝旧版本，需先删除 Health Studio（同时删除数据），再安装 0.3.0。v0.3.0 不读取新版开发者模式偏好。
+**回退：**保持相同签名来源。社区 0.4.1 序列号为 4001，接续社区 0.4.0 的 4000；开发者签名 0.4.1 的序列号为 5，不是社区版的直接升级路径。已装社区版请通过 Apps 更新，不要为了升级而卸载（会删除数据）。独立开发者签名渠道的旧版仍见 [0.3.0 开发者发布页](https://github.com/yuanweize/nbt-health-studio/releases/tag/v0.3.0)保留其安装包。使用 **NBT Manager 0.55.0 或更新版本**时，用同样方式从手机发送旧版安装包并在车机上确认。更早的 Manager 会拒绝旧版本，需先删除 Health Studio（同时删除数据），再安装 0.3.0。v0.3.0 不读取新版开发者模式偏好。
 **不改动其他任何东西：**Health Studio 不添加自己的插件、编码、服务或开机项，安装完全由 NBT Manager 负责。
 
 ## 设置
